@@ -1,6 +1,10 @@
 # Ad-Darain الدارين
 
+Koran zum Lernen auf Deutsch und Arabisch, kostenlos und für jeden frei erreichbar.
+
 Kostenlose App rund um Quran, Gebet und Lernen — Deutsch und Arabisch, auch offline.
+
+الدال على الخير كفاعله
 
 Ad-Darain soll kostenlos und für jeden frei erreichbar bleiben: keine Paywall,
 keine Mitgliedschaft, kein Verkaufsfunnel.
