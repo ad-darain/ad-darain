@@ -406,6 +406,8 @@ function viewSettings(){
  <div class="body-small">${t("Adhkar: Qur'an (Tanzil, CC BY 3.0) und authentische Hadith-Sammlungen; Zusammenstellung intrasaar media.",'الأذكار: القرآن (تنزيل، CC BY 3.0) ومجموعات حديثية صحيحة؛ إعداد intrasaar media.')}</div>
  <hr class="divider"><div class="title-medium">${t('Über','حول')}</div>
  <div class="body-small">${t('Ad-Darain 2.6.3 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking.','الدارين 2.6.3 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع.')}</div>
+ <div class="body-small">${t('Update v13 – zukünftige Updates werden aus GitHub bezogen. Kostenlos als Sadaqa.','تحديث v13 – ستُؤخذ التحديثات القادمة من GitHub. مجاني كصدقة.')}</div>
+ <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://github.com/ad-darain/ad-darain" target="_blank" rel="noopener">GitHub: ad-darain/ad-darain</a></div>
  <div class="body-small">تصميم وبرمجة</div><div class="body-small">intrasaar media</div><div class="body-small">صدقة لله</div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://intrasaar.de/intrasaar/datenschutz" target="_blank" rel="noopener">${t('Datenschutz','الخصوصية')}</a><a class="text-btn" href="https://intrasaar.de/intrasaar/impressum" target="_blank" rel="noopener">${t('Impressum','بيانات الناشر')}</a></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a><a class="text-btn" href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a></div>

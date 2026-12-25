@@ -19,6 +19,10 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Diese Version
 
+Stand: **v13** (2026-12-25). `update.json` im Repository-Root beschreibt
+Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
+(https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
+
 Statische PWA-Version für GitHub Pages / Spiegel-Hosting.
 Sie läuft ohne eigenen Server, ohne Datenbank und ohne Login.
 
