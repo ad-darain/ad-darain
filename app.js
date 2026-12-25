@@ -1,5 +1,56 @@
 'use strict';
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+const PWA_VERSION=14;
+let swRegistration=null;
+function updateLangAr(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')==='ar'}catch(e){return false}}
+function showUpdateBanner(newVersion){
+  if(document.getElementById('updateBanner'))return;
+  const arLang=updateLangAr();
+  const banner=document.createElement('div');
+  banner.id='updateBanner';banner.className='update-banner';banner.setAttribute('role','alert');
+  const text=document.createElement('span');
+  text.textContent=arLang?('يتوفر تحديث جديد'+(newVersion?' (v'+newVersion+')':'')+'. مجاني كصدقة.'):('Ein neues Update ist verfügbar'+(newVersion?' (v'+newVersion+')':'')+'. Kostenlos als Sadaqa.');
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='filled-btn';btn.textContent=arLang?'حدّث الآن':'Jetzt aktualisieren';
+  btn.onclick=async()=>{
+    btn.disabled=true;
+    try{sessionStorage.setItem('ad_update_reload','1')}catch(e){}
+    try{
+      if(swRegistration){
+        await swRegistration.update();
+        if(swRegistration.waiting)swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+      }
+    }catch(e){}
+    setTimeout(()=>location.reload(),600);
+  };
+  banner.append(text,btn);
+  document.body.appendChild(banner);
+}
+async function checkForPwaUpdate(){
+  try{
+    const r=await fetch('update.json?ts='+Date.now(),{cache:'no-store'});
+    if(r.ok){const u=await r.json();if(u&&Number(u.pwaVersion)>PWA_VERSION)showUpdateBanner(Number(u.pwaVersion));}
+  }catch(e){}
+  try{if(swRegistration)await swRegistration.update()}catch(e){}
+}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    let wanted=false;try{wanted=sessionStorage.getItem('ad_update_reload')==='1';sessionStorage.removeItem('ad_update_reload')}catch(e){}
+    if(wanted)location.reload();
+  });
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    swRegistration=reg;
+    if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner();
+    reg.addEventListener('updatefound',()=>{
+      const installing=reg.installing;if(!installing)return;
+      installing.addEventListener('statechange',()=>{
+        if(installing.state==='installed'&&navigator.serviceWorker.controller)showUpdateBanner();
+      });
+    });
+    reg.update().catch(()=>{});
+    checkForPwaUpdate();
+  }).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForPwaUpdate()});
+}
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(typeof showInstallGuide==='function')showInstallGuide()});
 window.addEventListener('appinstalled',()=>{deferredInstall=null;const g=$('installGuide');if(g)g.hidden=true});
@@ -405,8 +456,9 @@ function viewSettings(){
  <div class="body-small">${t('Adhan-Audio: „The Adhan – Muslim Call to Prayer – Aaqib Azeez“, Wikimedia Commons, CC0 1.0.','صوت الأذان: «The Adhan – Muslim Call to Prayer – Aaqib Azeez»، ويكيميديا كومنز، CC0 1.0.')}</div>
  <div class="body-small">${t("Adhkar: Qur'an (Tanzil, CC BY 3.0) und authentische Hadith-Sammlungen; Zusammenstellung intrasaar media.",'الأذكار: القرآن (تنزيل، CC BY 3.0) ومجموعات حديثية صحيحة؛ إعداد intrasaar media.')}</div>
  <hr class="divider"><div class="title-medium">${t('Über','حول')}</div>
- <div class="body-small">${t('Ad-Darain 2.6.3 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking.','الدارين 2.6.3 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع.')}</div>
- <div class="body-small">${t('Update v13 – zukünftige Updates werden aus GitHub bezogen. Kostenlos als Sadaqa.','تحديث v13 – ستُؤخذ التحديثات القادمة من GitHub. مجاني كصدقة.')}</div>
+ <div class="body-small">${t('Ad-Darain PWA v14 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking.','الدارين PWA v14 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع.')}</div>
+ <div class="body-small">${t('Update v14 – zukünftige Updates werden aus GitHub bezogen. Kostenlos als Sadaqa.','تحديث v14 – ستُؤخذ التحديثات القادمة من GitHub. مجاني كصدقة.')}</div>
+ <div><button class="filled-btn" id="btnCheckUpdate">${t('Jetzt aktualisieren','حدّث الآن')}</button></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://github.com/ad-darain/ad-darain" target="_blank" rel="noopener">GitHub: ad-darain/ad-darain</a></div>
  <div class="body-small">تصميم وبرمجة</div><div class="body-small">intrasaar media</div><div class="body-small">صدقة لله</div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://intrasaar.de/intrasaar/datenschutz" target="_blank" rel="noopener">${t('Datenschutz','الخصوصية')}</a><a class="text-btn" href="https://intrasaar.de/intrasaar/impressum" target="_blank" rel="noopener">${t('Impressum','بيانات الناشر')}</a></div>
@@ -647,6 +699,7 @@ function bind(){
  document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{S.prayer.adhanSound=b.dataset.sound;saveAll();render()});
  PRAYERS.forEach(([k])=>{const el=$('sw_adhan_'+k);if(el)el.onchange=()=>{S.prayer.adhanPerPrayer[k]=el.checked;saveAll();scheduleAdhan()}});
  const bpOn=$('btnPushOn');if(bpOn)bpOn.onclick=enablePush;
+ const bu=$('btnCheckUpdate');if(bu)bu.onclick=async()=>{bu.disabled=true;await checkForPwaUpdate();if(!document.getElementById('updateBanner')){try{sessionStorage.setItem('ad_update_reload','1')}catch(e){}location.reload()}};
  const bi=$('btnInstallApp');if(bi)bi.onclick=async()=>{const ok=await promptInstall();if(!ok){const h=$('installHint');if(h)h.textContent=t('Installieren geht über das Browser-Menü: Brave ☰ → App installieren · Chrome ⋮/Adressleisten-Symbol → App installieren · Edge … → Apps → Diese Website als App installieren. Falls schon installiert: Ad-Darain als App öffnen.','التثبيت من قائمة المتصفح: Brave ☰ ← تثبيت التطبيق · Chrome ⋮ أو أيقونة شريط العنوان ← تثبيت التطبيق · Edge … ← التطبيقات ← تثبيت هذا الموقع كتطبيق.')}};
  const bpOff=$('btnPushOff');if(bpOff)bpOff.onclick=disablePush;
  const bpTest=$('btnPushTest');if(bpTest)bpTest.onclick=testPush;

@@ -123,3 +123,5 @@ input[type=range]{width:100%;accent-color:var(--primary);height:40px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .topbar{min-height:56px;padding:4px 2px}.app-title{font-size:20px;line-height:24px}.top-actions{flex:none}.top-action{padding:8px 6px;font-size:13px;white-space:nowrap}.top-action svg{width:20px;height:20px}.icon-btn{width:44px;height:44px;flex:none}[dir=rtl] .icon-btn svg{transform:none}@media(max-width:380px){.top-action span{display:none}.top-action{padding:10px 8px}.app-subtitle{font-size:10px}}
+
+.update-banner{position:fixed;left:12px;right:12px;bottom:92px;z-index:60;background:#fff;border:2px solid var(--primary);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 8px 30px rgba(0,0,0,.25);font-size:16px}

@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 13,
-  "version": "v13",
+  "pwaVersion": 14,
+  "version": "v14",
   "releaseDate": "2026-12-25",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -9,6 +9,6 @@
   "rawUpdateJsonUrl": "https://raw.githubusercontent.com/ad-darain/ad-darain/main/update.json",
   "free": true,
   "sadaqa": true,
-  "notesDe": "Update v13. Zukünftige Updates werden aus GitHub bezogen. Kostenlos als Sadaqa.",
-  "notesAr": "تحديث v13. ستُؤخذ التحديثات القادمة من GitHub. مجاني كصدقة."
+  "notesDe": "Update v14. Startprüfung auf Updates mit Banner „Jetzt aktualisieren“. Zukünftige Updates werden aus GitHub bezogen. Kostenlos als Sadaqa.",
+  "notesAr": "تحديث v14. فحص التحديث عند البدء مع زر «حدّث الآن». ستُؤخذ التحديثات القادمة من GitHub. مجاني كصدقة."
 }
