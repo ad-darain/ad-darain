@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=15;
+const PWA_VERSION=16;
 let swRegistration=null;
 function updateLangAr(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')==='ar'}catch(e){return false}}
 function showUpdateBanner(newVersion){
@@ -456,7 +456,7 @@ function viewSettings(){
  <div class="body-small">${t('Adhan-Audio: „The Adhan – Muslim Call to Prayer – Aaqib Azeez“, Wikimedia Commons, CC0 1.0.','صوت الأذان: «The Adhan – Muslim Call to Prayer – Aaqib Azeez»، ويكيميديا كومنز، CC0 1.0.')}</div>
  <div class="body-small">${t("Adhkar: Qur'an (Tanzil, CC BY 3.0) und authentische Hadith-Sammlungen; Zusammenstellung intrasaar media.",'الأذكار: القرآن (تنزيل، CC BY 3.0) ومجموعات حديثية صحيحة؛ إعداد intrasaar media.')}</div>
  <hr class="divider"><div class="title-medium">${t('Über','حول')}</div>
- <div class="body-small">${t('Ad-Darain PWA v15 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking.','الدارين PWA v15 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع.')}</div>
+ <div class="body-small">${t('Ad-Darain PWA v16 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking. English: Ad-Darain is a free Quran learning app in German and Arabic, offered as Sadaqa, with no ads, no tracking and no paywall.','الدارين PWA v16 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع.')}</div>
  <div class="body-small">${t('Update v15 – zukünftige Updates werden aus GitHub bezogen. Kostenlos als Sadaqa.','تحديث v15 – ستُؤخذ التحديثات القادمة من GitHub. مجاني كصدقة.')}</div>
  <div><button class="filled-btn" id="btnCheckUpdate">${t('Jetzt aktualisieren','حدّث الآن')}</button></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://github.com/ad-darain/ad-darain" target="_blank" rel="noopener">GitHub: ad-darain/ad-darain</a></div>

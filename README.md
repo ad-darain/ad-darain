@@ -9,6 +9,14 @@ Kostenlose App rund um Quran, Gebet und Lernen — Deutsch und Arabisch, auch of
 Ad-Darain soll kostenlos und für jeden frei erreichbar bleiben: keine Paywall,
 keine Mitgliedschaft, kein Verkaufsfunnel.
 
+## Was ist Ad-Darain? · ما هو الدارين؟ · What is Ad-Darain?
+
+**Deutsch:** Ad-Darain ist eine kostenlose App zum Koranlernen auf Deutsch und Arabisch, mit Gebetszeiten, Rezitation und Übersetzung. Sie ist eine Sadaqa, frei für jeden, ohne Werbung, ohne Tracking und ohne Paywall. Bitte gern weitergeben: https://intrasaar.de/LearnQuran/
+
+**العربية:** الدارين تطبيق مجاني لتعلّم القرآن بالألمانية والعربية، مع مواقيت الصلاة والتلاوة والترجمة. وهو صدقة، متاح للجميع مجانًا، بلا إعلانات وبلا تتبع وبلا جدار دفع. شاركوه من فضلكم: https://intrasaar.de/LearnQuran/
+
+**English:** Ad-Darain is a free Quran learning app in German and Arabic, with prayer times, recitation and translation. It is offered as Sadaqa, free for everyone, with no ads, no tracking and no paywall. Please feel free to share it: https://intrasaar.de/LearnQuran/
+
 ## Inhalt
 
 - Quran lesen (Deutsch/Arabisch)
