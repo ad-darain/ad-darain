@@ -27,7 +27,7 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Diese Version
 
-Stand: **PWA v17 / Android 2.6.8** (2026-12-25). `update.json` im Repository-Root beschreibt
+Stand: **2.6.8** (2026-12-25, Android und PWA). Die interne PWA-Build-Nummer v18 dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
 Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
 (https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
 
