@@ -1,0 +1,16 @@
+# Niemals hochladen: Server-Geheimnisse und Nutzerdaten
+push-config.php
+push-subs.php
+push-sent.php
+push-cron.php
+push-lib.php
+push.php
+.env
+*.env
+*.pem
+*.key
+*secret*
+*credential*
+*.bak
+*~
+.DS_Store

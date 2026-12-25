@@ -1,0 +1,125 @@
+/* Arabische Schrift eingebettet (Amiri/Scheherazade New, OFL) - Reparatur 2026-12-25 */
+@font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Scheherazade New";src:url("fonts/ScheherazadeNew-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Amiri";src:url("fonts/Amiri-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Amiri";src:url("fonts/Amiri-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+.arabic,.surah-ar,.bismillah,.splash-sub,[dir="rtl"] body,[lang="ar"]{font-family:"Scheherazade New","Amiri",serif}
+:root{--primary:#6750a4;--on-primary:#fff;--primary-container:#eaddff;--on-primary-container:#21005d;--secondary-container:#e8def8;--on-secondary-container:#1d192b;--surface:#fef7ff;--surface-variant:#e7e0ec;--on-surface:#1d1b20;--on-surface-variant:#49454f;--outline:#79747e;--error:#b3261e;--error-container:#f9dedc;--bg:#fdfbf6}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--on-surface);background:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='136' viewBox='0 0 136 136'%3E%3Cg fill='none' stroke='%23171512' stroke-opacity='.26' stroke-width='1.05'%3E%3Cpath d='M68 21.8 L81.3 54.7 L114.2 41.4 L91.1 68 L114.2 94.6 L81.3 81.3 L68 114.2 L54.7 81.3 L21.8 94.6 L44.9 68 L21.8 41.4 L54.7 54.7 Z'/%3E%3Cpath d='M68 36 L90.6 45.4 L100 68 L90.6 90.6 L68 100 L45.4 90.6 L36 68 L45.4 45.4 Z'/%3E%3Cpath d='M0 -14.3 L10.1 -10.1 L14.3 0 L10.1 10.1 L0 14.3 L-10.1 10.1 L-14.3 0 L-10.1 -10.1 Z'/%3E%3Cpath d='M136 -14.3 L146.1 -10.1 L150.3 0 L146.1 10.1 L136 14.3 L125.9 10.1 L121.7 0 L125.9 -10.1 Z'/%3E%3Cpath d='M0 121.7 L10.1 125.9 L14.3 136 L10.1 146.1 L0 150.3 L-10.1 146.1 L-14.3 136 L-10.1 125.9 Z'/%3E%3Cpath d='M136 121.7 L146.1 125.9 L150.3 136 L146.1 146.1 L136 150.3 L125.9 146.1 L121.7 136 L125.9 125.9 Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%233f392f' stroke-opacity='.20' stroke-width='.72'%3E%3Cpath d='M68 43.5 L76.8 59.2 L92.5 68 L76.8 76.8 L68 92.5 L59.2 76.8 L43.5 68 L59.2 59.2 Z'/%3E%3Cpath d='M68 54.4 L77.6 58.4 L81.6 68 L77.6 77.6 L68 81.6 L58.4 77.6 L54.4 68 L58.4 58.4 Z'/%3E%3C/g%3E%3C/svg%3E")}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+a{color:var(--primary)}
+.splash{padding:8px 12px;text-align:center}
+.splash-title{font-size:36px;line-height:44px}.splash-sub{font-size:16px}.splash-body{font-size:14px;color:var(--on-surface-variant)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:4px;min-height:64px;padding:8px 4px;background:rgba(253,251,246,.96);backdrop-filter:blur(6px)}
+.topbar-title{flex:1;min-width:0;padding-inline-start:8px}
+.app-title{font-size:22px;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-subtitle{font-size:11px;line-height:16px;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center}
+.text-btn{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-size:14px;font-weight:500;padding:10px 8px;border-radius:20px}
+.text-btn:active{background:var(--primary-container)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;color:var(--on-surface-variant)}
+.icon-btn svg{width:24px;height:24px;fill:currentColor}
+.text-btn svg{width:24px;height:24px;fill:currentColor}
+.content{max-width:760px;margin:0 auto;padding:72px 0 96px;min-height:100dvh}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#f3edf7;padding:0 4px calc(env(safe-area-inset-bottom));box-shadow:0 -1px 4px rgba(0,0,0,.08)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-size:12px;color:var(--on-surface-variant)}
+.nav-item .nav-icon{display:flex;align-items:center;justify-content:center;width:56px;height:32px;border-radius:16px}
+.nav-item svg{width:24px;height:24px;fill:currentColor}
+.nav-item.active{color:var(--on-surface)}
+.nav-item.active .nav-icon{background:var(--secondary-container);color:var(--on-secondary-container)}
+.list{padding:12px;display:flex;flex-direction:column;gap:8px}
+.card{background:#f7f2fa;border-radius:12px;padding:0}
+.card.pad{padding:16px}
+.card.clickable:active{background:var(--surface-variant)}
+.surah-row{display:flex;align-items:center;padding:10px 14px;gap:8px;width:100%;text-align:start}
+.surah-num{width:34px;font-size:14px;font-weight:500}
+.surah-mid{flex:1;min-width:0}.surah-name{font-size:14px;font-weight:500}.surah-meta{font-size:12px;color:var(--on-surface-variant)}
+.surah-ar{font-size:20px;font-weight:500;direction:rtl}
+.label-medium{font-size:12px;font-weight:500;letter-spacing:.5px}
+.title-medium{font-size:16px;font-weight:500}.title-small{font-size:14px;font-weight:500}
+.title-large{font-size:22px}.headline-small{font-size:24px;font-weight:700}
+.body-small{font-size:12px;color:var(--on-surface-variant)}.body-medium{font-size:14px}.body-large{font-size:16px}
+.reader-head{display:flex;align-items:center;padding:4px 8px;gap:8px}
+.reader-head .spacer{flex:1}
+.reader-tools{display:flex;align-items:center;padding:0 12px;gap:8px;flex-wrap:wrap}
+.outline-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--outline);color:var(--primary);border-radius:20px;padding:9px 16px;font-size:14px;font-weight:500;background:transparent}
+.outline-btn:disabled{color:var(--outline);opacity:.6}
+.filled-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:var(--on-primary);border-radius:20px;padding:10px 24px;font-size:14px;font-weight:500}
+.filled-btn:disabled{opacity:.5}
+.bismillah{text-align:center;direction:rtl;padding:8px 16px}
+.ayah-card{border-radius:14px;padding:14px;background:var(--surface-variant)}
+.ayah-card.current{background:var(--primary-container)}
+.ayah-top{display:flex;align-items:center;gap:8px}
+.ayah-badge{background:var(--secondary-container);border-radius:50px;padding:2px 8px;font-size:11px;font-weight:500}
+.play-btn{width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.play-btn svg{width:28px;height:28px;fill:currentColor}
+.play-btn.small{width:48px;height:48px}.play-btn.small svg{width:22px;height:22px}
+.star-btn{font-size:20px;color:var(--primary);padding:8px}
+.arabic{direction:rtl;text-align:right}
+.translit{color:var(--primary);padding-top:4px}
+.translation{font-size:14px;padding-top:4px}
+.search-field{width:calc(100% - 24px);margin:12px;padding:16px;border:1px solid var(--outline);border-radius:4px;font-size:16px;background:rgba(255,255,255,.85);color:var(--on-surface)}
+.search-field:focus{outline:2px solid var(--primary);border-color:var(--primary)}
+.center-box{display:flex;align-items:center;justify-content:center;min-height:50dvh;text-align:center;padding:24px}
+.tabrow{display:flex;border-bottom:1px solid var(--surface-variant)}
+.tabrow button{flex:1;padding:12px;font-size:14px;font-weight:500;color:var(--on-surface-variant);border-bottom:3px solid transparent}
+.tabrow button.active{color:var(--primary);border-bottom-color:var(--primary)}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--outline);border-radius:8px;padding:7px 16px;font-size:14px;font-weight:500;color:var(--on-surface-variant);background:transparent}
+.chip.selected{background:var(--secondary-container);color:var(--on-secondary-container);border-color:transparent}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.segmented{display:flex;width:100%}
+.segmented button{flex:1;border:1px solid var(--outline);padding:10px;font-size:14px;font-weight:500;color:var(--on-surface-variant);background:transparent}
+.segmented button:first-child{border-radius:20px 0 0 20px}
+.segmented button:last-child{border-radius:0 20px 20px 0}
+[dir=rtl] .segmented button:first-child{border-radius:0 20px 20px 0}
+[dir=rtl] .segmented button:last-child{border-radius:20px 0 0 20px}
+.segmented button.selected{background:var(--secondary-container);color:var(--on-secondary-container)}
+.section{padding:16px;display:flex;flex-direction:column;gap:16px}
+.divider{border:0;border-top:1px solid var(--surface-variant);margin:0}
+.switch-row{display:flex;align-items:center;gap:12px}
+.switch-row .grow{flex:1}
+.switch{position:relative;width:52px;height:32px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch .track{position:absolute;inset:0;border-radius:16px;background:var(--surface-variant);border:2px solid var(--outline);transition:.2s}
+.switch .thumb{position:absolute;top:8px;inset-inline-start:8px;width:16px;height:16px;border-radius:50%;background:var(--outline);transition:.2s}
+.switch input:checked~.track{background:var(--primary);border-color:var(--primary)}
+.switch input:checked~.thumb{transform:translateX(20px);background:#fff;width:24px;height:24px;top:4px}
+[dir=rtl] .switch input:checked~.thumb{transform:translateX(-20px)}
+input[type=range]{width:100%;accent-color:var(--primary);height:40px}
+.field{width:100%;padding:14px;border:1px solid var(--outline);border-radius:4px;font-size:16px;background:rgba(255,255,255,.85);color:var(--on-surface)}
+.field-wrap label{display:block;font-size:12px;color:var(--on-surface-variant);margin-bottom:4px}
+.error{color:var(--error);font-size:12px}
+.error-card{background:var(--error-container);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.prayer-row{display:flex;justify-content:space-between;padding:3px 0;font-size:16px}
+.prayer-row.next{font-weight:700}
+.qibla-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.compass-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.compass{width:min(300px,80vw);height:auto}
+.map-frame{width:100%;height:320px;border:0;border-radius:12px;background:#e8e4da}
+.sun-rose{touch-action:none;cursor:grab}
+.icon-home{padding:12px 16px;display:flex;flex-direction:column;gap:14px}
+.icon-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.icon-tile{height:154px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#133c55;font-size:16px;font-weight:700;padding:12px}
+.icon-tile svg{width:72px;height:72px}
+.guide{padding:16px;display:flex;flex-direction:column;gap:14px}
+.progress{height:12px;background:var(--surface-variant);border-radius:6px;overflow:hidden}
+.progress>div{height:100%;background:var(--primary);border-radius:6px;transition:width .25s}
+.guide-card{border-radius:28px;padding:18px;display:flex;align-items:center;justify-content:center}
+.guide-card svg{width:100%;max-height:240px}
+.guide-nav{display:flex;gap:12px}
+.guide-nav button{flex:1;height:62px;border-radius:18px;font-size:16px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.guide-nav svg{width:24px;height:24px;fill:currentColor}
+.tts-row{display:flex;gap:8px;flex-wrap:wrap}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--primary-container);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.step-head{display:flex;align-items:center;gap:10px}
+.step-icon svg{width:26px;height:26px;fill:var(--primary)}
+.dua-box{background:var(--secondary-container);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.install-guide{position:fixed;left:12px;right:12px;bottom:92px;z-index:30;background:#fff;border:2px solid var(--primary);border-radius:16px;padding:16px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.install-guide .steps{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.install-guide .step{min-width:70px}
+.install-guide svg{width:40px;height:40px;fill:var(--primary)}
+.spinner{width:28px;height:28px;border:3px solid var(--primary-container);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;margin:20px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.topbar{min-height:56px;padding:4px 2px}.app-title{font-size:20px;line-height:24px}.top-actions{flex:none}.top-action{padding:8px 6px;font-size:13px;white-space:nowrap}.top-action svg{width:20px;height:20px}.icon-btn{width:44px;height:44px;flex:none}[dir=rtl] .icon-btn svg{transform:none}@media(max-width:380px){.top-action span{display:none}.top-action{padding:10px 8px}.app-subtitle{font-size:10px}}

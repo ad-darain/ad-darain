@@ -1,0 +1,50 @@
+# Ad-Darain الدارين
+
+Kostenlose App rund um Quran, Gebet und Lernen — Deutsch und Arabisch, auch offline.
+
+Ad-Darain soll kostenlos und für jeden frei erreichbar bleiben: keine Paywall,
+keine Mitgliedschaft, kein Verkaufsfunnel.
+
+## Inhalt
+
+- Quran lesen (Deutsch/Arabisch)
+- Gebetszeiten (offline berechnet)
+- Qibla
+- Adhkar
+- Wudu und Salah lernen, mit echten Audiodateien (Deutsch/Arabisch)
+
+## Diese Version
+
+Statische PWA-Version für GitHub Pages / Spiegel-Hosting.
+Sie läuft ohne eigenen Server, ohne Datenbank und ohne Login.
+
+Lokal testen:
+
+```bash
+python3 -m http.server 8000
+# dann http://localhost:8000/ öffnen
+```
+
+## Hinweise
+
+- Server-Push (Gebetszeit-Benachrichtigungen über einen eigenen Server)
+  ist in dieser statischen Spiegel-Version nicht enthalten.
+  Die Kernfunktionen laufen offline im Browser.
+- Kontakt: addarain@chaaban.eu
+- Hauptseite: https://intrasaar.de/LearnQuran/
+
+## Lizenz
+
+Noch nicht festgelegt. Vor einer freien Lizenz müssen die Rechte an
+Übersetzung und Audioaufnahmen abschließend geklärt werden.
+Bis dahin: alle Rechte vorbehalten; Nutzung der App selbst ist kostenlos.
+
+---
+
+# الدارين
+
+تطبيق مجاني حول القرآن والصلاة والتعلّم — بالألمانية والعربية، ويعمل أيضًا دون اتصال.
+
+يبقى الدارين مجانيًا ومتاحًا للجميع: دون دفع ودون عضوية.
+
+للتواصل: addarain@chaaban.eu
