@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=14;
+const PWA_VERSION=15;
 let swRegistration=null;
 function updateLangAr(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')==='ar'}catch(e){return false}}
 function showUpdateBanner(newVersion){
@@ -456,11 +456,11 @@ function viewSettings(){
  <div class="body-small">${t('Adhan-Audio: „The Adhan – Muslim Call to Prayer – Aaqib Azeez“, Wikimedia Commons, CC0 1.0.','صوت الأذان: «The Adhan – Muslim Call to Prayer – Aaqib Azeez»، ويكيميديا كومنز، CC0 1.0.')}</div>
  <div class="body-small">${t("Adhkar: Qur'an (Tanzil, CC BY 3.0) und authentische Hadith-Sammlungen; Zusammenstellung intrasaar media.",'الأذكار: القرآن (تنزيل، CC BY 3.0) ومجموعات حديثية صحيحة؛ إعداد intrasaar media.')}</div>
  <hr class="divider"><div class="title-medium">${t('Über','حول')}</div>
- <div class="body-small">${t('Ad-Darain PWA v14 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking.','الدارين PWA v14 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع.')}</div>
- <div class="body-small">${t('Update v14 – zukünftige Updates werden aus GitHub bezogen. Kostenlos als Sadaqa.','تحديث v14 – ستُؤخذ التحديثات القادمة من GitHub. مجاني كصدقة.')}</div>
+ <div class="body-small">${t('Ad-Darain PWA v15 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking.','الدارين PWA v15 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع.')}</div>
+ <div class="body-small">${t('Update v15 – zukünftige Updates werden aus GitHub bezogen. Kostenlos als Sadaqa.','تحديث v15 – ستُؤخذ التحديثات القادمة من GitHub. مجاني كصدقة.')}</div>
  <div><button class="filled-btn" id="btnCheckUpdate">${t('Jetzt aktualisieren','حدّث الآن')}</button></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://github.com/ad-darain/ad-darain" target="_blank" rel="noopener">GitHub: ad-darain/ad-darain</a></div>
- <div class="body-small">تصميم وبرمجة</div><div class="body-small">intrasaar media</div><div class="body-small">صدقة لله</div>
+ <div class="body-small">تصميم وبرمجة</div><div><a class="text-btn" href="https://intrasaar.de" target="_blank" rel="noopener">intrasaar media – intrasaar.de</a></div><div class="body-small">صدقة لله</div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://intrasaar.de/intrasaar/datenschutz" target="_blank" rel="noopener">${t('Datenschutz','الخصوصية')}</a><a class="text-btn" href="https://intrasaar.de/intrasaar/impressum" target="_blank" rel="noopener">${t('Impressum','بيانات الناشر')}</a></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a><a class="text-btn" href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a></div>
  <div class="install-guide" style="position:static;box-shadow:none"><h3 style="margin:0">${t('iPhone/iPad installieren','التثبيت على آيفون/آيباد')}</h3><div class="steps"><div class="step">1<br><span style="font-size:36px">•••</span><br>${t('Drei Punkte antippen','اضغط النقاط الثلاث')}</div><div class="step">2<br>${ICONS.volume.replace('viewBox','width="40" height="40" viewBox')}<br>${t('Teilen antippen','اضغط مشاركة')}</div><div class="step">3<br><span style="font-size:36px">+</span><br>${t('Zum Home-Bildschirm','إضافة إلى الشاشة الرئيسية')}</div><div class="step">4<br>${ICONS.check.replace('viewBox','width="40" height="40" viewBox')}<br>${t('Hinzufügen','إضافة')}</div></div><p>${t('Danach erscheint Ad-Darain wie eine App.','بعد ذلك يظهر الدارين كتطبيق.')}</p></div>
