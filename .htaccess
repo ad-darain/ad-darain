@@ -1,5 +1,5 @@
 # Ad-Darain PWA v14: Update-Dateien nie aus dem HTTP-Cache
-<FilesMatch "^(sw\.js|update\.json|index\.html)$">
+<FilesMatch "^(sw\.js|update\.json|index\.html|index\.php)$">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"

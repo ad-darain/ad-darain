@@ -737,7 +737,7 @@ function bind(){
 /* ---------- Init ---------- */
 async function init(){
  try{
-  const r=await fetch('quran.json');const d=await r.json();SURAHS=d.surahs||[];
+  const r=await fetch('quran.php');const d=await r.json();SURAHS=d.surahs||[];
  }catch(e){SURAHS=[]}
  ayahIndex=new Map();
  for(const s of SURAHS)for(const a of s.ayahs)ayahIndex.set(ayahId(s.n,a.n),{surah:s.n,ayah:a.n,en:s.en,ar:a.ar,de:a.de,tr:a.tr});
