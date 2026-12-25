@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 16,
-  "version": "v16",
+  "pwaVersion": 17,
+  "version": "v17",
   "releaseDate": "2026-12-25",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -9,16 +9,21 @@
   "rawUpdateJsonUrl": "https://raw.githubusercontent.com/ad-darain/ad-darain/main/update.json",
   "free": true,
   "sadaqa": true,
-  "notesDe": "Erklärung Deutsch/Arabisch/Englisch auf der Seite, kostenlos als Sadaqa, GitHub-Quelle. Android 2.6.7 / PWA v16.",
-  "notesAr": "شرح بالألمانية والعربية والإنجليزية في الصفحة، مجاني كصدقة، المصدر GitHub. أندرويد 2.6.7 / PWA v16.",
-  "versionCode": 43,
-  "versionName": "2.6.7",
-  "androidVersionCode": 43,
-  "androidVersionName": "2.6.7",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.7.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nErklärung Deutsch/Arabisch/Englisch auf der Seite, kostenlos als Sadaqa, GitHub-Quelle. Android 2.6.7 / PWA v16.\nشرح بالألمانية والعربية والإنجليزية في الصفحة، مجاني كصدقة، المصدر GitHub. أندرويد 2.6.7 / PWA v16.\nExplanation in German, Arabic and English on the page, free as Sadaqa, GitHub source. Android 2.6.7 / PWA v16.",
-  "changelogDe": "Erklärung Deutsch/Arabisch/Englisch auf der Seite, kostenlos als Sadaqa, GitHub-Quelle. Android 2.6.7 / PWA v16.",
-  "changelogAr": "شرح بالألمانية والعربية والإنجليزية في الصفحة، مجاني كصدقة، المصدر GitHub. أندرويد 2.6.7 / PWA v16.",
-  "notesEn": "Explanation in German, Arabic and English on the page, free as Sadaqa, GitHub source. Android 2.6.7 / PWA v16.",
-  "changelogEn": "Explanation in German, Arabic and English on the page, free as Sadaqa, GitHub source. Android 2.6.7 / PWA v16."
+  "languages": [
+    "de",
+    "ar",
+    "en"
+  ],
+  "notesDe": "Englisch als dritte Sprache (Deutsch/Arabisch/Englisch), englische Koran-Übersetzung Pickthall (1930) über Tanzil. Kostenlos als Sadaqa, GitHub-Quelle. Android 2.6.8 / PWA v17.",
+  "notesAr": "الإنجليزية لغة ثالثة (الألمانية/العربية/الإنجليزية)، الترجمة الإنجليزية لبيكثال (1930) عبر تنزيل. مجاني كصدقة، المصدر GitHub. أندرويد 2.6.8 / PWA v17.",
+  "notesEn": "English as third language (German/Arabic/English), English Quran translation by Pickthall (1930) via Tanzil. Free as Sadaqa, GitHub source. Android 2.6.8 / PWA v17.",
+  "versionCode": 44,
+  "versionName": "2.6.8",
+  "androidVersionCode": 44,
+  "androidVersionName": "2.6.8",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nEnglisch als dritte Sprache (Deutsch/Arabisch/Englisch), englische Koran-Übersetzung Pickthall (1930) über Tanzil. Kostenlos als Sadaqa, GitHub-Quelle. Android 2.6.8 / PWA v17.\nالإنجليزية لغة ثالثة (الألمانية/العربية/الإنجليزية)، الترجمة الإنجليزية لبيكثال (1930) عبر تنزيل. مجاني كصدقة، المصدر GitHub. أندرويد 2.6.8 / PWA v17.\nEnglish as third language (German/Arabic/English), English Quran translation by Pickthall (1930) via Tanzil. Free as Sadaqa, GitHub source. Android 2.6.8 / PWA v17.",
+  "changelogDe": "Englisch als dritte Sprache (Deutsch/Arabisch/Englisch), englische Koran-Übersetzung Pickthall (1930) über Tanzil. Kostenlos als Sadaqa, GitHub-Quelle. Android 2.6.8 / PWA v17.",
+  "changelogAr": "الإنجليزية لغة ثالثة (الألمانية/العربية/الإنجليزية)، الترجمة الإنجليزية لبيكثال (1930) عبر تنزيل. مجاني كصدقة، المصدر GitHub. أندرويد 2.6.8 / PWA v17.",
+  "changelogEn": "English as third language (German/Arabic/English), English Quran translation by Pickthall (1930) via Tanzil. Free as Sadaqa, GitHub source. Android 2.6.8 / PWA v17."
 }

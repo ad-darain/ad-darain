@@ -1,8 +1,8 @@
 # Ad-Darain الدارين
 
-Koran zum Lernen auf Deutsch und Arabisch, kostenlos und für jeden frei erreichbar.
+Koran zum Lernen auf Deutsch, Arabisch und Englisch, kostenlos und für jeden frei erreichbar.
 
-Kostenlose App rund um Quran, Gebet und Lernen — Deutsch und Arabisch, auch offline.
+Kostenlose App rund um Quran, Gebet und Lernen — Deutsch, Arabisch und Englisch, auch offline.
 
 الدال على الخير كفاعله
 
@@ -11,15 +11,15 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Was ist Ad-Darain? · ما هو الدارين؟ · What is Ad-Darain?
 
-**Deutsch:** Ad-Darain ist eine kostenlose App zum Koranlernen auf Deutsch und Arabisch, mit Gebetszeiten, Rezitation und Übersetzung. Sie ist eine Sadaqa, frei für jeden, ohne Werbung, ohne Tracking und ohne Paywall. Bitte gern weitergeben: https://intrasaar.de/LearnQuran/
+**Deutsch:** Ad-Darain ist eine kostenlose App zum Koranlernen auf Deutsch, Arabisch und Englisch, mit Gebetszeiten, Rezitation und Übersetzung. Sie ist eine Sadaqa, frei für jeden, ohne Werbung, ohne Tracking und ohne Paywall. Bitte gern weitergeben: https://intrasaar.de/LearnQuran/
 
-**العربية:** الدارين تطبيق مجاني لتعلّم القرآن بالألمانية والعربية، مع مواقيت الصلاة والتلاوة والترجمة. وهو صدقة، متاح للجميع مجانًا، بلا إعلانات وبلا تتبع وبلا جدار دفع. شاركوه من فضلكم: https://intrasaar.de/LearnQuran/
+**العربية:** الدارين تطبيق مجاني لتعلّم القرآن بالألمانية والعربية والإنجليزية، مع مواقيت الصلاة والتلاوة والترجمة. وهو صدقة، متاح للجميع مجانًا، بلا إعلانات وبلا تتبع وبلا جدار دفع. شاركوه من فضلكم: https://intrasaar.de/LearnQuran/
 
-**English:** Ad-Darain is a free Quran learning app in German and Arabic, with prayer times, recitation and translation. It is offered as Sadaqa, free for everyone, with no ads, no tracking and no paywall. Please feel free to share it: https://intrasaar.de/LearnQuran/
+**English:** Ad-Darain is a free Quran learning app in German, Arabic and English, with prayer times, recitation and translation. It is offered as Sadaqa, free for everyone, with no ads, no tracking and no paywall. Please feel free to share it: https://intrasaar.de/LearnQuran/
 
 ## Inhalt
 
-- Quran lesen (Deutsch/Arabisch)
+- Quran lesen (Deutsch/Arabisch/Englisch; englische Übersetzung: M. M. Pickthall (1930), über Tanzil, tanzil.net, nicht-kommerzielle Nutzung)
 - Gebetszeiten (offline berechnet)
 - Qibla
 - Adhkar
@@ -27,7 +27,7 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Diese Version
 
-Stand: **v13** (2026-12-25). `update.json` im Repository-Root beschreibt
+Stand: **PWA v17 / Android 2.6.8** (2026-12-25). `update.json` im Repository-Root beschreibt
 Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
 (https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
 
@@ -59,7 +59,7 @@ Bis dahin: alle Rechte vorbehalten; Nutzung der App selbst ist kostenlos.
 
 # الدارين
 
-تطبيق مجاني حول القرآن والصلاة والتعلّم — بالألمانية والعربية، ويعمل أيضًا دون اتصال.
+تطبيق مجاني حول القرآن والصلاة والتعلّم — بالألمانية والعربية والإنجليزية، ويعمل أيضًا دون اتصال.
 
 يبقى الدارين مجانيًا ومتاحًا للجميع: دون دفع ودون عضوية.
 
