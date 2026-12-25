@@ -1,0 +1,19 @@
+{
+  "versionCode": 42,
+  "versionName": "2.6.6",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.6.apk",
+  "changelog": "Update verfügbar / تحديث متاح\nAndroid 2.6.6: Update-Prüfung über update.json und version.json, zukünftige Updates aus GitHub, kostenlos als Sadaqa.\nأندرويد 2.6.6: فحص التحديث عبر update.json و version.json، التحديثات القادمة من GitHub، مجاني كصدقة.",
+  "changelogDe": "Android 2.6.6: Update-Prüfung über update.json und version.json, zukünftige Updates aus GitHub, kostenlos als Sadaqa.",
+  "changelogAr": "أندرويد 2.6.6: فحص التحديث عبر update.json و version.json، التحديثات القادمة من GitHub، مجاني كصدقة.",
+  "pwaVersion": 14,
+  "updateSource": "github",
+  "repository": "https://github.com/ad-darain/ad-darain",
+  "updateJsonUrl": "https://intrasaar.de/LearnQuran/update.json",
+  "rawUpdateJsonUrl": "https://raw.githubusercontent.com/ad-darain/ad-darain/main/update.json",
+  "androidVersionCode": 42,
+  "androidVersionName": "2.6.6",
+  "notesDe": "Android 2.6.6: Update-Prüfung über update.json und version.json, zukünftige Updates aus GitHub, kostenlos als Sadaqa.",
+  "notesAr": "أندرويد 2.6.6: فحص التحديث عبر update.json و version.json، التحديثات القادمة من GitHub، مجاني كصدقة.",
+  "free": true,
+  "sadaqa": true
+}
