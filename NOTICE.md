@@ -15,3 +15,10 @@ Nicht unter MIT stehen fremde Inhalte mit eigenen Rechten, insbesondere:
 Wudu-/Salah-Audiodateien sind eigene Aufnahmen des Projekts (siehe
 `AUDIO.md`), Adhan-Audio ist CC0 (Wikimedia Commons). Für fremde Inhalte
 gelten die Bedingungen der jeweiligen Rechteinhaber.
+
+- Arabischer Tafsir: التفسير الميسر (Al-Tafsir al-Muyassar), geladen über
+  Quran Foundation (quran.com, API-ID 16) nur auf Tipp je Ayah, Anzeige
+  in der App nach den Quran Foundation Developer Terms (Stand
+  2026-11-20): keine Weiterverbreitung als Datensatz, privater Cache
+  höchstens 7 Tage, Quellenangabe in der App. Der Tafsir-Text liegt
+  nicht im Repository und nicht auf dem eigenen Server.

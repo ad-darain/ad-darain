@@ -28,7 +28,7 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Diese Version
 
-Stand: **2.7.8** (Android-Anzeige), PWA v42 (2026-12-27). Phase 1: Waldgrün #1E5B2E + Bronze #B7791F + Beige statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
+Stand: **2.7.9** (Android-Anzeige), PWA v43 (2026-12-27). Phase 1: Waldgrün #1E5B2E + Bronze #B7791F + Beige statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
 Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
 (https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
 
@@ -55,8 +55,9 @@ python3 -m http.server 8000
 Der eigene Programmcode steht unter der MIT-Lizenz (siehe `LICENSE`).
 Nicht unter MIT stehen fremde Inhalte mit eigenen Rechten, insbesondere
 Koran-Übersetzungen (Abu Rida Deutsch, Pickthall Englisch über Tanzil,
-nicht-kommerzielle Nutzung), Koran-Audio: Quran Foundation (quran.com), nur Streaming bzw.
-privater IndexedDB-Offline-Speicher auf Nutzerwunsch, keine
+nicht-kommerzielle Nutzung), Koran-Audio und arabischer Tafsir (التفسير الميسر): Quran Foundation
+(quran.com), nur Streaming bzw. privater Offline-Speicher auf
+Nutzerwunsch (Tafsir-Cache höchstens 7 Tage), keine
 Weiterverbreitung, sowie Schriften. Wudu-/Salah-Audiodateien sind
 eigene Aufnahmen des Projekts, Adhan-Audio CC0 (Wikimedia Commons). Für diese
 Inhalte gelten die Bedingungen der jeweiligen Rechteinhaber.
@@ -75,3 +76,13 @@ Inhalte gelten die Bedingungen der jeweiligen Rechteinhaber.
 ## Rezitatoren (PWA)
 
 Ganze Suren können in der PWA mit mehreren Rezitatoren gestreamt und auf ausdrücklichen Nutzer-Wunsch für Offline-Hören in den privaten App-Speicher geladen werden. Das Ayah-Audio im Leser und Merken folgt dem gewählten Rezitator; für Rezitatoren ohne Ayah-Audio steht darunter bewusst kein fremdes Original-Audio. Quelle: Quran Foundation (quran.com) und der jeweils gewählte Rezitator. Audio-Dateien werden nicht auf dem eigenen Server gehostet, nicht in das Repository aufgenommen und nicht zum Export angeboten.
+
+## Tafsir (arabisch)
+
+An jeder Ayah im Leser lädt der Knopf „التفسير / Tafsir“ den arabischen
+Tafsir al-Muyassar (التفسير الميسر) von Quran Foundation (quran.com,
+API-ID 16) nur für diese Ayah. Der Text wird nicht mitgeliefert, nicht
+auf dem eigenen Server gehostet und nicht weiterverbreitet; der private
+Cache auf dem Gerät verfällt nach höchstens 7 Tagen. In der arabischen
+Version ersetzt der Tafsir die Übersetzungszeile – dort erscheint keine
+deutsche Übersetzung.

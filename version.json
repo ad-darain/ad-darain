@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 42,
-  "version": "v42",
+  "pwaVersion": 43,
+  "version": "v43",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update 2.7.8: Arabische Version zeigt keine deutsche Quran-Übersetzung mehr; Deutsch nur Deutsch, Englisch nur Englisch (PWA und Android).",
-  "notesAr": "تحديث 2.7.8: النسخة العربية لا تعرض ترجمة ألمانية للقرآن بعد الآن؛ الألمانية للألمانية فقط والإنجليزية للإنجليزية فقط.",
-  "notesEn": "Update 2.7.8: Arabic version no longer shows a German Quran translation; German only in German, English only in English (PWA and Android).",
-  "versionCode": 54,
-  "versionName": "2.7.8",
-  "androidVersionCode": 54,
-  "androidVersionName": "2.7.8",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.8: Arabische Version zeigt keine deutsche Quran-Übersetzung mehr; Deutsch nur Deutsch, Englisch nur Englisch (PWA und Android).",
-  "changelogDe": "Update 2.7.8: Arabische Version zeigt keine deutsche Quran-Übersetzung mehr; Deutsch nur Deutsch, Englisch nur Englisch (PWA und Android).",
-  "changelogAr": "تحديث 2.7.8: النسخة العربية لا تعرض ترجمة ألمانية للقرآن بعد الآن؛ الألمانية للألمانية فقط والإنجليزية للإنجليزية فقط.",
-  "changelogEn": "Update 2.7.8: Arabic version no longer shows a German Quran translation; German only in German, English only in English (PWA and Android)."
+  "notesDe": "Update 2.7.9: Arabischer Tafsir (التفسير الميسر) an jeder Ayah auf Tipp, statt deutscher Übersetzung in der arabischen Version (PWA und Android).",
+  "notesAr": "تحديث 2.7.9: التفسير الميسر بالعربية عند الضغط على كل آية، بدل الترجمة الألمانية في النسخة العربية.",
+  "notesEn": "Update 2.7.9: Arabic tafsir (Al-Tafsir al-Muyassar) on tap per ayah, instead of a German translation in the Arabic version (PWA and Android).",
+  "versionCode": 55,
+  "versionName": "2.7.9",
+  "androidVersionCode": 55,
+  "androidVersionName": "2.7.9",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.9.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.9: Arabischer Tafsir (التفسير الميسر) an jeder Ayah auf Tipp, statt deutscher Übersetzung in der arabischen Version (PWA und Android).",
+  "changelogDe": "Update 2.7.9: Arabischer Tafsir (التفسير الميسر) an jeder Ayah auf Tipp, statt deutscher Übersetzung in der arabischen Version (PWA und Android).",
+  "changelogAr": "تحديث 2.7.9: التفسير الميسر بالعربية عند الضغط على كل آية، بدل الترجمة الألمانية في النسخة العربية.",
+  "changelogEn": "Update 2.7.9: Arabic tafsir (Al-Tafsir al-Muyassar) on tap per ayah, instead of a German translation in the Arabic version (PWA and Android)."
 }
