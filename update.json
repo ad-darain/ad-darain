@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 32,
-  "version": "v32",
+  "pwaVersion": 33,
+  "version": "v33",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update 2.7.0: Neuer Regler für die Schriftgröße der Übersetzung in den Optionen, gespeichert und wirksam in Leser, Merken und Suche. Kostenlos als Sadaqa.",
-  "notesAr": "تحديث 2.7.0: منزلق جديد لحجم خط الترجمة في الخيارات، يُحفظ ويعمل في القراءة والحفظ والبحث. مجاني كصدقة.",
-  "notesEn": "Update 2.7.0: New slider for translation font size in Options, saved and applied in reader, memorize and search. Free as Sadaqa.",
+  "notesDe": "Update 2.7.0: Rezitator-Karte kompakt und einklappbar – eingeklappt nur eine schmale Zeile, Lesen und Scrollen frei, nur ein Offline-Knopf. Kostenlos als Sadaqa.",
+  "notesAr": "تحديث 2.7.0: بطاقة القارئ مدمجة وقابلة للطي – سطر ضيق واحد عند الطي، قراءة وتمرير بحرية، وزر تنزيل واحد فقط. مجاني كصدقة.",
+  "notesEn": "Update 2.7.0: Reciter card compact and collapsible – one slim line when collapsed, reading and scrolling free, only one offline button. Free as Sadaqa.",
   "versionCode": 46,
   "versionName": "2.7.0",
   "androidVersionCode": 46,
   "androidVersionName": "2.7.0",
   "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.0.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.0: Neuer Regler für die Schriftgröße der Übersetzung in den Optionen, gespeichert und wirksam in Leser, Merken und Suche. Kostenlos als Sadaqa.\nتحديث 2.7.0: منزلق جديد لحجم خط الترجمة في الخيارات، يُحفظ ويعمل في القراءة والحفظ والبحث. مجاني كصدقة.\nUpdate 2.7.0: New slider for translation font size in Options, saved and applied in reader, memorize and search. Free as Sadaqa.",
-  "changelogDe": "Update 2.7.0: Neuer Regler für die Schriftgröße der Übersetzung in den Optionen, gespeichert und wirksam in Leser, Merken und Suche. Kostenlos als Sadaqa.",
-  "changelogAr": "تحديث 2.7.0: منزلق جديد لحجم خط الترجمة في الخيارات، يُحفظ ويعمل في القراءة والحفظ والبحث. مجاني كصدقة.",
-  "changelogEn": "Update 2.7.0: New slider for translation font size in Options, saved and applied in reader, memorize and search. Free as Sadaqa."
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.0: Rezitator-Karte kompakt und einklappbar – eingeklappt nur eine schmale Zeile, Lesen und Scrollen frei, nur ein Offline-Knopf. Kostenlos als Sadaqa.\nتحديث 2.7.0: بطاقة القارئ مدمجة وقابلة للطي – سطر ضيق واحد عند الطي، قراءة وتمرير بحرية، وزر تنزيل واحد فقط. مجاني كصدقة.\nUpdate 2.7.0: Reciter card compact and collapsible – one slim line when collapsed, reading and scrolling free, only one offline button. Free as Sadaqa.",
+  "changelogDe": "Update 2.7.0: Rezitator-Karte kompakt und einklappbar – eingeklappt nur eine schmale Zeile, Lesen und Scrollen frei, nur ein Offline-Knopf. Kostenlos als Sadaqa.",
+  "changelogAr": "تحديث 2.7.0: بطاقة القارئ مدمجة وقابلة للطي – سطر ضيق واحد عند الطي، قراءة وتمرير بحرية، وزر تنزيل واحد فقط. مجاني كصدقة.",
+  "changelogEn": "Update 2.7.0: Reciter card compact and collapsible – one slim line when collapsed, reading and scrolling free, only one offline button. Free as Sadaqa."
 }
