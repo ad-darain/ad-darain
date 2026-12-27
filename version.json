@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 54,
-  "version": "v54",
+  "pwaVersion": 55,
+  "version": "v55",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Version 3.0.5: Update-Hinweis repariert – die App prüft jetzt bei jedem Öffnen, auch aus dem Hintergrund, und ohne Cache-Blockade.",
-  "notesAr": "الإصدار 3.0.5: تم إصلاح إشعار التحديث – يتحقق التطبيق الآن عند كل فتح، حتى من الخلفية، ودون حظر من الذاكرة المؤقتة.",
-  "notesEn": "Version 3.0.5: Update notice fixed – the app now checks on every open, including from the background, with no cache blocking.",
+  "notesDe": "Version 3.0.5 / PWA v55: Versionsanzeige korrigiert. Update-Hinweis repariert – die App prüft jetzt bei jedem Öffnen, auch aus dem Hintergrund, und ohne Cache-Blockade.",
+  "notesAr": "الإصدار 3.0.5 / PWA v55: تم تصحيح عرض الإصدار. تم إصلاح إشعار التحديث – يتحقق التطبيق الآن عند كل فتح، حتى من الخلفية، ودون حظر من الذاكرة المؤقتة.",
+  "notesEn": "Version 3.0.5 / PWA v55: Version display corrected. Update notice fixed – the app now checks on every open, including from the background, with no cache blocking.",
   "versionCode": 64,
   "versionName": "3.0.5",
   "androidVersionCode": 64,
   "androidVersionName": "3.0.5",
   "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.5.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.5: Update-Hinweis repariert – die App prüft jetzt bei jedem Öffnen, auch aus dem Hintergrund, und ohne Cache-Blockade.",
-  "changelogDe": "Version 3.0.5: Update-Hinweis repariert – die App prüft jetzt bei jedem Öffnen, auch aus dem Hintergrund, und ohne Cache-Blockade.",
-  "changelogAr": "الإصدار 3.0.5: تم إصلاح إشعار التحديث – يتحقق التطبيق الآن عند كل فتح، حتى من الخلفية، ودون حظر من الذاكرة المؤقتة.",
-  "changelogEn": "Version 3.0.5: Update notice fixed – the app now checks on every open, including from the background, with no cache blocking."
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.5 / PWA v55: Versionsanzeige korrigiert. Update-Hinweis repariert – die App prüft jetzt bei jedem Öffnen, auch aus dem Hintergrund, und ohne Cache-Blockade.",
+  "changelogDe": "Version 3.0.5 / PWA v55: Versionsanzeige korrigiert. Update-Hinweis repariert – die App prüft jetzt bei jedem Öffnen, auch aus dem Hintergrund, und ohne Cache-Blockade.",
+  "changelogAr": "الإصدار 3.0.5 / PWA v55: تم تصحيح عرض الإصدار. تم إصلاح إشعار التحديث – يتحقق التطبيق الآن عند كل فتح، حتى من الخلفية، ودون حظر من الذاكرة المؤقتة.",
+  "changelogEn": "Version 3.0.5 / PWA v55: Version display corrected. Update notice fixed – the app now checks on every open, including from the background, with no cache blocking."
 }
