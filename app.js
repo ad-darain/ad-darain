@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=30;
+const PWA_VERSION=31;
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -80,7 +80,7 @@ const en=()=>S.lang==='en';
 const trText=x=>en()?(EN_DATA[x]||EN_UI[x]||x):x;
 const t=(de,arab,eng)=>ar()?arab:en()?(eng||EN_UI[de]||EN_DATA[de]||de):de;
 const bi=o=>o?(ar()?o.ar:en()?(o.en||trText(o.de)):o.de):'';
-const ayahTrans=a=>en()?(a.enText||a.en||a.de):a.de;
+const ayahTrans=a=>en()?(a.enText||a.en||''):a.de;
 let SURAHS=[],ayahIndex=new Map();
 const ICONS={
  home:'<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
@@ -183,7 +183,7 @@ function viewSearch(){
  let h=`<input class="search-field" id="searchInput" placeholder="${t('Nach arabisch oder Deutsch suchen','ابحث بالعربية أو الألمانية','Search in Arabic, German or English')}" value="${esc(S.searchQuery)}">`;
  if(S.searching)h+='<div class="spinner"></div>';
  else if(S.searchQuery.trim()&&!S.searchResults.length)h+=`<div class="center-box">${t('Keine Ergebnisse','لا توجد نتائج')}</div>`;
- else h+=`<div class="body-small" style="padding:0 16px 4px">${t(`${S.searchTotal} Ergebnis${S.searchTotal===1?'':'se'}${S.searchTotal>S.searchResults.length?` (erste ${S.searchResults.length} gezeigt)`:''}`,`${S.searchTotal} نتيجة${S.searchTotal>S.searchResults.length?` (تُعرض أول ${S.searchResults.length})`:''}`,`${S.searchTotal} result${S.searchTotal===1?'':'s'}${S.searchTotal>S.searchResults.length?` (showing first ${S.searchResults.length})`:''}`)}</div>`+'<div class="list">'+S.searchResults.map(r=>`<button class="card clickable pad" style="text-align:start" data-open="${r.surah}">${!ar()?`<div class="label-medium">${en()?'Surah':'Sure'} ${esc(r.en)}: ${en()?'Ayah':'Vers'} ${r.ayah} · ${r.rev==='Meccan'?t('Mekkanisch','مكية'):t('Medinensisch','مدنية')}</div>`:''}<div class="arabic label-medium">${esc(r.arName)}: الآية ${r.ayah} · ${r.rev==='Meccan'?'مكية':'مدنية'}</div><div class="arabic" style="font-size:22px;line-height:38px;padding-top:4px">${esc(r.ar)}</div><div class="body-medium" style="padding-top:6px">${esc(en()&&r.enText?r.enText:r.de)}</div></button>`).join('')+'</div>';
+ else h+=`<div class="body-small" style="padding:0 16px 4px">${t(`${S.searchTotal} Ergebnis${S.searchTotal===1?'':'se'}${S.searchTotal>S.searchResults.length?` (erste ${S.searchResults.length} gezeigt)`:''}`,`${S.searchTotal} نتيجة${S.searchTotal>S.searchResults.length?` (تُعرض أول ${S.searchResults.length})`:''}`,`${S.searchTotal} result${S.searchTotal===1?'':'s'}${S.searchTotal>S.searchResults.length?` (showing first ${S.searchResults.length})`:''}`)}</div>`+'<div class="list">'+S.searchResults.map(r=>`<button class="card clickable pad" style="text-align:start" data-open="${r.surah}">${!ar()?`<div class="label-medium">${en()?'Surah':'Sure'} ${esc(r.en)}: ${en()?'Ayah':'Vers'} ${r.ayah} · ${r.rev==='Meccan'?t('Mekkanisch','مكية'):t('Medinensisch','مدنية')}</div>`:''}<div class="arabic label-medium">${esc(r.arName)}: الآية ${r.ayah} · ${r.rev==='Meccan'?'مكية':'مدنية'}</div><div class="arabic" style="font-size:22px;line-height:38px;padding-top:4px">${esc(r.ar)}</div><div class="body-medium" style="padding-top:6px">${esc(en()?(r.enText||''):r.de)}</div></button>`).join('')+'</div>';
  return h;
 }
 function doSearch(q){
@@ -358,7 +358,7 @@ function viewQibla(){
   h+='</div>';
  }else if(S.qiblaMode==='KARTE'){
   const cached=store.get('mapCached',false);
-  h+=`<div style="display:flex;flex-direction:column;gap:8px">${cached?`<iframe class="map-frame" title="Karte" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lon-0.02}%2C${p.lat-0.012}%2C${p.lon+0.02}%2C${p.lat+0.012}&layer=mapnik&marker=${p.lat}%2C${p.lon}"></iframe><div class="body-medium">${t(`Karte geladen. Norden ist oben, Qibla ${Math.round(q)}° von Nord (${cardinal(q)}).`,'تم تحميل الخريطة. الشمال في الأعلى.',`Map loaded. North is up, Qibla ${Math.round(q)}° from north (${cardinal(q)}).`)}</div>`:`<div class="body-medium">${t('Noch keine Karte für diesen Ort gespeichert. Einmal mit Internet laden, danach offline nutzbar.','لا توجد خريطة محفوظة لهذا المكان بعد. حمّلها مرة بالإنترنت ثم استخدمها دون اتصال.')}</div><div><button class="outline-btn" id="btnCacheMap">${t('Karte für diesen Ort herunterladen','تنزيل خريطة هذا الموقع')}</button></div>`}<div class="body-small">© OpenStreetMap contributors (ODbL) · OpenFreeMap</div><div class="body-small">${t('Norden ist auf der Karte immer oben. Der Qibla-Winkel gilt ab deinem Standort.','الشمال دائمًا في أعلى الخريطة.')}</div></div>`;
+  h+=`<div style="display:flex;flex-direction:column;gap:8px">${cached?`<iframe class="map-frame" title="${t('Karte','الخريطة','Map')}" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lon-0.02}%2C${p.lat-0.012}%2C${p.lon+0.02}%2C${p.lat+0.012}&layer=mapnik&marker=${p.lat}%2C${p.lon}"></iframe><div class="body-medium">${t(`Karte geladen. Norden ist oben, Qibla ${Math.round(q)}° von Nord (${cardinal(q)}).`,'تم تحميل الخريطة. الشمال في الأعلى.',`Map loaded. North is up, Qibla ${Math.round(q)}° from north (${cardinal(q)}).`)}</div>`:`<div class="body-medium">${t('Noch keine Karte für diesen Ort gespeichert. Einmal mit Internet laden, danach offline nutzbar.','لا توجد خريطة محفوظة لهذا المكان بعد. حمّلها مرة بالإنترنت ثم استخدمها دون اتصال.')}</div><div><button class="outline-btn" id="btnCacheMap">${t('Karte für diesen Ort herunterladen','تنزيل خريطة هذا الموقع')}</button></div>`}<div class="body-small">© OpenStreetMap contributors (ODbL) · OpenFreeMap</div><div class="body-small">${t('Norden ist auf der Karte immer oben. Der Qibla-Winkel gilt ab deinem Standort.','الشمال دائمًا في أعلى الخريطة.')}</div></div>`;
  }else if(S.qiblaMode==='SONNE'){
   const now=new Date(),{decl,noon}=sunPos(now,p.lat,p.lon);
   const mins=now.getHours()*60+now.getMinutes(),ha=rad((mins-noon)/4);
@@ -369,7 +369,7 @@ function viewQibla(){
   h+=`<div class="body-medium" style="text-align:start"><div style="font-weight:600">${t('So geht es:','الطريقة:')}</div><div>${t('1. Halte das Handy flach und die obere Kante in Richtung Sonne.','1. اجعل الهاتف أفقيًا والحافة العلوية نحو الشمس.')}</div><div>${t('2. Drehe die Rose mit dem Finger, bis die gelbe Sonnen-Markierung oben steht.','2. أدر البوصلة بإصبعك حتى تصبح علامة الشمس الصفراء في الأعلى.')}</div><div>${t('3. Jetzt zeigt der rote Qibla-Pfeil die richtige Richtung.','3. الآن يشير سهم القبلة الأحمر إلى الاتجاه الصحيح.')}</div></div><button class="outline-btn" id="btnSunReset">${t('Rose zurücksetzen','إعادة ضبط البوصلة')}</button></div>`;
  }else{
   const dist=haversine(p.lat,p.lon,21.4225,39.8262);
-  h+=`<div style="display:flex;flex-direction:column;gap:8px">${navigator.onLine?`<iframe class="map-frame" title="Online-Karte" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lon-0.02}%2C${p.lat-0.012}%2C${p.lon+0.02}%2C${p.lat+0.012}&layer=mapnik&marker=${p.lat}%2C${p.lon}"></iframe>`:`<div class="body-medium">${t('Kein Internet. Nutze Karte offline, Sonne oder Kompass/GPS.','لا يوجد إنترنت.')}</div>`}<div class="body-medium">${t(`Qibla ${Math.round(q)}° von Nord (${cardinal(q)}) · Entfernung zur Kaaba ca. ${Math.round(dist)} km`,`القبلة ${Math.round(q)}° · المسافة إلى الكعبة نحو ${Math.round(dist)} كم`,`Qibla ${Math.round(q)}° from north (${cardinal(q)}) · Distance to the Kaaba approx. ${Math.round(dist)} km`)}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="outline-btn" id="btnOnlineRefresh">${t('Aktualisieren','تحديث')}</button><a class="outline-btn" style="text-decoration:none" href="https://www.google.com/maps/dir/?api=1&destination=21.4225,39.8262" target="_blank" rel="noopener">${t('In Karten-App öffnen','فتح في تطبيق الخرائط')}</a></div><div class="body-small">© OpenStreetMap contributors (ODbL) · OpenFreeMap</div></div>`;
+  h+=`<div style="display:flex;flex-direction:column;gap:8px">${navigator.onLine?`<iframe class="map-frame" title="${t('Online-Karte','خريطة مباشرة','Online map')}" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lon-0.02}%2C${p.lat-0.012}%2C${p.lon+0.02}%2C${p.lat+0.012}&layer=mapnik&marker=${p.lat}%2C${p.lon}"></iframe>`:`<div class="body-medium">${t('Kein Internet. Nutze Karte offline, Sonne oder Kompass/GPS.','لا يوجد إنترنت.')}</div>`}<div class="body-medium">${t(`Qibla ${Math.round(q)}° von Nord (${cardinal(q)}) · Entfernung zur Kaaba ca. ${Math.round(dist)} km`,`القبلة ${Math.round(q)}° · المسافة إلى الكعبة نحو ${Math.round(dist)} كم`,`Qibla ${Math.round(q)}° from north (${cardinal(q)}) · Distance to the Kaaba approx. ${Math.round(dist)} km`)}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="outline-btn" id="btnOnlineRefresh">${t('Aktualisieren','تحديث')}</button><a class="outline-btn" style="text-decoration:none" href="https://www.google.com/maps/dir/?api=1&destination=21.4225,39.8262" target="_blank" rel="noopener">${t('In Karten-App öffnen','فتح في تطبيق الخرائط')}</a></div><div class="body-small">© OpenStreetMap contributors (ODbL) · OpenFreeMap</div></div>`;
  }
  return h;
 }
@@ -1109,7 +1109,7 @@ async function init(){
  const adhanParam=new URLSearchParams(location.search).get('adhan');
  if(adhanParam){S.tab=3;render();playAdhanNow();
   history.replaceState(null,'',location.pathname)}
- setInterval(()=>{const el=$('nextPrayer');if(el&&S.prayer.hasLocation){const nx=nextPrayer();el.textContent=t(`Nächstes Gebet: ${nx.label} in ${fmtDur(nx.time-new Date())}`,`الصلاة القادمة: ${nx.label} بعد ${fmtDur(nx.time-new Date())}`)}},1000);
+ setInterval(()=>{const el=$('nextPrayer');if(el&&S.prayer.hasLocation){const nx=nextPrayer();el.textContent=t(`Nächstes Gebet: ${nx.label} in ${fmtDur(nx.time-new Date())}`,`الصلاة القادمة: ${nx.label} بعد ${fmtDur(nx.time-new Date())}`,`Next prayer: ${nx.label} in ${fmtDur(nx.time-new Date())}`)}},1000);
  showInstallGuide();
 }
 function showInstallGuide(){
