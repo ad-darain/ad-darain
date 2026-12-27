@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 27,
-  "version": "v27",
+  "pwaVersion": 28,
+  "version": "v28",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "PWA v27: Yasser ad-Dussary Murattal spielt jetzt auch bei den Ayat (Leser und Merken) – Ayah-Play startet und stoppt an den Zeitmarken der ganzen Sure, Wiederholen und Offline über die geladene Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
-  "notesAr": "PWA v27: ياسر الدوسري مرتل يعمل الآن عند الآيات أيضًا (القراءة والحفظ) – يبدأ تشغيل الآية ويتوقف عند علاماتها الزمنية في السورة كاملة، مع التكرار والتشغيل دون اتصال عبر السورة المنزّلة. مجاني كصدقة. يبقى Android 2.6.8.",
-  "notesEn": "PWA v27: Yasser ad-Dussary Murattal now plays at the ayahs too (reader and memorize) – ayah play starts and stops at the timestamps in the full surah, with repeat and offline via the downloaded surah. Free as Sadaqa. Android remains 2.6.8.",
+  "notesDe": "Update: Sichtbarer Wiedergabe-Modus Durchhören / Ayah einzeln / Merken. Zeitmarken-Rezitatoren laufen im Durchhören ohne Sprung weiter, online und offline. Kostenlos als Sadaqa.",
+  "notesAr": "تحديث: وضع تشغيل ظاهر: استماع متواصل / آية واحدة / حفظ. قرّاء العلامات الزمنية يستمرون دون قفزة، عبر الإنترنت ودون اتصال. مجاني كصدقة.",
+  "notesEn": "Update: Visible playback mode Continuous / Single ayah / Memorize. Timestamp reciters continue without a jump, online and offline. Free as Sadaqa.",
   "versionCode": 44,
   "versionName": "2.6.8",
   "androidVersionCode": 44,
   "androidVersionName": "2.6.8",
   "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nPWA v27: Yasser ad-Dussary Murattal spielt jetzt auch bei den Ayat (Leser und Merken) – Ayah-Play startet und stoppt an den Zeitmarken der ganzen Sure, Wiederholen und Offline über die geladene Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.\nPWA v27: ياسر الدوسري مرتل يعمل الآن عند الآيات أيضًا (القراءة والحفظ) – يبدأ تشغيل الآية ويتوقف عند علاماتها الزمنية في السورة كاملة، مع التكرار والتشغيل دون اتصال عبر السورة المنزّلة. مجاني كصدقة. يبقى Android 2.6.8.\nPWA v27: Yasser ad-Dussary Murattal now plays at the ayahs too (reader and memorize) – ayah play starts and stops at the timestamps in the full surah, with repeat and offline via the downloaded surah. Free as Sadaqa. Android remains 2.6.8.",
-  "changelogDe": "PWA v27: Yasser ad-Dussary Murattal spielt jetzt auch bei den Ayat (Leser und Merken) – Ayah-Play startet und stoppt an den Zeitmarken der ganzen Sure, Wiederholen und Offline über die geladene Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
-  "changelogAr": "PWA v27: ياسر الدوسري مرتل يعمل الآن عند الآيات أيضًا (القراءة والحفظ) – يبدأ تشغيل الآية ويتوقف عند علاماتها الزمنية في السورة كاملة، مع التكرار والتشغيل دون اتصال عبر السورة المنزّلة. مجاني كصدقة. يبقى Android 2.6.8.",
-  "changelogEn": "PWA v27: Yasser ad-Dussary Murattal now plays at the ayahs too (reader and memorize) – ayah play starts and stops at the timestamps in the full surah, with repeat and offline via the downloaded surah. Free as Sadaqa. Android remains 2.6.8."
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate: Sichtbarer Wiedergabe-Modus Durchhören / Ayah einzeln / Merken. Zeitmarken-Rezitatoren laufen im Durchhören ohne Sprung weiter, online und offline. Kostenlos als Sadaqa.\nتحديث: وضع تشغيل ظاهر: استماع متواصل / آية واحدة / حفظ. قرّاء العلامات الزمنية يستمرون دون قفزة، عبر الإنترنت ودون اتصال. مجاني كصدقة.\nUpdate: Visible playback mode Continuous / Single ayah / Memorize. Timestamp reciters continue without a jump, online and offline. Free as Sadaqa.",
+  "changelogDe": "Update: Sichtbarer Wiedergabe-Modus Durchhören / Ayah einzeln / Merken. Zeitmarken-Rezitatoren laufen im Durchhören ohne Sprung weiter, online und offline. Kostenlos als Sadaqa.",
+  "changelogAr": "تحديث: وضع تشغيل ظاهر: استماع متواصل / آية واحدة / حفظ. قرّاء العلامات الزمنية يستمرون دون قفزة، عبر الإنترنت ودون اتصال. مجاني كصدقة.",
+  "changelogEn": "Update: Visible playback mode Continuous / Single ayah / Memorize. Timestamp reciters continue without a jump, online and offline. Free as Sadaqa."
 }
