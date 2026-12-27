@@ -59,7 +59,7 @@ function ad_sanitize_settings($s): ?array {
         'offsets' => $offsets,
         'perPrayer' => $per,
         'lang' => (($s['lang'] ?? 'de') === 'ar') ? 'ar' : 'de',
-        'sound' => (($s['sound'] ?? 'ADHAN') === 'BEEP') ? 'BEEP' : 'ADHAN',
+        'sound' => in_array(($s['sound'] ?? 'ADHAN'), ['ADHAN','ADAM','MAKKAH','MADINAH','BEEP'], true) ? $s['sound'] : 'ADHAN',
         'tz' => $tz,
     ];
 }

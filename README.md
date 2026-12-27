@@ -59,7 +59,7 @@ nicht-kommerzielle Nutzung), Koran-Audio und arabischer Tafsir (التفسير �
 (quran.com), nur Streaming bzw. privater Offline-Speicher auf
 Nutzerwunsch (Tafsir-Cache höchstens 7 Tage), keine
 Weiterverbreitung, sowie Schriften. Wudu-/Salah-Audiodateien sind
-eigene Aufnahmen des Projekts, Adhan-Audio CC0 (Wikimedia Commons). Für diese
+eigene Aufnahmen des Projekts, Adhan-Stimmen: Aaqib Azeez und Adam-synagda CC0 1.0, Mekka (Seyfula Islam) und Medina (ejaz215) CC BY 3.0, Wikimedia Commons. Für diese
 Inhalte gelten die Bedingungen der jeweiligen Rechteinhaber.
 
 ---

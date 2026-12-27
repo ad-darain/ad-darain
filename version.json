@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 47,
-  "version": "v47",
+  "pwaVersion": 52,
+  "version": "v52",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Version 3.0: Arabischer Tafsir (التفسير الميسر) als sichtbarer Balken unter jeder Ayah – in PWA und App, in Leser, Suche, Merken und Lesezeichen. Korantext in Uthmani-Schrift wie im gedruckten Mushaf.",
-  "notesAr": "الإصدار 3.0: التفسير الميسر شريط واضح تحت كل آية في التطبيق والمتصفح. النص بالرسم العثماني كما في المصحف المطبوع.",
-  "notesEn": "Version 3.0: Arabic tafsir (Al-Muyassar) as a visible bar under every ayah in PWA and app. Quran text in Uthmani script as in the printed Mushaf.",
-  "versionCode": 59,
-  "versionName": "3.0",
-  "androidVersionCode": 59,
-  "androidVersionName": "3.0",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0: Arabischer Tafsir (التفسير الميسر) als sichtbarer Balken unter jeder Ayah – in PWA und App, in Leser, Suche, Merken und Lesezeichen. Korantext in Uthmani-Schrift wie im gedruckten Mushaf.",
-  "changelogDe": "Version 3.0: Arabischer Tafsir (التفسير الميسر) als sichtbarer Balken unter jeder Ayah – in PWA und App, in Leser, Suche, Merken und Lesezeichen. Korantext in Uthmani-Schrift wie im gedruckten Mushaf.",
-  "changelogAr": "الإصدار 3.0: التفسير الميسر شريط واضح تحت كل آية في التطبيق والمتصفح. النص بالرسم العثماني كما في المصحف المطبوع.",
-  "changelogEn": "Version 3.0: Arabic tafsir (Al-Muyassar) as a visible bar under every ayah in PWA and app. Quran text in Uthmani script as in the printed Mushaf."
+  "notesDe": "Version 3.0.2: Vier Muezzin-Stimmen zur Auswahl (Aaqib Azeez, Adam, Mekka, Medina) plus Piepton, mit Hörprobe – in App und PWA. Arabischer Tafsir steht wie die Übersetzung unter der Ayah.",
+  "notesAr": "الإصدار 3.0.2: أربعة أصوات مؤذنين للاختيار (عاقب عزيز، آدم، مكة، المدينة) مع نغمة قصيرة واستماع تجريبي، في التطبيق والمتصفح.",
+  "notesEn": "Version 3.0.2: Four muezzin voices to choose from (Aaqib Azeez, Adam, Makkah, Madinah) plus beep, with preview – in app and PWA.",
+  "versionCode": 61,
+  "versionName": "3.0.2",
+  "androidVersionCode": 61,
+  "androidVersionName": "3.0.2",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.2.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.2: Vier Muezzin-Stimmen zur Auswahl (Aaqib Azeez, Adam, Mekka, Medina) plus Piepton, mit Hörprobe – in App und PWA. Arabischer Tafsir steht wie die Übersetzung unter der Ayah.",
+  "changelogDe": "Version 3.0.2: Vier Muezzin-Stimmen zur Auswahl (Aaqib Azeez, Adam, Mekka, Medina) plus Piepton, mit Hörprobe – in App und PWA. Arabischer Tafsir steht wie die Übersetzung unter der Ayah.",
+  "changelogAr": "الإصدار 3.0.2: أربعة أصوات مؤذنين للاختيار (عاقب عزيز، آدم، مكة، المدينة) مع نغمة قصيرة واستماع تجريبي، في التطبيق والمتصفح.",
+  "changelogEn": "Version 3.0.2: Four muezzin voices to choose from (Aaqib Azeez, Adam, Makkah, Madinah) plus beep, with preview – in app and PWA."
 }
