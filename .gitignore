@@ -1,10 +1,9 @@
 # Niemals hochladen: Server-Geheimnisse und Nutzerdaten
+# push.php / push-lib.php / push-cron.php sind reiner Code ohne Geheimnisse
+# und gehören ins Repo, damit ein Deploy sie nicht löscht.
 push-config.php
 push-subs.php
 push-sent.php
-push-cron.php
-push-lib.php
-push.php
 .env
 *.env
 *.pem
