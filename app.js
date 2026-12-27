@@ -1,6 +1,6 @@
 'use strict';
-const PWA_VERSION=35;
-const APP_VERSION_NAME='2.7.1';
+const PWA_VERSION=36;
+const APP_VERSION_NAME='2.7.3';
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -554,7 +554,7 @@ async function validateRecitationDownloads(){
 }
 
 function playbackMode(){if(['continuous','single','memorize'].includes(S.playbackMode))return S.playbackMode;return S.repeatOne?'memorize':'continuous'}
-function setPlaybackMode(m){if(!['continuous','single','memorize'].includes(m))return;S.playbackMode=m;S.repeatOne=m==='memorize';player.loop=false;saveAll();render()}
+function setPlaybackMode(m){if(!['continuous','single','memorize'].includes(m))return;S.playbackMode=m;S.repeatOne=m==='memorize';player.loop=false;saveAll();if(m==='memorize'&&S.playing&&!player.paused){try{player.currentTime=activeSegment?segmentStart:0}catch(e){}player.play().catch(()=>{})}render()}
 function playbackModeHtml(){
  const m=playbackMode(),opts=[['continuous',t('Durchhören','استماع متواصل','Continuous')],['single',t('Ayah einzeln','آية واحدة','Single ayah')],['memorize',t('Merken / Wiederholen','حفظ / تكرار','Memorize / repeat')]];
  return `<div class="body-small" style="margin-top:8px">${t('Wiedergabe-Modus','وضع التشغيل','Playback mode')}</div><div class="reciter-actions" role="group" aria-label="${t('Wiedergabe-Modus','وضع التشغيل','Playback mode')}">${opts.map(o=>`<button class="${m===o[0]?'primary-btn':'outline-btn'}" data-playback-mode="${o[0]}" aria-pressed="${m===o[0]}">${o[1]}</button>`).join('')}</div><div class="body-small">${m==='continuous'?t('Läuft ohne Sprung zur nächsten Ayah weiter.','يستمر إلى الآية التالية دون قفزة.','Continues to the next ayah without a jump.'):m==='single'?t('Stoppt am Ende der angetippten Ayah.','يتوقف عند نهاية الآية المختارة.','Stops at the end of the tapped ayah.'):t('Wiederholt dieselbe Ayah zum Merken.','يكرر الآية نفسها للحفظ.','Repeats the same ayah for memorization.')}</div>`;
