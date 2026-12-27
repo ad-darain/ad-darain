@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F7F3E8">
-<link rel="stylesheet" href="style.css?v=37">
+<meta name="theme-color" content="#F6F0DF">
+<link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 <div id="splash" class="splash">
@@ -30,7 +30,7 @@
 <main id="content" class="content" hidden></main>
 <nav id="bottomnav" class="bottomnav" hidden></nav>
 <div id="installGuide" class="install-guide" hidden></div>
-<script src="data.js?v=37"></script>
-<script src="app.js?v=37"></script>
+<script src="data.js?v=39"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>

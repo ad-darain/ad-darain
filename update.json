@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 37,
-  "version": "v37",
+  "pwaVersion": 39,
+  "version": "v39",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update 2.7.4 (Phase 1): Neues Smaragd-Grün mit Gold und Creme statt Lila. Voralarm einstellbar (Minuten vor dem Gebet, Benachrichtigung/Push). Hijri-Monatskalender. Gebetszeiten klar als berechnet beschriftet (DE/AR/EN) – keine Moschee-/Iqama-Zeiten. Kostenlos als Sadaqa.",
-  "notesAr": "تحديث 2.7.4 (المرحلة 1): أخضر زمردي جديد مع الذهبي والكريمي بدل البنفسجي. تنبيه قبل الصلاة قابل للضبط (دقائق قبل الصلاة، إشعار). تقويم هجري شهري. مواقيت الصلاة موسومة بوضوح بأنها محسوبة – وليست مواقيت مسجد أو إقامة. مجاني كصدقة.",
-  "notesEn": "Update 2.7.4 (Phase 1): New emerald green with gold and cream instead of purple. Adjustable pre-alarm (minutes before prayer, notification/push). Hijri month calendar. Prayer times clearly labelled as calculated – not mosque/Iqamah times. Free as Sadaqa.",
-  "versionCode": 50,
-  "versionName": "2.7.4",
-  "androidVersionCode": 50,
-  "androidVersionName": "2.7.4",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.4.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.4 (Phase 1): Neues Smaragd-Grün mit Gold und Creme statt Lila. Voralarm einstellbar (Minuten vor dem Gebet, Benachrichtigung/Push). Hijri-Monatskalender. Gebetszeiten klar als berechnet beschriftet (DE/AR/EN) – keine Moschee-/Iqama-Zeiten. Kostenlos als Sadaqa.\nتحديث 2.7.4 (المرحلة 1): أخضر زمردي جديد مع الذهبي والكريمي بدل البنفسجي. تنبيه قبل الصلاة قابل للضبط (دقائق قبل الصلاة، إشعار). تقويم هجري شهري. مواقيت الصلاة موسومة بوضوح بأنها محسوبة – وليست مواقيت مسجد أو إقامة. مجاني كصدقة.\nUpdate 2.7.4 (Phase 1): New emerald green with gold and cream instead of purple. Adjustable pre-alarm (minutes before prayer, notification/push). Hijri month calendar. Prayer times clearly labelled as calculated – not mosque/Iqamah times. Free as Sadaqa.",
-  "changelogDe": "Update 2.7.4 (Phase 1): Neues Smaragd-Grün mit Gold und Creme statt Lila. Voralarm einstellbar (Minuten vor dem Gebet, Benachrichtigung/Push). Hijri-Monatskalender. Gebetszeiten klar als berechnet beschriftet (DE/AR/EN) – keine Moschee-/Iqama-Zeiten. Kostenlos als Sadaqa.",
-  "changelogAr": "تحديث 2.7.4 (المرحلة 1): أخضر زمردي جديد مع الذهبي والكريمي بدل البنفسجي. تنبيه قبل الصلاة قابل للضبط (دقائق قبل الصلاة، إشعار). تقويم هجري شهري. مواقيت الصلاة موسومة بوضوح بأنها محسوبة – وليست مواقيت مسجد أو إقامة. مجاني كصدقة.",
-  "changelogEn": "Update 2.7.4 (Phase 1): New emerald green with gold and cream instead of purple. Adjustable pre-alarm (minutes before prayer, notification/push). Hijri month calendar. Prayer times clearly labelled as calculated – not mosque/Iqamah times. Free as Sadaqa."
+  "notesDe": "Update 2.7.5: Koran-Audio nur noch als Streaming von Quran Foundation (quran.com), Offline-Downloads im privaten IndexedDB-Speicher der App. Credits ergänzt, eigener Programmcode MIT.",
+  "notesAr": "تحديث 2.7.5: صوت القرآن بالبث من Quran Foundation (quran.com) فقط، والتنزيلات دون اتصال في التخزين الخاص بالتطبيق. أُضيفت الاعتمادات.",
+  "notesEn": "Update 2.7.5: Quran audio only as streaming from Quran Foundation (quran.com), offline downloads in the app private IndexedDB storage. Credits added, own program code MIT.",
+  "versionCode": 51,
+  "versionName": "2.7.5",
+  "androidVersionCode": 51,
+  "androidVersionName": "2.7.5",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.5.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.5: Koran-Audio nur noch als Streaming von Quran Foundation (quran.com), Offline-Downloads im privaten IndexedDB-Speicher der App. Credits ergänzt, eigener Programmcode MIT.",
+  "changelogDe": "Update 2.7.5: Koran-Audio nur noch als Streaming von Quran Foundation (quran.com), Offline-Downloads im privaten IndexedDB-Speicher der App. Credits ergänzt, eigener Programmcode MIT.",
+  "changelogAr": "تحديث 2.7.5: صوت القرآن بالبث من Quran Foundation (quran.com) فقط، والتنزيلات دون اتصال في التخزين الخاص بالتطبيق. أُضيفت الاعتمادات.",
+  "changelogEn": "Update 2.7.5: Quran audio only as streaming from Quran Foundation (quran.com), offline downloads in the app private IndexedDB storage. Credits added, own program code MIT."
 }

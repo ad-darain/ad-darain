@@ -28,7 +28,7 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Diese Version
 
-Stand: **2.7.4** (Android-Anzeige), PWA v37 (2026-12-27). Phase 1: Smaragd #0B5138 + Gold #C9A227 + Creme statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
+Stand: **2.7.5** (Android-Anzeige), PWA v39 (2026-12-27). Phase 1: Waldgrün #1E5B2E + Bronze #B7791F + Beige statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
 Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
 (https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
 
@@ -52,9 +52,14 @@ python3 -m http.server 8000
 
 ## Lizenz
 
-Noch nicht festgelegt. Vor einer freien Lizenz müssen die Rechte an
-Übersetzung und Audioaufnahmen abschließend geklärt werden.
-Bis dahin: alle Rechte vorbehalten; Nutzung der App selbst ist kostenlos.
+Der eigene Programmcode steht unter der MIT-Lizenz (siehe `LICENSE`).
+Nicht unter MIT stehen fremde Inhalte mit eigenen Rechten, insbesondere
+Koran-Übersetzungen (Abu Rida Deutsch, Pickthall Englisch über Tanzil,
+nicht-kommerzielle Nutzung), Koran-Audio: Quran Foundation (quran.com), nur Streaming bzw.
+privater IndexedDB-Offline-Speicher auf Nutzerwunsch, keine
+Weiterverbreitung, sowie Schriften. Wudu-/Salah-Audiodateien sind
+eigene Aufnahmen des Projekts, Adhan-Audio CC0 (Wikimedia Commons). Für diese
+Inhalte gelten die Bedingungen der jeweiligen Rechteinhaber.
 
 ---
 
