@@ -28,7 +28,7 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Diese Version
 
-Stand: **2.7.9** (Android-Anzeige), PWA v43 (2026-12-27). Phase 1: Waldgrün #1E5B2E + Bronze #B7791F + Beige statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
+Stand: **2.7.10** (Android-Anzeige), PWA v44 (2026-12-27). Arabischer Korantext in normaler Imlāʾī-Schreibweise (Tanzil `quran-simple`, CC BY 3.0), gegen Quran Foundation `text_imlaei` gegengeprüft. Phase 1: Waldgrün #1E5B2E + Bronze #B7791F + Beige statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
 Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
 (https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
 
@@ -54,7 +54,7 @@ python3 -m http.server 8000
 
 Der eigene Programmcode steht unter der MIT-Lizenz (siehe `LICENSE`).
 Nicht unter MIT stehen fremde Inhalte mit eigenen Rechten, insbesondere
-Koran-Übersetzungen (Abu Rida Deutsch, Pickthall Englisch über Tanzil,
+arabischer Korantext (Tanzil `quran-simple`, Imlāʾī-Schrift, CC BY 3.0), Koran-Übersetzungen (Abu Rida Deutsch, Pickthall Englisch über Tanzil,
 nicht-kommerzielle Nutzung), Koran-Audio und arabischer Tafsir (التفسير الميسر): Quran Foundation
 (quran.com), nur Streaming bzw. privater Offline-Speicher auf
 Nutzerwunsch (Tafsir-Cache höchstens 7 Tage), keine

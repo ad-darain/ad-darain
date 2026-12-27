@@ -4,6 +4,8 @@ Der eigene Programmcode steht unter der MIT-Lizenz (siehe `LICENSE`).
 
 Nicht unter MIT stehen fremde Inhalte mit eigenen Rechten, insbesondere:
 
+- Arabischer Korantext: Tanzil `quran-simple` (Imlāʾī-Schrift,
+  tanzil.net), CC BY 3.0, mit Quellenangabe in der App.
 - Koran-Übersetzungen: Abu Rida (Deutsch) und M. M. Pickthall (Englisch),
   über Tanzil (tanzil.net), nicht-kommerzielle Nutzung.
 - Koran-Audio: Quran Foundation (quran.com), nur Streaming bzw. privater
