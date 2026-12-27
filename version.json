@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 30,
-  "version": "v30",
+  "pwaVersion": 29,
+  "version": "v29",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update: Englische Übersetzung jetzt bei allen Versen vollständig englisch (742 kurze Verse zeigten vorher Deutsch). Kostenlos als Sadaqa.",
-  "notesAr": "تحديث: الترجمة الإنجليزية الآن كاملة بالإنجليزية في جميع الآيات. مجاني كصدقة.",
-  "notesEn": "Update: English translation now fully English for all verses (742 short verses previously showed German). Free as Sadaqa.",
-  "versionCode": 44,
-  "versionName": "2.6.8",
-  "androidVersionCode": 44,
-  "androidVersionName": "2.6.8",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate: Englische Übersetzung jetzt bei allen Versen vollständig englisch (742 kurze Verse zeigten vorher Deutsch). Kostenlos als Sadaqa.\nتحديث: الترجمة الإنجليزية الآن كاملة بالإنجليزية في جميع الآيات. مجاني كصدقة.\nUpdate: English translation now fully English for all verses (742 short verses previously showed German). Free as Sadaqa.",
-  "changelogDe": "Update: Englische Übersetzung jetzt bei allen Versen vollständig englisch (742 kurze Verse zeigten vorher Deutsch). Kostenlos als Sadaqa.",
-  "changelogAr": "تحديث: الترجمة الإنجليزية الآن كاملة بالإنجليزية في جميع الآيات. مجاني كصدقة.",
-  "changelogEn": "Update: English translation now fully English for all verses (742 short verses previously showed German). Free as Sadaqa."
+  "notesDe": "Update 2.6.9: Rezitator frei wählbar (Quran Foundation), Wiedergabe-Modus Durchhören / Ayah einzeln / Merken-Wiederholen sichtbar vor dem Antippen, Durchhören ohne Sprung, Offline je Rezitator. Weiterlesen nur bei eigener Stern-Marke. Kostenlos als Sadaqa.",
+  "notesAr": "تحديث 2.6.9: اختيار القارئ بحرية (Quran Foundation)، وضع التشغيل استماع متواصل / آية واحدة / حفظ وتكرار ظاهر قبل الضغط، استماع متواصل دون قفزة، تنزيل دون اتصال لكل قارئ. متابعة القراءة فقط عند وضع علامة النجمة بنفسك. مجاني كصدقة.",
+  "notesEn": "Update 2.6.9: choose your reciter (Quran Foundation), playback mode Continuous / Single ayah / Memorize-repeat visible before tapping, continuous without jumps, offline per reciter. Continue reading only with your own star mark. Free as Sadaqa.",
+  "versionCode": 45,
+  "versionName": "2.6.9",
+  "androidVersionCode": 45,
+  "androidVersionName": "2.6.9",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.9.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.6.9: Rezitator frei wählbar (Quran Foundation), Wiedergabe-Modus Durchhören / Ayah einzeln / Merken-Wiederholen sichtbar vor dem Antippen, Durchhören ohne Sprung, Offline je Rezitator. Weiterlesen nur bei eigener Stern-Marke. Kostenlos als Sadaqa.\nتحديث 2.6.9: اختيار القارئ بحرية (Quran Foundation)، وضع التشغيل استماع متواصل / آية واحدة / حفظ وتكرار ظاهر قبل الضغط، استماع متواصل دون قفزة، تنزيل دون اتصال لكل قارئ. متابعة القراءة فقط عند وضع علامة النجمة بنفسك. مجاني كصدقة.\nUpdate 2.6.9: choose your reciter (Quran Foundation), playback mode Continuous / Single ayah / Memorize-repeat visible before tapping, continuous without jumps, offline per reciter. Continue reading only with your own star mark. Free as Sadaqa.",
+  "changelogDe": "Update 2.6.9: Rezitator frei wählbar (Quran Foundation), Wiedergabe-Modus Durchhören / Ayah einzeln / Merken-Wiederholen sichtbar vor dem Antippen, Durchhören ohne Sprung, Offline je Rezitator. Weiterlesen nur bei eigener Stern-Marke. Kostenlos als Sadaqa.",
+  "changelogAr": "تحديث 2.6.9: اختيار القارئ بحرية (Quran Foundation)، وضع التشغيل استماع متواصل / آية واحدة / حفظ وتكرار ظاهر قبل الضغط، استماع متواصل دون قفزة، تنزيل دون اتصال لكل قارئ. متابعة القراءة فقط عند وضع علامة النجمة بنفسك. مجاني كصدقة.",
+  "changelogEn": "Update 2.6.9: choose your reciter (Quran Foundation), playback mode Continuous / Single ayah / Memorize-repeat visible before tapping, continuous without jumps, offline per reciter. Continue reading only with your own star mark. Free as Sadaqa."
 }
