@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 44,
-  "version": "v44",
+  "pwaVersion": 45,
+  "version": "v45",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update 2.7.10: Arabischer Korantext vollständig in normaler Imlāʾī-Schreibweise (Tanzil quran-simple), gegen Quran Foundation gegengeprüft; Surennamen und Adhkar-Koranverse ebenfalls normal geschrieben (PWA und Android).",
-  "notesAr": "تحديث 2.7.10: النص العربي للقرآن كاملًا بالخط الإملائي المعتاد (Tanzil quran-simple)، مع مراجعته مقابل Quran Foundation؛ وأسماء السور وآيات الأذكار أيضًا بالكتابة المعتادة.",
-  "notesEn": "Update 2.7.10: Arabic Quran text fully in normal Imlaei spelling (Tanzil quran-simple), cross-checked against Quran Foundation; surah names and Quran verses in Adhkar also in normal spelling (PWA and Android).",
-  "versionCode": 56,
-  "versionName": "2.7.10",
-  "androidVersionCode": 56,
-  "androidVersionName": "2.7.10",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.10.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.10: Arabischer Korantext vollständig in normaler Imlāʾī-Schreibweise (Tanzil quran-simple), gegen Quran Foundation gegengeprüft; Surennamen und Adhkar-Koranverse ebenfalls normal geschrieben (PWA und Android).",
-  "changelogDe": "Update 2.7.10: Arabischer Korantext vollständig in normaler Imlāʾī-Schreibweise (Tanzil quran-simple), gegen Quran Foundation gegengeprüft; Surennamen und Adhkar-Koranverse ebenfalls normal geschrieben (PWA und Android).",
-  "changelogAr": "تحديث 2.7.10: النص العربي للقرآن كاملًا بالخط الإملائي المعتاد (Tanzil quran-simple)، مع مراجعته مقابل Quran Foundation؛ وأسماء السور وآيات الأذكار أيضًا بالكتابة المعتادة.",
-  "changelogEn": "Update 2.7.10: Arabic Quran text fully in normal Imlaei spelling (Tanzil quran-simple), cross-checked against Quran Foundation; surah names and Quran verses in Adhkar also in normal spelling (PWA and Android)."
+  "notesDe": "Update 2.7.11: Arabischer Tafsir (التفسير الميسر) jetzt als großer Knopf direkt unter jeder Ayah sichtbar (PWA und Android).",
+  "notesAr": "تحديث 2.7.11: التفسير الميسر الآن زر كبير واضح تحت كل آية مباشرة.",
+  "notesEn": "Update 2.7.11: Arabic tafsir (Al-Muyassar) now a large button directly under every ayah (PWA and Android).",
+  "versionCode": 57,
+  "versionName": "2.7.11",
+  "androidVersionCode": 57,
+  "androidVersionName": "2.7.11",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.11.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.11: Arabischer Tafsir (التفسير الميسر) jetzt als großer Knopf direkt unter jeder Ayah sichtbar (PWA und Android).",
+  "changelogDe": "Update 2.7.11: Arabischer Tafsir (التفسير الميسر) jetzt als großer Knopf direkt unter jeder Ayah sichtbar (PWA und Android).",
+  "changelogAr": "تحديث 2.7.11: التفسير الميسر الآن زر كبير واضح تحت كل آية مباشرة.",
+  "changelogEn": "Update 2.7.11: Arabic tafsir (Al-Muyassar) now a large button directly under every ayah (PWA and Android)."
 }
