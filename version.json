@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 36,
-  "version": "v36",
+  "pwaVersion": 37,
+  "version": "v37",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update 2.7.3: Merken/Wiederholen wirkt sofort beim Hören – aktuelle Ayah startet von Anfang und wiederholt sich, bis Durchhören geklickt wird. Kostenlos als Sadaqa.",
-  "notesAr": "تحديث 2.7.3: الحفظ/التكرار يعمل فورًا أثناء الاستماع – تبدأ الآية الحالية من البداية وتتكرر حتى اختيار الاستماع المتواصل. مجاني كصدقة.",
-  "notesEn": "Update 2.7.3: Memorize/repeat acts immediately while listening – the current ayah restarts and repeats until continuous is tapped. Free as Sadaqa.",
-  "versionCode": 49,
-  "versionName": "2.7.3",
-  "androidVersionCode": 49,
-  "androidVersionName": "2.7.3",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.3.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.3: Merken/Wiederholen wirkt sofort beim Hören – aktuelle Ayah startet von Anfang und wiederholt sich, bis Durchhören geklickt wird. Kostenlos als Sadaqa.\nتحديث 2.7.3: الحفظ/التكرار يعمل فورًا أثناء الاستماع – تبدأ الآية الحالية من البداية وتتكرر حتى اختيار الاستماع المتواصل. مجاني كصدقة.\nUpdate 2.7.3: Memorize/repeat acts immediately while listening – the current ayah restarts and repeats until continuous is tapped. Free as Sadaqa.",
-  "changelogDe": "Update 2.7.3: Merken/Wiederholen wirkt sofort beim Hören – aktuelle Ayah startet von Anfang und wiederholt sich, bis Durchhören geklickt wird. Kostenlos als Sadaqa.",
-  "changelogAr": "تحديث 2.7.3: الحفظ/التكرار يعمل فورًا أثناء الاستماع – تبدأ الآية الحالية من البداية وتتكرر حتى اختيار الاستماع المتواصل. مجاني كصدقة.",
-  "changelogEn": "Update 2.7.3: Memorize/repeat acts immediately while listening – the current ayah restarts and repeats until continuous is tapped. Free as Sadaqa."
+  "notesDe": "Update 2.7.4 (Phase 1): Neues Smaragd-Grün mit Gold und Creme statt Lila. Voralarm einstellbar (Minuten vor dem Gebet, Benachrichtigung/Push). Hijri-Monatskalender. Gebetszeiten klar als berechnet beschriftet (DE/AR/EN) – keine Moschee-/Iqama-Zeiten. Kostenlos als Sadaqa.",
+  "notesAr": "تحديث 2.7.4 (المرحلة 1): أخضر زمردي جديد مع الذهبي والكريمي بدل البنفسجي. تنبيه قبل الصلاة قابل للضبط (دقائق قبل الصلاة، إشعار). تقويم هجري شهري. مواقيت الصلاة موسومة بوضوح بأنها محسوبة – وليست مواقيت مسجد أو إقامة. مجاني كصدقة.",
+  "notesEn": "Update 2.7.4 (Phase 1): New emerald green with gold and cream instead of purple. Adjustable pre-alarm (minutes before prayer, notification/push). Hijri month calendar. Prayer times clearly labelled as calculated – not mosque/Iqamah times. Free as Sadaqa.",
+  "versionCode": 50,
+  "versionName": "2.7.4",
+  "androidVersionCode": 50,
+  "androidVersionName": "2.7.4",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.4.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.4 (Phase 1): Neues Smaragd-Grün mit Gold und Creme statt Lila. Voralarm einstellbar (Minuten vor dem Gebet, Benachrichtigung/Push). Hijri-Monatskalender. Gebetszeiten klar als berechnet beschriftet (DE/AR/EN) – keine Moschee-/Iqama-Zeiten. Kostenlos als Sadaqa.\nتحديث 2.7.4 (المرحلة 1): أخضر زمردي جديد مع الذهبي والكريمي بدل البنفسجي. تنبيه قبل الصلاة قابل للضبط (دقائق قبل الصلاة، إشعار). تقويم هجري شهري. مواقيت الصلاة موسومة بوضوح بأنها محسوبة – وليست مواقيت مسجد أو إقامة. مجاني كصدقة.\nUpdate 2.7.4 (Phase 1): New emerald green with gold and cream instead of purple. Adjustable pre-alarm (minutes before prayer, notification/push). Hijri month calendar. Prayer times clearly labelled as calculated – not mosque/Iqamah times. Free as Sadaqa.",
+  "changelogDe": "Update 2.7.4 (Phase 1): Neues Smaragd-Grün mit Gold und Creme statt Lila. Voralarm einstellbar (Minuten vor dem Gebet, Benachrichtigung/Push). Hijri-Monatskalender. Gebetszeiten klar als berechnet beschriftet (DE/AR/EN) – keine Moschee-/Iqama-Zeiten. Kostenlos als Sadaqa.",
+  "changelogAr": "تحديث 2.7.4 (المرحلة 1): أخضر زمردي جديد مع الذهبي والكريمي بدل البنفسجي. تنبيه قبل الصلاة قابل للضبط (دقائق قبل الصلاة، إشعار). تقويم هجري شهري. مواقيت الصلاة موسومة بوضوح بأنها محسوبة – وليست مواقيت مسجد أو إقامة. مجاني كصدقة.",
+  "changelogEn": "Update 2.7.4 (Phase 1): New emerald green with gold and cream instead of purple. Adjustable pre-alarm (minutes before prayer, notification/push). Hijri month calendar. Prayer times clearly labelled as calculated – not mosque/Iqamah times. Free as Sadaqa."
 }

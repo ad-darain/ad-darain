@@ -20,14 +20,15 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 ## Inhalt
 
 - Quran lesen (Deutsch/Arabisch/Englisch; englische Übersetzung: M. M. Pickthall (1930), über Tanzil, tanzil.net, nicht-kommerzielle Nutzung)
-- Gebetszeiten (offline berechnet)
+- Gebetszeiten (offline berechnet, klar als berechnet beschriftet; keine Moschee-/Iqama-Zeiten)
+- Voralarm vor dem Gebet (Minuten einstellbar) und Hijri-Monatskalender (berechnet)
 - Qibla
 - Adhkar
 - Wudu und Salah lernen, mit echten Audiodateien (Deutsch/Arabisch)
 
 ## Diese Version
 
-Stand: **2.6.8** (Android), PWA intern v22 (2026-12-27). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
+Stand: **2.7.4** (Android-Anzeige), PWA v37 (2026-12-27). Phase 1: Smaragd #0B5138 + Gold #C9A227 + Creme statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
 Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
 (https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
 
