@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 20,
-  "version": "v20",
+  "pwaVersion": 21,
+  "version": "v21",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,9 +14,9 @@
     "ar",
     "en"
   ],
-  "notesDe": "Rezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. Version 2.6.8.",
-  "notesAr": "قرّاء للسور الكاملة في تطبيق الويب: استماع مباشر أو تنزيل اختياري للاستماع دون اتصال. مجاني كصدقة. الإصدار 2.6.8.",
-  "notesEn": "Reciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa. Version 2.6.8.",
+  "notesDe": "PWA v21: Ayah-Audio im Leser folgt dem gewählten Rezitator, kein festes Original-Audio darunter. Kostenlos als Sadaqa.",
+  "notesAr": "PWA v21: صوت الآيات في القراءة يتبع القارئ المختار، ولا يوجد صوت أصلي ثابت أسفله. مجاني كصدقة.",
+  "notesEn": "PWA v21: Reader ayah audio follows the chosen reciter, no fixed original audio below. Free as Sadaqa.",
   "versionCode": 44,
   "versionName": "2.6.8",
   "androidVersionCode": 44,

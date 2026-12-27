@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=20;
+const PWA_VERSION=21;
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -165,14 +165,15 @@ function viewReader(){
  const s=SURAHS.find(x=>x.n===S.detail);if(!s)return '<div class="spinner"></div>';
  const downloaded=S.downloadedSurahs.includes(s.n);
  let h=`<div class="reader-head"><button class="text-btn" id="readerBack">${t('‹ Zurück','‹ رجوع')}</button><span class="spacer"></span><span class="title-small">${ar()?`سورة ${s.n}`:`Sure ${s.n} · ${esc(s.en)}`}</span><span class="spacer"></span><span class="arabic" style="font-size:18px">${esc(s.ar)}</span></div>`;
- h+=`<div class="reader-tools"><button class="outline-btn" id="btnDownload" ${S.downloading||downloaded?'disabled':''}>${S.downloading?t('Lädt …','جارٍ التحميل …'):downloaded?t('✓ Offline verfügbar','✓ متاحة دون اتصال'):t('⬇ Sure laden','⬇ تحميل السورة')}</button><span style="flex:1"></span><button class="text-btn" id="btnRepeat">${S.repeatOne?t('↻ Ein Ayah: An','↻ تكرار آية: مفعّل'):t('↻ Ein Ayah: Aus','↻ تكرار آية: متوقف')}</button>${S.buffering?'<span class="spinner" style="width:18px;height:18px;margin:0"></span>':''}</div>`;
+ h+=`<div class="reader-tools"><button class="outline-btn" id="btnDownload" ${S.downloading||downloaded||!verseReciterId()?'disabled':''}>${S.downloading?t('Lädt …','جارٍ التحميل …'):downloaded?t('✓ Offline verfügbar','✓ متاحة دون اتصال'):t('⬇ Sure laden','⬇ تحميل السورة')}</button><span style="flex:1"></span><button class="text-btn" id="btnRepeat">${S.repeatOne?t('↻ Ein Ayah: An','↻ تكرار آية: مفعّل'):t('↻ Ein Ayah: Aus','↻ تكرار آية: متوقف')}</button>${S.buffering?'<span class="spinner" style="width:18px;height:18px;margin:0"></span>':''}</div>`;
  h+=reciterCard(s.n,true);
+ if(!verseReciterId())h+=`<div class="reader-tools"><span class="body-small" style="flex:1">${t('Für den gewählten Rezitator gibt es kein Ayah-Audio – darunter steht bewusst kein fremdes Original-Audio. Ganze Sure oben hören oder anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار – ولا يوجد صوت أصلي آخر أسفله عمدًا. استمع إلى السورة كاملة في الأعلى أو اختر قارئًا آخر.','No ayah audio for the chosen reciter – deliberately no other original audio below. Play the full surah above or choose another reciter.')}</span></div>`;
  if(S.playbackError)h+=`<div class="reader-tools"><span class="error" style="flex:1">${t('Fehler: ','خطأ: ')}${esc(S.playbackError)}</span><button class="text-btn" id="btnRetry">${t('Wiederholen','إعادة المحاولة')}</button></div>`;
  if(s.n!==1&&s.n!==9)h+=`<div class="bismillah" style="font-size:${S.fontSize-2}px">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
  h+='<div class="list">'+s.ayahs.map(a=>{
   const id=ayahId(s.n,a.n),cur=S.playing===id,playing=cur&&S.isPlaying;
   const bm=S.bookmarks.includes(id),mem=!!S.memorizations[id];
-  return `<div class="ayah-card${cur?' current':''}" id="ayah-${id}"><div class="ayah-top"><span class="ayah-badge">${a.n}</span><span style="flex:1"></span><button class="play-btn" data-play="${id}" aria-label="Play">${playing?ICONS.pause:ICONS.play}</button>${cur&&S.repeatOne?'<span style="font-size:20px">↻</span>':''}<button class="text-btn" data-memorize="${id}">${mem?t('✓ Merken','✓ محفوظة'):t('＋ Merken','＋ حفظ')}</button><button class="star-btn" data-bookmark="${id}">${bm?'★':'☆'}</button></div><div class="arabic" style="font-size:${S.fontSize}px;line-height:${S.fontSize*1.9}px;padding:6px 0">${esc(a.ar)}</div>${S.showTransliteration&&a.tr?`<div class="translit" style="font-size:${S.transliterationSize}px;line-height:${S.transliterationSize*1.5}px">${esc(a.tr)}</div>`:''}${S.showTranslation?`<div class="translation">${esc(ayahTrans(a))}</div>`:''}</div>`}).join('')+'</div>';
+  return `<div class="ayah-card${cur?' current':''}" id="ayah-${id}"><div class="ayah-top"><span class="ayah-badge">${a.n}</span><span style="flex:1"></span>${verseReciterId()?`<button class="play-btn" data-play="${id}" aria-label="Play">${playing?ICONS.pause:ICONS.play}</button>`:''}${cur&&S.repeatOne?'<span style="font-size:20px">↻</span>':''}<button class="text-btn" data-memorize="${id}">${mem?t('✓ Merken','✓ محفوظة'):t('＋ Merken','＋ حفظ')}</button><button class="star-btn" data-bookmark="${id}">${bm?'★':'☆'}</button></div><div class="arabic" style="font-size:${S.fontSize}px;line-height:${S.fontSize*1.9}px;padding:6px 0">${esc(a.ar)}</div>${S.showTransliteration&&a.tr?`<div class="translit" style="font-size:${S.transliterationSize}px;line-height:${S.transliterationSize*1.5}px">${esc(a.tr)}</div>`:''}${S.showTranslation?`<div class="translation">${esc(ayahTrans(a))}</div>`:''}</div>`}).join('')+'</div>';
  return h;
 }
 /* ---------- Suche ---------- */
@@ -462,14 +463,14 @@ function viewSettings(){
  <div>${t(`Suren: ${SURAHS.length||114} · Verse: 6236`,`السور: ${SURAHS.length||114} · الآيات: 6236`,`Surahs: ${SURAHS.length||114} · Ayahs: 6236`)}</div>
  <div>${t(`Gemerkt: ${memCount} · Lesezeichen: ${S.bookmarks.length}`,`المحفوظ: ${memCount} · العلامات: ${S.bookmarks.length}`,`Memorized: ${memCount} · Bookmarks: ${S.bookmarks.length}`)}</div>
  <div class="body-small">${t('Arabischer Text: quran-uthmani (Tanzil). Übersetzung: Abu Rida, Deutsch. English: Pickthall (1930) via Tanzil.','النص العربي: quran-uthmani (تنزيل). الترجمة: أبو رضا، بالألمانية. الإنجليزية: بيكثال (1930) عبر تنزيل.','Arabic text: quran-uthmani (Tanzil). German translation: Abu Rida. English translation: M. M. Pickthall (1930), via Tanzil (tanzil.net), non-commercial use.')}</div>
- <div class="body-small">${t('Transliteration: alquran.cloud. Rezitation (Ayah): Mishary Rashid Alafasy (everyayah.com). Ganze Suren: Quran Foundation (quran.com) und der gewählte Rezitator.','النقل اللاتيني: alquran.cloud. تلاوة الآيات: مشاري راشد العفاسي (everyayah.com). السور الكاملة: Quran Foundation (quran.com) والقارئ المختار.','Transliteration: alquran.cloud. Ayah recitation: Mishary Rashid Alafasy (everyayah.com). Full surahs: Quran Foundation (quran.com) and the selected reciter.')}</div>
+ <div class="body-small">${t('Transliteration: alquran.cloud. Rezitation im Leser (Ayah + ganze Sure): gewählter Rezitator, Quran Foundation (quran.com). Lern-Audio im Merken-Bereich: Mishary Rashid Alafasy (everyayah.com).','النقل اللاتيني: alquran.cloud. التلاوة في القراءة (الآيات والسورة كاملة): القارئ المختار، Quran Foundation (quran.com). صوت الحفظ في قسم الحفظ: مشاري راشد العفاسي (everyayah.com).','Transliteration: alquran.cloud. Reader recitation (ayah + full surah): selected reciter, Quran Foundation (quran.com). Memorize learning audio: Mishary Rashid Alafasy (everyayah.com).')}</div>
  <div class="body-small">${t('Gebetszeiten/Qibla: Adhan-Bibliothek von Batoul Apps (MIT-Lizenz).','مواقيت الصلاة/القبلة: مكتبة Adhan من Batoul Apps (رخصة MIT).')}</div>
  <div class="body-small">${t('Adhan-Audio: „The Adhan – Muslim Call to Prayer – Aaqib Azeez“, Wikimedia Commons, CC0 1.0.','صوت الأذان: «The Adhan – Muslim Call to Prayer – Aaqib Azeez»، ويكيميديا كومنز، CC0 1.0.')}</div>
  <div class="body-small">${t("Adhkar: Qur'an (Tanzil, CC BY 3.0) und authentische Hadith-Sammlungen; Zusammenstellung intrasaar media.",'الأذكار: القرآن (تنزيل، CC BY 3.0) ومجموعات حديثية صحيحة؛ إعداد intrasaar media.')}</div>
  ${reciterSettingsHtml()}
  <hr class="divider"><div class="title-medium">${t('Über','حول')}</div>
  <div class="body-small">${t('Ad-Darain 2.6.8 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking, in Deutsch, Arabisch und Englisch.','الدارين 2.6.8 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع، بالألمانية والعربية والإنجليزية.','Ad-Darain 2.6.8 – the support of this world is success in the Hereafter. Offline, ad-free, no tracking, in German, Arabic and English, offered as Sadaqa.')}</div>
- <div class="body-small">${t('Update 2.6.8 – Rezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa.','تحديث 2.6.8 – قرّاء للسور الكاملة في تطبيق الويب: استماع مباشر أو تنزيل اختياري للاستماع دون اتصال. مجاني كصدقة.','Update 2.6.8 – Reciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa.')}</div>
+ <div class="body-small">${t('Update PWA v21 – Ayah-Audio im Leser folgt dem gewählten Rezitator, kein festes Original-Audio darunter. Kostenlos als Sadaqa.','تحديث PWA v21 – صوت الآيات في القراءة يتبع القارئ المختار، ولا يوجد صوت أصلي ثابت أسفله. مجاني كصدقة.','Update PWA v21 – Reader ayah audio follows the chosen reciter, no fixed original audio below. Free as Sadaqa.')}</div>
  <div><button class="filled-btn" id="btnCheckUpdate">${t('Jetzt aktualisieren','حدّث الآن')}</button></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://github.com/ad-darain/ad-darain" target="_blank" rel="noopener">GitHub: ad-darain/ad-darain</a></div>
  <div class="body-small">تصميم وبرمجة</div><div><a class="text-btn" href="https://intrasaar.de" target="_blank" rel="noopener">intrasaar media – intrasaar.de</a></div><div class="body-small">صدقة لله</div>
@@ -628,12 +629,41 @@ function bindReciters(){
 const player=new Audio();player.preload='auto';
 let learnAudio=null,learnKey='';
 function ayahUrl(s,a){return 'https://everyayah.com/data/Alafasy_128kbps/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3'}
+/* Ayah-Audio im Leser folgt dem gewaehlten Rezitator (Quran Foundation).
+   Kein festes Original-Audio unter der Rezitator-Karte. Rezitatoren ohne
+   Ayah-Audio (97, 161, 168) bekommen darunter gar kein Audio. */
+const VERSE_RECITER_MAP={1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:11,12:12,173:7};
+function verseReciterId(){return VERSE_RECITER_MAP[S.reciterId]||null}
+let verseFilesCache={};
+async function loadVerseFiles(surah){
+ const vid=verseReciterId();if(!vid)return null;
+ const key=vid+':'+surah;
+ if(verseFilesCache[key])return verseFilesCache[key];
+ const cacheKey='verseFiles'+vid+'_'+surah,cached=store.get(cacheKey,null),week=7*24*3600*1000;
+ if(cached&&cached.files&&Date.now()-cached.fetchedAt<week){verseFilesCache[key]=cached.files;return cached.files}
+ if(!navigator.onLine)return cached&&cached.files?cached.files:null;
+ try{
+  const d=await fetchJson(RECITER_API+'/recitations/'+vid+'/by_chapter/'+surah+'?per_page=300');
+  const files={};(d.audio_files||[]).forEach(f=>{files[f.verse_key]=f.url.startsWith('http')?f.url:'https://verses.quran.com/'+f.url});
+  verseFilesCache[key]=files;store.set(cacheKey,{fetchedAt:Date.now(),files});return files;
+ }catch(e){return cached&&cached.files?cached.files:null}
+}
+async function readerAyahUrl(surah,ayah){
+ const files=await loadVerseFiles(surah);if(!files)return null;
+ return files[surah+':'+ayah]||null;
+}
 function stopAudio(){player.pause();S.playing=null;S.isPlaying=false;S.buffering=false;if(typeof recitationPlayer!=='undefined'){recitationPlayer.pause();S.recitationPlaying='';S.recitationPaused=false}}
-function playAyah(id){
+async function playAyah(id){
  if(S.playing===id){if(player.paused){player.play().catch(()=>{});S.isPlaying=true}else{player.pause();S.isPlaying=false}render();return}
  const a=findAyah(id);if(!a)return;
+ const inReader=S.detail===a.surah;
+ let src=ayahUrl(a.surah,a.ayah);
+ if(inReader){
+  src=await readerAyahUrl(a.surah,a.ayah);
+  if(!src){S.playbackError=t('Für den gewählten Rezitator gibt es kein Ayah-Audio. Bitte ganze Sure oben hören oder anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار. استمع إلى السورة كاملة في الأعلى أو اختر قارئًا آخر.','No ayah audio for the chosen reciter. Play the full surah above or choose another reciter.');render();return}
+ }
  S.playing=id;S.isPlaying=true;S.buffering=true;S.playbackError=null;
- player.src=ayahUrl(a.surah,a.ayah);player.loop=S.repeatOne;
+ player.src=src;player.loop=S.repeatOne;
  player.oncanplay=()=>{S.buffering=false;if(S.detail)render()};
  player.onerror=()=>{S.buffering=false;S.isPlaying=false;S.playbackError=t('Audio konnte nicht geladen werden','تعذر تحميل الصوت');render()};
  player.onended=()=>{
@@ -650,8 +680,10 @@ async function downloadSurah(){
  const s=SURAHS.find(x=>x.n===S.detail);if(!s||S.downloading)return;
  S.downloading=true;S.playbackError=null;render();
  try{
+  const files=await loadVerseFiles(s.n);
+  if(!files)throw new Error('no-verse-audio');
   const cache=await caches.open('ad-darain-audio-v1');
-  for(const a of s.ayahs){const url=ayahUrl(s.n,a.n);const hit=await cache.match(url);if(!hit)await cache.add(url)}
+  for(const a of s.ayahs){const url=files[s.n+':'+a.n];if(!url)continue;const hit=await cache.match(url);if(!hit)await cache.add(url)}
   if(!S.downloadedSurahs.includes(s.n))S.downloadedSurahs.push(s.n);saveAll();
  }catch(e){S.playbackError=t('Download fehlgeschlagen, offline nicht verfügbar','فشل التنزيل، وغير متاح دون اتصال')}
  S.downloading=false;render();
