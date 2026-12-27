@@ -1,5 +1,6 @@
 'use strict';
-const PWA_VERSION=34;
+const PWA_VERSION=35;
+const APP_VERSION_NAME='2.7.1';
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -33,7 +34,7 @@ function showUpdateBanner(newVersion){
 async function checkForPwaUpdate(){
   try{
     const r=await fetch('update.json?ts='+Date.now(),{cache:'no-store'});
-    if(r.ok){const u=await r.json();if(u&&Number(u.pwaVersion)>PWA_VERSION)showUpdateBanner(u.versionName||u.androidVersionName||'2.6.8');else{const b=document.getElementById('updateBanner');if(b)b.remove();}}
+    if(r.ok){const u=await r.json();if(u&&Number(u.pwaVersion)>PWA_VERSION)showUpdateBanner(u.versionName||u.androidVersionName||APP_VERSION_NAME);else{const b=document.getElementById('updateBanner');if(b)b.remove();}}
   }catch(e){}
   try{if(swRegistration)await swRegistration.update()}catch(e){}
 }
@@ -471,9 +472,9 @@ function viewSettings(){
  <div class="body-small">${t("Adhkar: Qur'an (Tanzil, CC BY 3.0) und authentische Hadith-Sammlungen; Zusammenstellung intrasaar media.",'الأذكار: القرآن (تنزيل، CC BY 3.0) ومجموعات حديثية صحيحة؛ إعداد intrasaar media.')}</div>
  ${reciterSettingsHtml()}
  <hr class="divider"><div class="title-medium">${t('Über','حول')}</div>
- <div class="body-small">${t('Ad-Darain 2.7.1 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking, in Deutsch, Arabisch und Englisch.','الدارين 2.7.1 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع، بالألمانية والعربية والإنجليزية.','Ad-Darain 2.7.1 – the support of this world is success in the Hereafter. Offline, ad-free, no tracking, in German, Arabic and English, offered as Sadaqa.')}</div>
- <div class="body-small">${t('Update PWA v25 – Kein Sure-Dropdown mehr: Der gewählte Rezitator gilt für alle Suren im Leser und Merken. Offline laden und löschen gibt es in der geöffneten Sure. Kostenlos als Sadaqa.','تحديث PWA v25 – لم تعد هناك قائمة لاختيار السورة: القارئ المختار يسري على جميع السور في القراءة والحفظ. التنزيل دون اتصال وحذفه داخل السورة المفتوحة. مجاني كصدقة.','Update PWA v25 – No surah dropdown anymore: the chosen reciter applies to all surahs in reader and memorize. Offline download and delete are inside the opened surah. Free as Sadaqa.')}</div>
- <div><button class="filled-btn" id="btnCheckUpdate">${t('Jetzt aktualisieren','حدّث الآن')}</button></div>
+ <div class="title-medium">${t(`Ad-Darain Version ${APP_VERSION_NAME} · PWA v${PWA_VERSION}`,`الدارين الإصدار ${APP_VERSION_NAME} · PWA v${PWA_VERSION}`,`Ad-Darain version ${APP_VERSION_NAME} · PWA v${PWA_VERSION}`)}</div>
+ <div class="body-small">${t(`Ad-Darain ${APP_VERSION_NAME} – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking, in Deutsch, Arabisch und Englisch.`,`الدارين ${APP_VERSION_NAME} – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع، بالألمانية والعربية والإنجليزية.`,`Ad-Darain ${APP_VERSION_NAME} – the support of this world is success in the Hereafter. Offline, ad-free, no tracking, in German, Arabic and English, offered as Sadaqa.`)}</div>
+  <div><button class="filled-btn" id="btnCheckUpdate">${t('Jetzt aktualisieren','حدّث الآن')}</button></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://github.com/ad-darain/ad-darain" target="_blank" rel="noopener">GitHub: ad-darain/ad-darain</a></div>
  <div class="body-small">تصميم وبرمجة</div><div><a class="text-btn" href="https://intrasaar.de" target="_blank" rel="noopener">intrasaar media – intrasaar.de</a></div><div class="body-small">صدقة لله</div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://intrasaar.de/intrasaar/datenschutz" target="_blank" rel="noopener">${t('Datenschutz','الخصوصية')}</a><a class="text-btn" href="https://intrasaar.de/intrasaar/impressum" target="_blank" rel="noopener">${t('Impressum','بيانات الناشر')}</a></div>
