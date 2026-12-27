@@ -64,3 +64,8 @@ Bis dahin: alle Rechte vorbehalten; Nutzung der App selbst ist kostenlos.
 يبقى الدارين مجانيًا ومتاحًا للجميع: دون دفع ودون عضوية.
 
 للتواصل: addarain@chaaban.eu
+
+
+## Rezitatoren (PWA)
+
+Ganze Suren können in der PWA mit mehreren Rezitatoren gestreamt und auf ausdrücklichen Nutzer-Wunsch für Offline-Hören in den privaten App-Speicher geladen werden. Quelle: Quran Foundation (quran.com) und der jeweils gewählte Rezitator. Audio-Dateien werden nicht auf dem eigenen Server gehostet, nicht in das Repository aufgenommen und nicht zum Export angeboten.

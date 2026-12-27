@@ -1,8 +1,8 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 18,
-  "version": "v18",
-  "releaseDate": "2026-12-25",
+  "pwaVersion": 19,
+  "version": "v19",
+  "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
   "updateJsonUrl": "https://intrasaar.de/LearnQuran/update.json",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Englisch als dritte Sprache (Deutsch/Arabisch/Englisch), englische Koran-Übersetzung Pickthall (1930) über Tanzil. Kostenlos als Sadaqa, GitHub-Quelle. Version 2.6.8.",
-  "notesAr": "الإنجليزية لغة ثالثة (الألمانية/العربية/الإنجليزية)، الترجمة الإنجليزية لبيكثال (1930) عبر تنزيل. مجاني كصدقة، المصدر GitHub. الإصدار 2.6.8.",
-  "notesEn": "English as third language (German/Arabic/English), English Quran translation by Pickthall (1930) via Tanzil. Free as Sadaqa, GitHub source. Version 2.6.8.",
+  "notesDe": "Rezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. Version 2.6.8.",
+  "notesAr": "قرّاء للسور الكاملة في تطبيق الويب: استماع مباشر أو تنزيل اختياري للاستماع دون اتصال. مجاني كصدقة. الإصدار 2.6.8.",
+  "notesEn": "Reciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa. Version 2.6.8.",
   "versionCode": 44,
-  "versionName": "2.6.8",
+  "versionName": "Ad-Darain 2.6.8 – Rezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. / Reciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa.",
   "androidVersionCode": 44,
-  "androidVersionName": "2.6.8",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nEnglisch als dritte Sprache (Deutsch/Arabisch/Englisch), englische Koran-Übersetzung Pickthall (1930) über Tanzil. Kostenlos als Sadaqa, GitHub-Quelle. Version 2.6.8.\nالإنجليزية لغة ثالثة (الألمانية/العربية/الإنجليزية)، الترجمة الإنجليزية لبيكثال (1930) عبر تنزيل. مجاني كصدقة، المصدر GitHub. الإصدار 2.6.8.\nEnglish as third language (German/Arabic/English), English Quran translation by Pickthall (1930) via Tanzil. Free as Sadaqa, GitHub source. Version 2.6.8.",
-  "changelogDe": "Englisch als dritte Sprache (Deutsch/Arabisch/Englisch), englische Koran-Übersetzung Pickthall (1930) über Tanzil. Kostenlos als Sadaqa, GitHub-Quelle. Version 2.6.8.",
-  "changelogAr": "الإنجليزية لغة ثالثة (الألمانية/العربية/الإنجليزية)، الترجمة الإنجليزية لبيكثال (1930) عبر تنزيل. مجاني كصدقة، المصدر GitHub. الإصدار 2.6.8.",
-  "changelogEn": "English as third language (German/Arabic/English), English Quran translation by Pickthall (1930) via Tanzil. Free as Sadaqa, GitHub source. Version 2.6.8."
+  "androidVersionName": "Ad-Darain 2.6.8 – Rezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. / Reciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa.",
+  "apkUrl": "Ad-Darain 2.6.8 – Rezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. / Reciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa.",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nRezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. Version 2.6.8.\nقرّاء للسور الكاملة في تطبيق الويب: استماع مباشر أو تنزيل اختياري للاستماع دون اتصال. مجاني كصدقة. الإصدار 2.6.8.\nReciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa. Version 2.6.8.",
+  "changelogDe": "Rezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. Version 2.6.8.",
+  "changelogAr": "قرّاء للسور الكاملة في تطبيق الويب: استماع مباشر أو تنزيل اختياري للاستماع دون اتصال. مجاني كصدقة. الإصدار 2.6.8.",
+  "changelogEn": "Reciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa. Version 2.6.8."
 }
