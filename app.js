@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=21;
+const PWA_VERSION=22;
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -203,11 +203,12 @@ const STATUS={NEW:['Neu','جديد','New'],LEARNING:['Lernen','قيد الحفظ
 let revealed=new Set();
 function viewMemorize(){
  const memIds=Object.keys(S.memorizations).map(Number);
- let h=`<div class="tabrow"><button data-memtab="0" class="${S.memTab===0?'active':''}">${t(`Üben (${memIds.length})`,`تدريب (${memIds.length})`,`Practice (${memIds.length})`)}</button><button data-memtab="1" class="${S.memTab===1?'active':''}">${t(`Lesezeichen (${S.bookmarks.length})`,`العلامات (${S.bookmarks.length})`,`Bookmarks (${S.bookmarks.length})`)}</button></div>`;
+ const errHtml=S.playbackError?`<div class="reader-tools"><span class="error" style="flex:1">${t('Fehler: ','خطأ: ','Error: ')}${esc(S.playbackError)}</span></div>`:'';
+ let h=errHtml+`<div class="tabrow"><button data-memtab="0" class="${S.memTab===0?'active':''}">${t(`Üben (${memIds.length})`,`تدريب (${memIds.length})`,`Practice (${memIds.length})`)}</button><button data-memtab="1" class="${S.memTab===1?'active':''}">${t(`Lesezeichen (${S.bookmarks.length})`,`العلامات (${S.bookmarks.length})`,`Bookmarks (${S.bookmarks.length})`)}</button></div>`;
  if(S.memTab===0){
   if(!memIds.length)h+=`<div class="center-box">${t('Noch keine Verse zum Merken.<br>Im Lesen-Tab auf „☆ Merken“ tippen.','لا توجد آيات للحفظ بعد.<br>اضغط على «☆ حفظ» في تبويب القراءة.')}</div>`;
   else h+='<div class="list">'+memIds.map(id=>{const a=findAyah(id);if(!a)return'';const m=S.memorizations[id];const rev=revealed.has(id);
-   return `<div class="card pad"><div style="display:flex;align-items:center"><button class="label-medium" data-open="${a.surah}">${esc(a.en)} · ${a.ayah}</button><span style="flex:1"></span><button class="chip" data-status="${id}">${ar()?STATUS[m.status][1]:en()?STATUS[m.status][2]:STATUS[m.status][0]}</button></div><div class="arabic" style="font-size:24px;line-height:43px;padding-top:6px">${esc(a.ar)}</div>${rev?`<div class="body-medium" style="padding-top:6px">${esc(ayahTrans(a))}</div><div class="body-small" style="padding-top:4px">${t('Wiederholungen: '+m.repetitions,'مرات التكرار: '+m.repetitions,'Repetitions: '+m.repetitions)}</div>`:''}<div style="display:flex;align-items:center;gap:8px;padding-top:8px;flex-wrap:wrap"><button class="play-btn small" data-play="${id}">${S.playing===id&&S.isPlaying?ICONS.pause:ICONS.play}</button><button class="text-btn" data-reveal="${id}">${rev?t('Verbergen','إخفاء'):t('Aufdecken','إظهار')}</button><span style="flex:1"></span><button class="text-btn" data-reviewed="${id}:0">${t('Nicht gewusst','لم أتذكر')}</button><button class="text-btn" data-reviewed="${id}:1">${t('Gewusst','تذكرت')}</button></div></div>`}).join('')+'</div>';
+   return `<div class="card pad"><div style="display:flex;align-items:center"><button class="label-medium" data-open="${a.surah}">${esc(a.en)} · ${a.ayah}</button><span style="flex:1"></span><button class="chip" data-status="${id}">${ar()?STATUS[m.status][1]:en()?STATUS[m.status][2]:STATUS[m.status][0]}</button></div><div class="arabic" style="font-size:24px;line-height:43px;padding-top:6px">${esc(a.ar)}</div>${rev?`<div class="body-medium" style="padding-top:6px">${esc(ayahTrans(a))}</div><div class="body-small" style="padding-top:4px">${t('Wiederholungen: '+m.repetitions,'مرات التكرار: '+m.repetitions,'Repetitions: '+m.repetitions)}</div>`:''}<div style="display:flex;align-items:center;gap:8px;padding-top:8px;flex-wrap:wrap">${verseReciterId()?`<button class="play-btn small" data-play="${id}">${S.playing===id&&S.isPlaying?ICONS.pause:ICONS.play}</button>`:`<span class="body-small">${t('Kein Ayah-Audio für den gewählten Rezitator – im Lesen-Tab anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار – اختر قارئًا آخر في تبويب القراءة.','No ayah audio for the chosen reciter – choose another reciter in the Read tab.')}</span>`}<button class="text-btn" data-reveal="${id}">${rev?t('Verbergen','إخفاء'):t('Aufdecken','إظهار')}</button><span style="flex:1"></span><button class="text-btn" data-reviewed="${id}:0">${t('Nicht gewusst','لم أتذكر')}</button><button class="text-btn" data-reviewed="${id}:1">${t('Gewusst','تذكرت')}</button></div></div>`}).join('')+'</div>';
  }else{
   if(!S.bookmarks.length)h+=`<div class="center-box">${t('Keine Lesezeichen gesetzt.','لا توجد علامات محفوظة.')}</div>`;
   else h+='<div class="list">'+S.bookmarks.map(id=>{const a=findAyah(id);if(!a)return'';
@@ -463,19 +464,19 @@ function viewSettings(){
  <div>${t(`Suren: ${SURAHS.length||114} · Verse: 6236`,`السور: ${SURAHS.length||114} · الآيات: 6236`,`Surahs: ${SURAHS.length||114} · Ayahs: 6236`)}</div>
  <div>${t(`Gemerkt: ${memCount} · Lesezeichen: ${S.bookmarks.length}`,`المحفوظ: ${memCount} · العلامات: ${S.bookmarks.length}`,`Memorized: ${memCount} · Bookmarks: ${S.bookmarks.length}`)}</div>
  <div class="body-small">${t('Arabischer Text: quran-uthmani (Tanzil). Übersetzung: Abu Rida, Deutsch. English: Pickthall (1930) via Tanzil.','النص العربي: quran-uthmani (تنزيل). الترجمة: أبو رضا، بالألمانية. الإنجليزية: بيكثال (1930) عبر تنزيل.','Arabic text: quran-uthmani (Tanzil). German translation: Abu Rida. English translation: M. M. Pickthall (1930), via Tanzil (tanzil.net), non-commercial use.')}</div>
- <div class="body-small">${t('Transliteration: alquran.cloud. Rezitation im Leser (Ayah + ganze Sure): gewählter Rezitator, Quran Foundation (quran.com). Lern-Audio im Merken-Bereich: Mishary Rashid Alafasy (everyayah.com).','النقل اللاتيني: alquran.cloud. التلاوة في القراءة (الآيات والسورة كاملة): القارئ المختار، Quran Foundation (quran.com). صوت الحفظ في قسم الحفظ: مشاري راشد العفاسي (everyayah.com).','Transliteration: alquran.cloud. Reader recitation (ayah + full surah): selected reciter, Quran Foundation (quran.com). Memorize learning audio: Mishary Rashid Alafasy (everyayah.com).')}</div>
+ <div class="body-small">${t('Transliteration: alquran.cloud. Rezitation (Ayah im Leser und Merken + ganze Sure): gewählter Rezitator, Quran Foundation (quran.com).','النقل اللاتيني: alquran.cloud. التلاوة (الآيات في القراءة والحفظ والسورة كاملة): القارئ المختار، Quran Foundation (quran.com).','Transliteration: alquran.cloud. Recitation (ayah in reader and memorize + full surah): selected reciter, Quran Foundation (quran.com).')}</div>
  <div class="body-small">${t('Gebetszeiten/Qibla: Adhan-Bibliothek von Batoul Apps (MIT-Lizenz).','مواقيت الصلاة/القبلة: مكتبة Adhan من Batoul Apps (رخصة MIT).')}</div>
  <div class="body-small">${t('Adhan-Audio: „The Adhan – Muslim Call to Prayer – Aaqib Azeez“, Wikimedia Commons, CC0 1.0.','صوت الأذان: «The Adhan – Muslim Call to Prayer – Aaqib Azeez»، ويكيميديا كومنز، CC0 1.0.')}</div>
  <div class="body-small">${t("Adhkar: Qur'an (Tanzil, CC BY 3.0) und authentische Hadith-Sammlungen; Zusammenstellung intrasaar media.",'الأذكار: القرآن (تنزيل، CC BY 3.0) ومجموعات حديثية صحيحة؛ إعداد intrasaar media.')}</div>
  ${reciterSettingsHtml()}
  <hr class="divider"><div class="title-medium">${t('Über','حول')}</div>
  <div class="body-small">${t('Ad-Darain 2.6.8 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking, in Deutsch, Arabisch und Englisch.','الدارين 2.6.8 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع، بالألمانية والعربية والإنجليزية.','Ad-Darain 2.6.8 – the support of this world is success in the Hereafter. Offline, ad-free, no tracking, in German, Arabic and English, offered as Sadaqa.')}</div>
- <div class="body-small">${t('Update PWA v21 – Ayah-Audio im Leser folgt dem gewählten Rezitator, kein festes Original-Audio darunter. Kostenlos als Sadaqa.','تحديث PWA v21 – صوت الآيات في القراءة يتبع القارئ المختار، ولا يوجد صوت أصلي ثابت أسفله. مجاني كصدقة.','Update PWA v21 – Reader ayah audio follows the chosen reciter, no fixed original audio below. Free as Sadaqa.')}</div>
+ <div class="body-small">${t('Update PWA v22 – Ayah-Audio im Leser und Merken folgt dem gewählten Rezitator, kein festes Original-Audio. Kostenlos als Sadaqa.','تحديث PWA v22 – صوت الآيات في القراءة والحفظ يتبع القارئ المختار، ولا يوجد صوت أصلي ثابت. مجاني كصدقة.','Update PWA v22 – Ayah audio in reader and memorize follows the chosen reciter, no fixed original audio. Free as Sadaqa.')}</div>
  <div><button class="filled-btn" id="btnCheckUpdate">${t('Jetzt aktualisieren','حدّث الآن')}</button></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://github.com/ad-darain/ad-darain" target="_blank" rel="noopener">GitHub: ad-darain/ad-darain</a></div>
  <div class="body-small">تصميم وبرمجة</div><div><a class="text-btn" href="https://intrasaar.de" target="_blank" rel="noopener">intrasaar media – intrasaar.de</a></div><div class="body-small">صدقة لله</div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://intrasaar.de/intrasaar/datenschutz" target="_blank" rel="noopener">${t('Datenschutz','الخصوصية')}</a><a class="text-btn" href="https://intrasaar.de/intrasaar/impressum" target="_blank" rel="noopener">${t('Impressum','بيانات الناشر')}</a></div>
- <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a><a class="text-btn" href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a></div>
+ <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a></div>
  <div class="install-guide" style="position:static;box-shadow:none"><h3 style="margin:0">${t('iPhone/iPad installieren','التثبيت على آيفون/آيباد')}</h3><div class="steps"><div class="step">1<br><span style="font-size:36px">•••</span><br>${t('Drei Punkte antippen','اضغط النقاط الثلاث')}</div><div class="step">2<br>${ICONS.volume.replace('viewBox','width="40" height="40" viewBox')}<br>${t('Teilen antippen','اضغط مشاركة')}</div><div class="step">3<br><span style="font-size:36px">+</span><br>${t('Zum Home-Bildschirm','إضافة إلى الشاشة الرئيسية')}</div><div class="step">4<br>${ICONS.check.replace('viewBox','width="40" height="40" viewBox')}<br>${t('Hinzufügen','إضافة')}</div></div><p>${t('Danach erscheint Ad-Darain wie eine App.','بعد ذلك يظهر الدارين كتطبيق.')}</p></div>
  <div class="install-guide" style="position:static;box-shadow:none"><h3 style="margin:0">${t('PC installieren (Brave / Chrome / Edge)','التثبيت على الحاسوب (Brave / Chrome / Edge)')}</h3><p>${t('Brave: Menü ☰ → „App installieren“ bzw. „Ad-Darain installieren“. Chrome: Symbol rechts in der Adressleiste oder Menü ⋮ → „App installieren“. Edge: Menü … → Apps → „Diese Website als App installieren“. Oder hier:','Brave: القائمة ☰ ← «تثبيت التطبيق». Chrome: الأيقونة يمين شريط العنوان أو القائمة ⋮ ← «تثبيت التطبيق». Edge: القائمة … ← التطبيقات ← «تثبيت هذا الموقع كتطبيق». أو من هنا:')}</p><button class="filled-btn" id="btnInstallApp">${t('Ad-Darain als App installieren','تثبيت الدارين كتطبيق')}</button><div class="body-small" id="installHint"></div></div>
  </div>`;
@@ -628,8 +629,7 @@ function bindReciters(){
 /* ---------- Audio ---------- */
 const player=new Audio();player.preload='auto';
 let learnAudio=null,learnKey='';
-function ayahUrl(s,a){return 'https://everyayah.com/data/Alafasy_128kbps/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3'}
-/* Ayah-Audio im Leser folgt dem gewaehlten Rezitator (Quran Foundation).
+/* Ayah-Audio in Leser und Merken folgt dem gewaehlten Rezitator (Quran Foundation).
    Kein festes Original-Audio unter der Rezitator-Karte. Rezitatoren ohne
    Ayah-Audio (97, 161, 168) bekommen darunter gar kein Audio. */
 const VERSE_RECITER_MAP={1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:11,12:12,173:7};
@@ -656,12 +656,8 @@ function stopAudio(){player.pause();S.playing=null;S.isPlaying=false;S.buffering
 async function playAyah(id){
  if(S.playing===id){if(player.paused){player.play().catch(()=>{});S.isPlaying=true}else{player.pause();S.isPlaying=false}render();return}
  const a=findAyah(id);if(!a)return;
- const inReader=S.detail===a.surah;
- let src=ayahUrl(a.surah,a.ayah);
- if(inReader){
-  src=await readerAyahUrl(a.surah,a.ayah);
-  if(!src){S.playbackError=t('Für den gewählten Rezitator gibt es kein Ayah-Audio. Bitte ganze Sure oben hören oder anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار. استمع إلى السورة كاملة في الأعلى أو اختر قارئًا آخر.','No ayah audio for the chosen reciter. Play the full surah above or choose another reciter.');render();return}
- }
+ const src=await readerAyahUrl(a.surah,a.ayah);
+ if(!src){S.playbackError=verseReciterId()?t('Ayah-Audio konnte nicht geladen werden. Internet prüfen.','تعذر تحميل تلاوة الآية. تحقق من الاتصال.','Ayah audio could not be loaded. Check your connection.'):t('Für den gewählten Rezitator gibt es kein Ayah-Audio. Bitte anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار. اختر قارئًا آخر.','No ayah audio for the chosen reciter. Please choose another reciter.');render();return}
  S.playing=id;S.isPlaying=true;S.buffering=true;S.playbackError=null;
  player.src=src;player.loop=S.repeatOne;
  player.oncanplay=()=>{S.buffering=false;if(S.detail)render()};

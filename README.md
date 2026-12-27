@@ -27,7 +27,7 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Diese Version
 
-Stand: **2.6.8** (Android), PWA intern v21 (2026-12-27). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
+Stand: **2.6.8** (Android), PWA intern v22 (2026-12-27). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
 Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
 (https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
 
@@ -68,4 +68,4 @@ Bis dahin: alle Rechte vorbehalten; Nutzung der App selbst ist kostenlos.
 
 ## Rezitatoren (PWA)
 
-Ganze Suren können in der PWA mit mehreren Rezitatoren gestreamt und auf ausdrücklichen Nutzer-Wunsch für Offline-Hören in den privaten App-Speicher geladen werden. Das Ayah-Audio im Leser folgt dem gewählten Rezitator; für Rezitatoren ohne Ayah-Audio steht darunter bewusst kein fremdes Original-Audio. Quelle: Quran Foundation (quran.com) und der jeweils gewählte Rezitator. Audio-Dateien werden nicht auf dem eigenen Server gehostet, nicht in das Repository aufgenommen und nicht zum Export angeboten.
+Ganze Suren können in der PWA mit mehreren Rezitatoren gestreamt und auf ausdrücklichen Nutzer-Wunsch für Offline-Hören in den privaten App-Speicher geladen werden. Das Ayah-Audio im Leser und Merken folgt dem gewählten Rezitator; für Rezitatoren ohne Ayah-Audio steht darunter bewusst kein fremdes Original-Audio. Quelle: Quran Foundation (quran.com) und der jeweils gewählte Rezitator. Audio-Dateien werden nicht auf dem eigenen Server gehostet, nicht in das Repository aufgenommen und nicht zum Export angeboten.
