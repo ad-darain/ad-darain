@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=55;
+const PWA_VERSION=56;
 const APP_VERSION_NAME='3.0.5';
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
@@ -94,6 +94,7 @@ const ayahTrans=a=>ar()?'':en()?(a.enText||a.en||''):a.de;
 const TAFSIR_ID=16,TAFSIR_CACHE_MS=7*24*60*60*1000;
 const tafsirState=new Map(); /* key "s:a" -> {status:'loading'|'ok'|'error',text} */
 const tafsirChapterState=new Map(); /* surah -> 'loading'|'ok'|'error' */
+const tafsirErrorAt=new Map(); /* surah -> Zeitstempel des letzten Fehlers, fuer Retry */
 function tafsirCacheAll(){
  try{const c=store.get('tafsirCache',{});let dirty=false;
   for(const k of Object.keys(c))if(!c[k]||Date.now()-c[k].ts>=TAFSIR_CACHE_MS){delete c[k];dirty=true}
@@ -119,24 +120,39 @@ async function loadTafsirChapter(surah,force){
  const st=tafsirChapterState.get(surah);
  if(st==='loading')return;
  if(st==='ok'&&!force)return;
- if(st==='error'&&!force)return;
+ if(st==='error'&&!force&&Date.now()-(tafsirErrorAt.get(surah)||0)<10000)return;
  const cached=tafsirCacheAll();
  const prefix=surah+':';
  const cachedKeys=Object.keys(cached).filter(k=>k.startsWith(prefix));
+ for(const k of cachedKeys)if(!tafsirState.has(k)||tafsirState.get(k).status!=='ok')tafsirState.set(k,{status:'ok',text:cached[k].text});
  /* Vollstaendig aus Cache, wenn die Sure bekannt ist und jede Ayah da ist. */
  const known=(typeof SURAHS!=='undefined')?SURAHS.find(x=>x.n===surah):null;
  if(!force&&known&&known.ayahs&&known.ayahs.length&&known.ayahs.every(a=>cached[prefix+a.n])){
   for(const a of known.ayahs)tafsirState.set(prefix+a.n,{status:'ok',text:cached[prefix+a.n].text});
   tafsirChapterState.set(surah,'ok');render();return}
- for(const k of cachedKeys)tafsirState.set(k,{status:'ok',text:cached[k].text});
  tafsirChapterState.set(surah,'loading');
  if(known&&known.ayahs)for(const a of known.ayahs){const k=prefix+a.n;if(!tafsirState.has(k)||tafsirState.get(k).status==='error')tafsirState.set(k,{status:'loading'})}
  render();
  try{
-  const r=await fetch(`https://api.quran.com/api/v4/tafsirs/${TAFSIR_ID}/by_chapter/${surah}?per_page=300`);
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const j=await r.json();const list=(j&&j.tafsirs)||[];
-  if(!list.length)throw new Error('leer');
+  /* Ein einzelner Fehlversuch darf den Tafsir nicht dauerhaft blockieren:
+     beide Quran-Foundation-Hosts versuchen, mit Wiederholung und Timeout. */
+  let list=null,lastErr=null;
+  for(let attempt=0;attempt<3&&!list;attempt++){
+   for(const host of ['https://api.quran.com','https://api.qurancdn.com']){
+    const ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    const timer=ctl?setTimeout(()=>ctl.abort(),15000):null;
+    try{
+     const r=await fetch(`${host}/api/v4/tafsirs/${TAFSIR_ID}/by_chapter/${surah}?per_page=300`,{headers:{Accept:'application/json'},signal:ctl?ctl.signal:undefined});
+     if(!r.ok)throw new Error('HTTP '+r.status);
+     const j=await r.json();const l=(j&&j.tafsirs)||[];
+     if(l.length){list=l;break}
+     lastErr=new Error('leer');
+    }catch(e){lastErr=e}
+    if(timer)clearTimeout(timer);
+   }
+   if(!list&&attempt<2)await new Promise(res=>setTimeout(res,1500*(attempt+1)));
+  }
+  if(!list)throw lastErr||new Error('leer');
   const entries=[];
   for(const item of list){
    const key=item&&item.verse_key;const text=tafsirPlain(item&&item.text);
@@ -144,9 +160,9 @@ async function loadTafsirChapter(surah,force){
   if(!entries.length)throw new Error('leer');
   tafsirCacheSetMany(entries);
   tafsirChapterState.set(surah,'ok');
-  if(known&&known.ayahs)for(const a of known.ayahs){const k=prefix+a.n;const cur=tafsirState.get(k);if(!cur||cur.status==='loading')tafsirState.set(k,{status:'error'})}
+  if(known&&known.ayahs)for(const a of known.ayahs){const k=prefix+a.n;const cur=tafsirState.get(k);if(!cur||cur.status==='loading')tafsirState.set(k,{status:'missing'})}
  }catch(e){
-  tafsirChapterState.set(surah,'error');
+  tafsirChapterState.set(surah,'error');tafsirErrorAt.set(surah,Date.now());
   for(const [k,v] of [...tafsirState])if(k.startsWith(prefix)&&v.status==='loading')tafsirState.set(k,{status:'error'});
  }
  render()}
@@ -157,12 +173,14 @@ function ensureTafsirFor(keys){
  const surahs=new Set();
  for(const k of keys||[]){const surah=+String(k).split(':')[0];if(surah)surahs.add(surah)}
  for(const surah of surahs)loadTafsirChapter(surah,false)}
+if(typeof window!=='undefined')window.addEventListener('online',()=>{for(const [s,st] of [...tafsirChapterState])if(st==='error')loadTafsirChapter(s,true)});
 function tafsirHtml(surah,ayah){
  if(!ar()||!S.showTranslation)return '';
  const key=surah+':'+ayah;
  const st=tafsirState.get(key);
  if(!st||st.status==='loading')return `<div class="body-small" style="padding-top:8px">${t('Tafsir wird geladen …','جارٍ تحميل التفسير …','Loading tafsir …')}</div>`;
- if(st.status==='error')return `<div class="body-small" style="padding-top:8px">${t('Tafsir konnte nicht geladen werden. Internet prüfen.','تعذّر تحميل التفسير. تحقق من الاتصال.','Tafsir could not be loaded. Check your connection.')}</div>`;
+ if(st.status==='missing')return `<div class="body-small" style="padding-top:8px">${t('Tafsir für diese Ayah ist derzeit nicht verfügbar.','التفسير لهذه الآية غير متاح حاليًا.','Tafsir for this ayah is currently unavailable.')}</div>`;
+ if(st.status==='error')return `<div class="body-small" style="padding-top:8px">${t('Tafsir konnte nicht geladen werden.','تعذّر تحميل التفسير.','Tafsir could not be loaded.')} <button class="text-btn" data-tafsir-retry="${surah}">${t('Erneut versuchen','إعادة المحاولة','Try again')}</button></div>`;
  const size=Math.max(12,Math.min(28,Math.round(+S.translationSize)||14));
  return `<div style="padding-top:8px"><div class="body-small" style="font-weight:600">${t('Tafsir','التفسير','Tafsir')}</div><div class="arabic tafsir-text" dir="rtl" style="font-size:${size}px;line-height:${size*1.8}px;white-space:pre-line;text-align:right">${esc(st.text)}</div><div class="body-small">التفسير – Quran Foundation (quran.com)</div></div>`}
 let SURAHS=[],ayahIndex=new Map();
@@ -1195,6 +1213,7 @@ function enableGpsHeading(){
 /* ---------- Bind ---------- */
 function bind(){
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSurah(+b.dataset.open));
+ document.querySelectorAll('[data-tafsir-retry]').forEach(b=>b.onclick=e=>{e.stopPropagation();loadTafsirChapter(+b.dataset.tafsirRetry,true)});
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=e=>{e.stopPropagation();playAyah(+b.dataset.play)});
  document.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>{const id=+b.dataset.bookmark;
   if(S.bookmarks.includes(id)){S.bookmarks=S.bookmarks.filter(x=>x!==id);if(S.explicitMark===id)S.explicitMark=S.bookmarks[S.bookmarks.length-1]||null}
