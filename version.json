@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 52,
-  "version": "v52",
+  "pwaVersion": 54,
+  "version": "v54",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Version 3.0.2: Vier Muezzin-Stimmen zur Auswahl (Aaqib Azeez, Adam, Mekka, Medina) plus Piepton, mit Hörprobe – in App und PWA. Arabischer Tafsir steht wie die Übersetzung unter der Ayah.",
-  "notesAr": "الإصدار 3.0.2: أربعة أصوات مؤذنين للاختيار (عاقب عزيز، آدم، مكة، المدينة) مع نغمة قصيرة واستماع تجريبي، في التطبيق والمتصفح.",
-  "notesEn": "Version 3.0.2: Four muezzin voices to choose from (Aaqib Azeez, Adam, Makkah, Madinah) plus beep, with preview – in app and PWA.",
-  "versionCode": 61,
-  "versionName": "3.0.2",
-  "androidVersionCode": 61,
-  "androidVersionName": "3.0.2",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.2.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.2: Vier Muezzin-Stimmen zur Auswahl (Aaqib Azeez, Adam, Mekka, Medina) plus Piepton, mit Hörprobe – in App und PWA. Arabischer Tafsir steht wie die Übersetzung unter der Ayah.",
-  "changelogDe": "Version 3.0.2: Vier Muezzin-Stimmen zur Auswahl (Aaqib Azeez, Adam, Mekka, Medina) plus Piepton, mit Hörprobe – in App und PWA. Arabischer Tafsir steht wie die Übersetzung unter der Ayah.",
-  "changelogAr": "الإصدار 3.0.2: أربعة أصوات مؤذنين للاختيار (عاقب عزيز، آدم، مكة، المدينة) مع نغمة قصيرة واستماع تجريبي، في التطبيق والمتصفح.",
-  "changelogEn": "Version 3.0.2: Four muezzin voices to choose from (Aaqib Azeez, Adam, Makkah, Madinah) plus beep, with preview – in app and PWA."
+  "notesDe": "Version 3.0.4: Tafsir nur in Arabisch direkt unter der Ayah, ohne Extra-Balken; in Deutsch und Englisch kein arabischer Tafsir. Vier Muezzin-Stimmen zur Auswahl plus Piepton, mit Hörprobe.",
+  "notesAr": "الإصدار 3.0.4: التفسير بالعربية فقط تحت الآية مباشرة دون شريط إضافي؛ لا يظهر في الألمانية أو الإنجليزية. أربعة أصوات مؤذنين للاختيار مع نغمة قصيرة واستماع تجريبي.",
+  "notesEn": "Version 3.0.4: Tafsir in Arabic only, directly under the ayah, with no extra bar; no Arabic tafsir in German or English. Four muezzin voices to choose from plus beep, with preview.",
+  "versionCode": 63,
+  "versionName": "3.0.4",
+  "androidVersionCode": 63,
+  "androidVersionName": "3.0.4",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.4.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.4: Tafsir nur in Arabisch direkt unter der Ayah, ohne Extra-Balken; in Deutsch und Englisch kein arabischer Tafsir. Vier Muezzin-Stimmen zur Auswahl plus Piepton, mit Hörprobe.",
+  "changelogDe": "Version 3.0.4: Tafsir nur in Arabisch direkt unter der Ayah, ohne Extra-Balken; in Deutsch und Englisch kein arabischer Tafsir. Vier Muezzin-Stimmen zur Auswahl plus Piepton, mit Hörprobe.",
+  "changelogAr": "الإصدار 3.0.4: التفسير بالعربية فقط تحت الآية مباشرة دون شريط إضافي؛ لا يظهر في الألمانية أو الإنجليزية. أربعة أصوات مؤذنين للاختيار مع نغمة قصيرة واستماع تجريبي.",
+  "changelogEn": "Version 3.0.4: Tafsir in Arabic only, directly under the ayah, with no extra bar; no Arabic tafsir in German or English. Four muezzin voices to choose from plus beep, with preview."
 }

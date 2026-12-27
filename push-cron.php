@@ -45,18 +45,31 @@ foreach ($subs as $id => $sub) {
         if (!isset($minutes[$prayer])) continue;
         if (isset($s['perPrayer'][$prayer]) && !$s['perPrayer'][$prayer]) continue;
         $due = $midnight + (int) round($minutes[$prayer] * 60);
+        $pre = max(0, min(60, (int) ($s['preAlarmMinutes'] ?? 0)));
+        // Ereignisse: Voralarm (falls eingestellt) und Gebetszeit selbst
+        $events = $pre > 0 ? [[$due - $pre * 60, 'PRE'], [$due, '']] : [[$due, '']];
+        foreach ($events as [$eventDue, $suffix]) {
         // Fenster: 30 s vor bis 150 s nach der Zeit (Cron-Takt 1 Minute)
-        if ($now < $due - 30 || $now > $due + 150) continue;
-        $key = $id . '|' . $local->format('Y-m-d') . '|' . $prayer;
+        if ($now < $eventDue - 30 || $now > $eventDue + 150) continue;
+        $key = $id . '|' . $local->format('Y-m-d') . '|' . $prayer . $suffix;
         if (isset($sent[$key])) continue;
-        $lang = ($s['lang'] ?? 'de') === 'ar' ? 'ar' : 'de';
+        $lang = in_array($s['lang'] ?? 'de', ['de', 'ar', 'en'], true) ? $s['lang'] : 'de';
         $timeStr = $local->setTimestamp($due)->format('H:i');
+        $body = $suffix === 'PRE'
+            ? ($lang === 'ar'
+                ? $label['ar'] . ' بعد ' . $pre . ' دقيقة (' . $timeStr . '، وقت محسوب).'
+                : ($lang === 'en'
+                    ? $label['de'] . ' in ' . $pre . ' minutes (' . $timeStr . ', calculated time).'
+                    : $label['de'] . ' in ' . $pre . ' Minuten (' . $timeStr . ', berechnete Zeit).'))
+            : ($lang === 'ar'
+                ? 'حان وقت صلاة ' . $label['ar'] . ' (' . $timeStr . '). اضغط لتشغيل الأذان.'
+                : ($lang === 'en'
+                    ? 'Time for ' . $label['de'] . ' (' . $timeStr . '). Tap to play the Adhan.'
+                    : 'Zeit für ' . $label['de'] . ' (' . $timeStr . '). Antippen spielt den Adhan.'));
         $status = ad_push_send($cfg, $sub, [
             'title' => 'Ad-Darain الدارين',
-            'body' => $lang === 'ar'
-                ? 'حان وقت صلاة ' . $label['ar'] . ' (' . $timeStr . '). اضغط لتشغيل الأذان.'
-                : 'Zeit für ' . $label['de'] . ' (' . $timeStr . '). Antippen spielt den Adhan.',
-            'prayer' => $prayer,
+            'body' => $body,
+            'prayer' => $prayer . $suffix,
             'url' => './index.php?adhan=' . $prayer,
         ], 1800);
         $sent[$key] = $now;
@@ -64,7 +77,8 @@ foreach ($subs as $id => $sub) {
         if ($status >= 200 && $status < 300) $sentCount++;
         if ($status === 404 || $status === 410) {
             unset($subs[$id]); // Abonnement abgelaufen -> entfernen
-            break;
+            break 2;
+        }
         }
     }
 }

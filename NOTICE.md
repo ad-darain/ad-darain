@@ -15,7 +15,7 @@ Nicht unter MIT stehen fremde Inhalte mit eigenen Rechten, insbesondere:
 - Schriften mit eigenen Lizenzen.
 
 Wudu-/Salah-Audiodateien sind eigene Aufnahmen des Projekts (siehe
-`AUDIO.md`), Adhan-Stimmen frei lizenziert: Aaqib Azeez und Adam-synagda CC0 1.0, Mekka (Seyfula Islam) und Medina (ejaz215) CC BY 3.0, alle Wikimedia Commons. Für fremde Inhalte
+`AUDIO.md`), Adhan-Audio ist CC0 (Wikimedia Commons). Für fremde Inhalte
 gelten die Bedingungen der jeweiligen Rechteinhaber.
 
 - Arabischer Tafsir: التفسير الميسر (Al-Tafsir al-Muyassar), geladen über

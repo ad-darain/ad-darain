@@ -1,19 +1,16 @@
 # Audio-Dateien in `audio/`
 
-Stand 2026-12-27: **71 Dateien, 16.7 MB**. Hier liegt **keine Koran-Rezitation**. Koran-Audio kommt nur als Streaming von Quran Foundation (quran.com) und wird auf ausdrücklichen Nutzer-Wunsch privat offline gespeichert (IndexedDB), nicht im Repository und nicht weiterverbreitet.
+Stand 2026-12-27: **68 Dateien, 13.5 MB**. Hier liegt **keine Koran-Rezitation**. Koran-Audio kommt nur als Streaming von Quran Foundation (quran.com) und wird auf ausdrücklichen Nutzer-Wunsch privat offline gespeichert (IndexedDB), nicht im Repository und nicht weiterverbreitet.
 
-Alle Dateien unten bleiben, weil Wudu-/Salah-Anleitung, Adhan und Gebets-Signal sie direkt abspielen (`app.js`, `sw.js`). Löschen würde diese Funktionen brechen. Wudu-/Salah-Aufnahmen sind eigene Aufnahmen des Projekts, Adhan-Stimmen sind frei lizenziert (Wikimedia Commons, siehe unten).
+Alle Dateien unten bleiben, weil Wudu-/Salah-Anleitung, Adhan und Gebets-Signal sie direkt abspielen (`app.js`, `sw.js`). Löschen würde diese Funktionen brechen. Wudu-/Salah-Aufnahmen sind eigene Aufnahmen des Projekts, Adhan-Audio ist CC0 (Wikimedia Commons).
 
 ## Adhan und Gebets-Signal
 
-5 Dateien, 4.64 MB. Vier Muezzin-Stimmen zur Auswahl plus Gebets-Signalton des Projekts. Wird für Gebetszeiten-Alarm und Voralarm gebraucht. Alle Aufnahmen von Wikimedia Commons, frei lizenziert (kein MIT – Audio läuft über CC0/CC BY): Aaqib Azeez CC0 1.0; „Beautiful adhan“ von Adam-synagda CC0 1.0 (commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg); Mekka Masjid al-Haram von Seyfula Islam CC BY 3.0 (commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm); Medina Prophetenmoschee von ejaz215 CC BY 3.0 (commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg). Bearbeitet: Mono 48 kbps, Stille am Anfang/Ende gekürzt, Lautstärke angeglichen.
+2 Dateien, 1.42 MB. Adhan-Audio CC0 (Wikimedia Commons), Gebets-Signalton des Projekts. Wird für Gebetszeiten-Alarm und Voralarm gebraucht.
 
 | Datei | Größe |
 |---|---:|
 | `audio/adhan.mp3` | 1414 KB |
-| `audio/adhan_adam.mp3` | 900 KB |
-| `audio/adhan_makkah.mp3` | 1155 KB |
-| `audio/adhan_madinah.mp3` | 1089 KB |
 | `audio/prayer_beep.wav` | 37 KB |
 
 ## Salah lernen (Schritte 1–20, Arabisch und Deutsch)
