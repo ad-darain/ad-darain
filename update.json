@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 39,
-  "version": "v39",
+  "pwaVersion": 40,
+  "version": "v40",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update 2.7.5: Koran-Audio nur noch als Streaming von Quran Foundation (quran.com), Offline-Downloads im privaten IndexedDB-Speicher der App. Credits ergänzt, eigener Programmcode MIT.",
-  "notesAr": "تحديث 2.7.5: صوت القرآن بالبث من Quran Foundation (quran.com) فقط، والتنزيلات دون اتصال في التخزين الخاص بالتطبيق. أُضيفت الاعتمادات.",
-  "notesEn": "Update 2.7.5: Quran audio only as streaming from Quran Foundation (quran.com), offline downloads in the app private IndexedDB storage. Credits added, own program code MIT.",
-  "versionCode": 51,
-  "versionName": "2.7.5",
-  "androidVersionCode": 51,
-  "androidVersionName": "2.7.5",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.5.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.5: Koran-Audio nur noch als Streaming von Quran Foundation (quran.com), Offline-Downloads im privaten IndexedDB-Speicher der App. Credits ergänzt, eigener Programmcode MIT.",
-  "changelogDe": "Update 2.7.5: Koran-Audio nur noch als Streaming von Quran Foundation (quran.com), Offline-Downloads im privaten IndexedDB-Speicher der App. Credits ergänzt, eigener Programmcode MIT.",
-  "changelogAr": "تحديث 2.7.5: صوت القرآن بالبث من Quran Foundation (quran.com) فقط، والتنزيلات دون اتصال في التخزين الخاص بالتطبيق. أُضيفت الاعتمادات.",
-  "changelogEn": "Update 2.7.5: Quran audio only as streaming from Quran Foundation (quran.com), offline downloads in the app private IndexedDB storage. Credits added, own program code MIT."
+  "notesDe": "Update 2.7.6: Kalender-Legende groß über dem Raster: oranger Punkt = Freitag (Jumuʿa), heute grün markiert (Deutsch/Arabisch/Englisch, PWA und Android).",
+  "notesAr": "تحديث 2.7.6: شرح التقويم بخط كبير فوق الجدول: النقطة البرتقالية = الجمعة، واليوم الحالي مميز بالأخضر.",
+  "notesEn": "Update 2.7.6: Calendar legend in large print above the grid: orange dot = Friday (Jumuʿa), today highlighted in green.",
+  "versionCode": 52,
+  "versionName": "2.7.6",
+  "androidVersionCode": 52,
+  "androidVersionName": "2.7.6",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.6.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.6: Kalender-Legende groß über dem Raster: oranger Punkt = Freitag (Jumuʿa), heute grün markiert (Deutsch/Arabisch/Englisch, PWA und Android).",
+  "changelogDe": "Update 2.7.6: Kalender-Legende groß über dem Raster: oranger Punkt = Freitag (Jumuʿa), heute grün markiert (Deutsch/Arabisch/Englisch, PWA und Android).",
+  "changelogAr": "تحديث 2.7.6: شرح التقويم بخط كبير فوق الجدول: النقطة البرتقالية = الجمعة، واليوم الحالي مميز بالأخضر.",
+  "changelogEn": "Update 2.7.6: Calendar legend in large print above the grid: orange dot = Friday (Jumuʿa), today highlighted in green."
 }
