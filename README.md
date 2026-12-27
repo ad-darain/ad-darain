@@ -28,7 +28,7 @@ keine Mitgliedschaft, kein Verkaufsfunnel.
 
 ## Diese Version
 
-Stand: **2.7.6** (Android-Anzeige), PWA v40 (2026-12-27). Phase 1: Waldgrün #1E5B2E + Bronze #B7791F + Beige statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
+Stand: **2.7.7** (Android-Anzeige), PWA v41 (2026-12-27). Phase 1: Waldgrün #1E5B2E + Bronze #B7791F + Beige statt Lila, Voralarm (Minuten vor dem Gebet), Hijri-Monatskalender, Gebetszeiten klar als berechnet beschriftet (DE/AR/EN). Die interne PWA-Build-Nummer dient nur Cache und Update-Erkennung und ist keine Nutzer-Version. `update.json` im Repository-Root beschreibt
 Version und Update-Quelle; zukünftige Updates werden aus GitHub bezogen
 (https://github.com/ad-darain/ad-darain), kostenlos als Sadaqa.
 
