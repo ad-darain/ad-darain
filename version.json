@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 28,
-  "version": "v28",
+  "pwaVersion": 29,
+  "version": "v29",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update: Sichtbarer Wiedergabe-Modus Durchhören / Ayah einzeln / Merken. Zeitmarken-Rezitatoren laufen im Durchhören ohne Sprung weiter, online und offline. Kostenlos als Sadaqa.",
-  "notesAr": "تحديث: وضع تشغيل ظاهر: استماع متواصل / آية واحدة / حفظ. قرّاء العلامات الزمنية يستمرون دون قفزة، عبر الإنترنت ودون اتصال. مجاني كصدقة.",
-  "notesEn": "Update: Visible playback mode Continuous / Single ayah / Memorize. Timestamp reciters continue without a jump, online and offline. Free as Sadaqa.",
+  "notesDe": "Update: Weiterlesen erscheint nur noch, wenn du selbst eine Marke (Stern) gesetzt hast – nicht mehr automatisch nach Lesen, Hören oder Update. Kostenlos als Sadaqa.",
+  "notesAr": "تحديث: تظهر متابعة القراءة فقط إذا وضعت علامة بنفسك (النجمة)، وليس تلقائيًا بعد القراءة أو الاستماع أو التحديث. مجاني كصدقة.",
+  "notesEn": "Update: Continue reading now only appears when you set a mark yourself (star) – no longer automatically after reading, listening or updating. Free as Sadaqa.",
   "versionCode": 44,
   "versionName": "2.6.8",
   "androidVersionCode": 44,
   "androidVersionName": "2.6.8",
   "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate: Sichtbarer Wiedergabe-Modus Durchhören / Ayah einzeln / Merken. Zeitmarken-Rezitatoren laufen im Durchhören ohne Sprung weiter, online und offline. Kostenlos als Sadaqa.\nتحديث: وضع تشغيل ظاهر: استماع متواصل / آية واحدة / حفظ. قرّاء العلامات الزمنية يستمرون دون قفزة، عبر الإنترنت ودون اتصال. مجاني كصدقة.\nUpdate: Visible playback mode Continuous / Single ayah / Memorize. Timestamp reciters continue without a jump, online and offline. Free as Sadaqa.",
-  "changelogDe": "Update: Sichtbarer Wiedergabe-Modus Durchhören / Ayah einzeln / Merken. Zeitmarken-Rezitatoren laufen im Durchhören ohne Sprung weiter, online und offline. Kostenlos als Sadaqa.",
-  "changelogAr": "تحديث: وضع تشغيل ظاهر: استماع متواصل / آية واحدة / حفظ. قرّاء العلامات الزمنية يستمرون دون قفزة، عبر الإنترنت ودون اتصال. مجاني كصدقة.",
-  "changelogEn": "Update: Visible playback mode Continuous / Single ayah / Memorize. Timestamp reciters continue without a jump, online and offline. Free as Sadaqa."
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate: Weiterlesen erscheint nur noch, wenn du selbst eine Marke (Stern) gesetzt hast – nicht mehr automatisch nach Lesen, Hören oder Update. Kostenlos als Sadaqa.\nتحديث: تظهر متابعة القراءة فقط إذا وضعت علامة بنفسك (النجمة)، وليس تلقائيًا بعد القراءة أو الاستماع أو التحديث. مجاني كصدقة.\nUpdate: Continue reading now only appears when you set a mark yourself (star) – no longer automatically after reading, listening or updating. Free as Sadaqa.",
+  "changelogDe": "Update: Weiterlesen erscheint nur noch, wenn du selbst eine Marke (Stern) gesetzt hast – nicht mehr automatisch nach Lesen, Hören oder Update. Kostenlos als Sadaqa.",
+  "changelogAr": "تحديث: تظهر متابعة القراءة فقط إذا وضعت علامة بنفسك (النجمة)، وليس تلقائيًا بعد القراءة أو الاستماع أو التحديث. مجاني كصدقة.",
+  "changelogEn": "Update: Continue reading now only appears when you set a mark yourself (star) – no longer automatically after reading, listening or updating. Free as Sadaqa."
 }

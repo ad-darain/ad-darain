@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=28;
+const PWA_VERSION=29;
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -67,7 +67,7 @@ const S={
  lang:store.get('lang','de'),fontSize:store.get('fontSize',26),showTranslation:store.get('showTranslation',true),
  showTransliteration:store.get('showTransliteration',true),transliterationSize:store.get('transliterationSize',15),
  repeatOne:store.get('repeatOne',false),playbackMode:store.get('playbackMode',null),bookmarks:store.get('bookmarks',[]),memorizations:store.get('memorizations',{}),
- lastRead:store.get('lastRead',null),downloadedSurahs:store.get('downloadedSurahs',[]),downloadedAyahSurahs:store.get('downloadedAyahSurahs',{}),reciterId:store.get('reciterId',7),recitationDownloads:store.get('recitationDownloads',{}),reciters:[],reciterFiles:{},reciterLoading:false,reciterError:'',recitationPlaying:'',recitationPaused:false,recitationDownloading:'',recitationProgress:0,
+ explicitMark:store.get('explicitMark',null),downloadedSurahs:store.get('downloadedSurahs',[]),downloadedAyahSurahs:store.get('downloadedAyahSurahs',{}),reciterId:store.get('reciterId',7),recitationDownloads:store.get('recitationDownloads',{}),reciters:[],reciterFiles:{},reciterLoading:false,reciterError:'',recitationPlaying:'',recitationPaused:false,recitationDownloading:'',recitationProgress:0,
  prayer:store.get('prayer',{lat:52.52,lon:13.405,hasLocation:false,locationName:'',useGps:false,method:'MWL',hanafi:false,offsets:{FAJR:0,DHUHR:0,ASR:0,MAGHRIB:0,ISHA:0},adhanEnabled:false,adhanSound:'ADHAN',adhanPerPrayer:{FAJR:true,DHUHR:true,ASR:true,MAGHRIB:true,ISHA:true}}),
  tab:0,detail:null,adhkarOpen:false,learningOpen:false,iconOpen:false,iconPage:'HOME',
  searchQuery:'',searchResults:[],searchTotal:0,searching:false,memTab:0,adhkarSel:0,childMode:false,
@@ -112,7 +112,7 @@ const WUDU_ICONS=['heart','voice','hand','face','air','face','arm','waves','hear
 function tabs(){return[t('Lesen','القراءة'),t('Suche','البحث'),t('Merken','الحفظ'),t('Gebet','الصلاة'),t('Adhkar','الأذكار'),t('Optionen','خيارات')]}
 const TAB_ICONS=['home','search','star','time','book','settings'];
 let pushState='unknown',pushMsg='',lastPushHash='';
-function saveAll(){store.set('lang',S.lang);store.set('fontSize',S.fontSize);store.set('showTranslation',S.showTranslation);store.set('showTransliteration',S.showTransliteration);store.set('transliterationSize',S.transliterationSize);store.set('repeatOne',S.repeatOne);store.set('playbackMode',S.playbackMode);store.set('bookmarks',S.bookmarks);store.set('memorizations',S.memorizations);store.set('lastRead',S.lastRead);store.set('downloadedSurahs',S.downloadedSurahs);store.set('downloadedAyahSurahs',S.downloadedAyahSurahs);store.set('reciterId',S.reciterId);store.set('recitationDownloads',S.recitationDownloads);store.set('prayer',S.prayer);syncPushSettings()}
+function saveAll(){store.set('lang',S.lang);store.set('fontSize',S.fontSize);store.set('showTranslation',S.showTranslation);store.set('showTransliteration',S.showTransliteration);store.set('transliterationSize',S.transliterationSize);store.set('repeatOne',S.repeatOne);store.set('playbackMode',S.playbackMode);store.set('bookmarks',S.bookmarks);store.set('memorizations',S.memorizations);store.set('explicitMark',S.explicitMark);store.set('lastRead',null);store.set('downloadedSurahs',S.downloadedSurahs);store.set('downloadedAyahSurahs',S.downloadedAyahSurahs);store.set('reciterId',S.reciterId);store.set('recitationDownloads',S.recitationDownloads);store.set('prayer',S.prayer);syncPushSettings()}
 function ayahId(s,a){return s*1000+a}
 function findAyah(id){return ayahIndex.get(id)}
 function render(){
@@ -150,14 +150,16 @@ function render(){
  if(__sy)window.scrollTo(0,__sy);
 }
 function closeSurah(){stopAudio();S.detail=null}
-function openSurah(n){S.detail=n;verifyAyahDownload(n).then(changed=>{if(changed&&S.detail===n)render()});S.adhkarOpen=false;S.learningOpen=false;S.iconOpen=false;const s=SURAHS.find(x=>x.n===n);if(s&&s.ayahs[0]){S.lastRead={surah:n,ayah:s.ayahs[0].n};saveAll()}render();window.scrollTo(0,0)}
+function openSurah(n){S.detail=n;verifyAyahDownload(n).then(changed=>{if(changed&&S.detail===n)render()});S.adhkarOpen=false;S.learningOpen=false;S.iconOpen=false;render();window.scrollTo(0,0)}
 
 /* ---------- Lesen / Reader ---------- */
 function viewRead(){
  if(!SURAHS.length)return '<div class="spinner"></div>';
  let h='<div class="list">'+reciterCard();
- if(S.lastRead){const last=SURAHS.find(x=>x.n===S.lastRead.surah);
-  if(last)h+=`<button class="card clickable pad" style="text-align:start" data-open="${last.n}"><div class="label-medium">${t('Weiterlesen','متابعة القراءة')}</div><div class="title-medium">${ar()?`سورة ${last.n} · ${esc(last.ar)}`:`Sure ${last.n} · ${esc(last.ar)}`}</div></button>`}
+ const markId=(S.explicitMark&&S.bookmarks.includes(S.explicitMark))?S.explicitMark:S.bookmarks[S.bookmarks.length-1];
+ const mark=markId?findAyah(markId):null;
+ if(mark){const last=SURAHS.find(x=>x.n===mark.surah);
+  if(last)h+=`<button class="card clickable pad" style="text-align:start" data-open="${last.n}"><div class="label-medium">${t('Weiterlesen','متابعة القراءة')}</div><div class="title-medium">${ar()?`سورة ${last.n} · ${esc(last.ar)}`:`Sure ${last.n} · ${esc(last.ar)}`} · ${t('Vers '+mark.ayah,'الآية '+mark.ayah,'Ayah '+mark.ayah)}</div></button>`}
  h+=SURAHS.map(s=>`<button class="card clickable surah-row" data-open="${s.n}"><span class="surah-num">${s.n}</span><span class="surah-mid"><span class="surah-name">${esc(s.en)}</span><br><span class="surah-meta">${s.count} ${t('Verse','آية')} · ${s.rev==='Meccan'?t('Mekkanisch','مكية'):t('Medinensisch','مدنية')}</span></span><span class="surah-ar">${esc(s.ar)}</span></button>`).join('');
  return h+'</div>';
 }
@@ -1010,7 +1012,9 @@ function bind(){
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSurah(+b.dataset.open));
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=e=>{e.stopPropagation();playAyah(+b.dataset.play)});
  document.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>{const id=+b.dataset.bookmark;
-  S.bookmarks=S.bookmarks.includes(id)?S.bookmarks.filter(x=>x!==id):[...S.bookmarks,id];saveAll();render()});
+  if(S.bookmarks.includes(id)){S.bookmarks=S.bookmarks.filter(x=>x!==id);if(S.explicitMark===id)S.explicitMark=S.bookmarks[S.bookmarks.length-1]||null}
+  else{S.bookmarks=[...S.bookmarks,id];S.explicitMark=id}
+  saveAll();render()});
  document.querySelectorAll('[data-memorize]').forEach(b=>b.onclick=()=>{const id=+b.dataset.memorize;
   if(S.memorizations[id])delete S.memorizations[id];else S.memorizations[id]={status:'NEW',repetitions:0};saveAll();render()});
  const rb=$('readerBack');if(rb)rb.onclick=()=>{closeSurah();render()};
