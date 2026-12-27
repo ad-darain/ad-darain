@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=24;
+const PWA_VERSION=25;
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -67,7 +67,7 @@ const S={
  lang:store.get('lang','de'),fontSize:store.get('fontSize',26),showTranslation:store.get('showTranslation',true),
  showTransliteration:store.get('showTransliteration',true),transliterationSize:store.get('transliterationSize',15),
  repeatOne:store.get('repeatOne',true),bookmarks:store.get('bookmarks',[]),memorizations:store.get('memorizations',{}),
- lastRead:store.get('lastRead',null),downloadedSurahs:store.get('downloadedSurahs',[]),downloadedAyahSurahs:store.get('downloadedAyahSurahs',{}),reciterId:store.get('reciterId',7),recitationSurah:store.get('recitationSurah',1),recitationDownloads:store.get('recitationDownloads',{}),reciters:[],reciterFiles:{},reciterLoading:false,reciterError:'',recitationPlaying:'',recitationPaused:false,recitationDownloading:'',recitationProgress:0,
+ lastRead:store.get('lastRead',null),downloadedSurahs:store.get('downloadedSurahs',[]),downloadedAyahSurahs:store.get('downloadedAyahSurahs',{}),reciterId:store.get('reciterId',7),recitationDownloads:store.get('recitationDownloads',{}),reciters:[],reciterFiles:{},reciterLoading:false,reciterError:'',recitationPlaying:'',recitationPaused:false,recitationDownloading:'',recitationProgress:0,
  prayer:store.get('prayer',{lat:52.52,lon:13.405,hasLocation:false,locationName:'',useGps:false,method:'MWL',hanafi:false,offsets:{FAJR:0,DHUHR:0,ASR:0,MAGHRIB:0,ISHA:0},adhanEnabled:false,adhanSound:'ADHAN',adhanPerPrayer:{FAJR:true,DHUHR:true,ASR:true,MAGHRIB:true,ISHA:true}}),
  tab:0,detail:null,adhkarOpen:false,learningOpen:false,iconOpen:false,iconPage:'HOME',
  searchQuery:'',searchResults:[],searchTotal:0,searching:false,memTab:0,adhkarSel:0,childMode:false,
@@ -112,7 +112,7 @@ const WUDU_ICONS=['heart','voice','hand','face','air','face','arm','waves','hear
 function tabs(){return[t('Lesen','القراءة'),t('Suche','البحث'),t('Merken','الحفظ'),t('Gebet','الصلاة'),t('Adhkar','الأذكار'),t('Optionen','خيارات')]}
 const TAB_ICONS=['home','search','star','time','book','settings'];
 let pushState='unknown',pushMsg='',lastPushHash='';
-function saveAll(){store.set('lang',S.lang);store.set('fontSize',S.fontSize);store.set('showTranslation',S.showTranslation);store.set('showTransliteration',S.showTransliteration);store.set('transliterationSize',S.transliterationSize);store.set('repeatOne',S.repeatOne);store.set('bookmarks',S.bookmarks);store.set('memorizations',S.memorizations);store.set('lastRead',S.lastRead);store.set('downloadedSurahs',S.downloadedSurahs);store.set('downloadedAyahSurahs',S.downloadedAyahSurahs);store.set('reciterId',S.reciterId);store.set('recitationSurah',S.recitationSurah);store.set('recitationDownloads',S.recitationDownloads);store.set('prayer',S.prayer);syncPushSettings()}
+function saveAll(){store.set('lang',S.lang);store.set('fontSize',S.fontSize);store.set('showTranslation',S.showTranslation);store.set('showTransliteration',S.showTransliteration);store.set('transliterationSize',S.transliterationSize);store.set('repeatOne',S.repeatOne);store.set('bookmarks',S.bookmarks);store.set('memorizations',S.memorizations);store.set('lastRead',S.lastRead);store.set('downloadedSurahs',S.downloadedSurahs);store.set('downloadedAyahSurahs',S.downloadedAyahSurahs);store.set('reciterId',S.reciterId);store.set('recitationDownloads',S.recitationDownloads);store.set('prayer',S.prayer);syncPushSettings()}
 function ayahId(s,a){return s*1000+a}
 function findAyah(id){return ayahIndex.get(id)}
 function render(){
@@ -155,7 +155,7 @@ function openSurah(n){S.detail=n;verifyAyahDownload(n).then(changed=>{if(changed
 /* ---------- Lesen / Reader ---------- */
 function viewRead(){
  if(!SURAHS.length)return '<div class="spinner"></div>';
- let h='<div class="list">'+reciterCard(S.recitationSurah||1);
+ let h='<div class="list">'+reciterCard();
  if(S.lastRead){const last=SURAHS.find(x=>x.n===S.lastRead.surah);
   if(last)h+=`<button class="card clickable pad" style="text-align:start" data-open="${last.n}"><div class="label-medium">${t('Weiterlesen','متابعة القراءة')}</div><div class="title-medium">${ar()?`سورة ${last.n} · ${esc(last.ar)}`:`Sure ${last.n} · ${esc(last.ar)}`}</div></button>`}
  h+=SURAHS.map(s=>`<button class="card clickable surah-row" data-open="${s.n}"><span class="surah-num">${s.n}</span><span class="surah-mid"><span class="surah-name">${esc(s.en)}</span><br><span class="surah-meta">${s.count} ${t('Verse','آية')} · ${s.rev==='Meccan'?t('Mekkanisch','مكية'):t('Medinensisch','مدنية')}</span></span><span class="surah-ar">${esc(s.ar)}</span></button>`).join('');
@@ -165,7 +165,7 @@ function viewReader(){
  const s=SURAHS.find(x=>x.n===S.detail);if(!s)return '<div class="spinner"></div>';
  const downloaded=isAyahSurahDownloaded(s.n);
  let h=`<div class="reader-head"><button class="text-btn" id="readerBack">${t('‹ Zurück','‹ رجوع')}</button><span class="spacer"></span><span class="title-small">${ar()?`سورة ${s.n}`:`Sure ${s.n} · ${esc(s.en)}`}</span><span class="spacer"></span><span class="arabic" style="font-size:18px">${esc(s.ar)}</span></div>`;
- h+=`<div class="reader-tools"><button class="outline-btn" id="btnDownload" ${S.downloading||downloaded||!verseReciterId()?'disabled':''}>${S.downloading?t('Lädt … ','جارٍ التحميل … ','Downloading … ')+(S.downloadTotal?S.downloadDone+'/'+S.downloadTotal:''):downloaded?t('✓ Offline verfügbar','✓ متاحة دون اتصال'):t('⬇ Sure laden','⬇ تحميل السورة')}</button><span style="flex:1"></span><button class="text-btn" id="btnRepeat">${S.repeatOne?t('↻ Ein Ayah: An','↻ تكرار آية: مفعّل'):t('↻ Ein Ayah: Aus','↻ تكرار آية: متوقف')}</button>${S.buffering?'<span class="spinner" style="width:18px;height:18px;margin:0"></span>':''}</div>`;
+ h+=`<div class="reader-tools">${downloaded?`<span class="body-small">✓ ${t('Ayahs offline verfügbar','الآيات متاحة دون اتصال','Ayahs available offline')}</span><button class="outline-btn" id="btnDeleteAyahDownload">${t('Offline löschen','حذف النسخة دون اتصال','Delete offline copy')}</button>`:`<button class="outline-btn" id="btnDownload" ${S.downloading||!verseReciterId()?'disabled':''}>${S.downloading?t('Lädt … ','جارٍ التحميل … ','Downloading … ')+(S.downloadTotal?S.downloadDone+'/'+S.downloadTotal:''):t('⬇ Ayahs offline laden','⬇ تنزيل الآيات دون اتصال','⬇ Download ayahs offline')}</button>`}<span style="flex:1"></span><button class="text-btn" id="btnRepeat">${S.repeatOne?t('↻ Ein Ayah: An','↻ تكرار آية: مفعّل'):t('↻ Ein Ayah: Aus','↻ تكرار آية: متوقف')}</button>${S.buffering?'<span class="spinner" style="width:18px;height:18px;margin:0"></span>':''}</div>`;
  h+=reciterCard(s.n,true);
  if(!verseReciterId())h+=`<div class="reader-tools"><span class="body-small" style="flex:1">${t('Für den gewählten Rezitator gibt es kein Ayah-Audio – darunter steht bewusst kein fremdes Original-Audio. Bitte anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار – ولا يوجد صوت أصلي آخر أسفله عمدًا. اختر قارئًا آخر.','No ayah audio for the chosen reciter – deliberately no other original audio below. Please choose another reciter.')}</span></div>`;
  if(S.playbackError)h+=`<div class="reader-tools"><span class="error" style="flex:1">${t('Fehler: ','خطأ: ')}${esc(S.playbackError)}</span><button class="text-btn" id="btnRetry">${t('Wiederholen','إعادة المحاولة')}</button></div>`;
@@ -204,11 +204,11 @@ let revealed=new Set();
 function viewMemorize(){
  const memIds=Object.keys(S.memorizations).map(Number);
  const errHtml=S.playbackError?`<div class="reader-tools"><span class="error" style="flex:1">${t('Fehler: ','خطأ: ','Error: ')}${esc(S.playbackError)}</span></div>`:'';
- let h=errHtml+`<div class="tabrow"><button data-memtab="0" class="${S.memTab===0?'active':''}">${t(`Üben (${memIds.length})`,`تدريب (${memIds.length})`,`Practice (${memIds.length})`)}</button><button data-memtab="1" class="${S.memTab===1?'active':''}">${t(`Lesezeichen (${S.bookmarks.length})`,`العلامات (${S.bookmarks.length})`,`Bookmarks (${S.bookmarks.length})`)}</button></div>`;
+ let h=errHtml+reciterCard()+`<div class="tabrow"><button data-memtab="0" class="${S.memTab===0?'active':''}">${t(`Üben (${memIds.length})`,`تدريب (${memIds.length})`,`Practice (${memIds.length})`)}</button><button data-memtab="1" class="${S.memTab===1?'active':''}">${t(`Lesezeichen (${S.bookmarks.length})`,`العلامات (${S.bookmarks.length})`,`Bookmarks (${S.bookmarks.length})`)}</button></div>`;
  if(S.memTab===0){
   if(!memIds.length)h+=`<div class="center-box">${t('Noch keine Verse zum Merken.<br>Im Lesen-Tab auf „☆ Merken“ tippen.','لا توجد آيات للحفظ بعد.<br>اضغط على «☆ حفظ» في تبويب القراءة.')}</div>`;
   else h+='<div class="list">'+memIds.map(id=>{const a=findAyah(id);if(!a)return'';const m=S.memorizations[id];const rev=revealed.has(id);
-   return `<div class="card pad"><div style="display:flex;align-items:center"><button class="label-medium" data-open="${a.surah}">${esc(a.en)} · ${a.ayah}</button><span style="flex:1"></span><button class="chip" data-status="${id}">${ar()?STATUS[m.status][1]:en()?STATUS[m.status][2]:STATUS[m.status][0]}</button></div><div class="arabic" style="font-size:24px;line-height:43px;padding-top:6px">${esc(a.ar)}</div>${rev?`<div class="body-medium" style="padding-top:6px">${esc(ayahTrans(a))}</div><div class="body-small" style="padding-top:4px">${t('Wiederholungen: '+m.repetitions,'مرات التكرار: '+m.repetitions,'Repetitions: '+m.repetitions)}</div>`:''}<div style="display:flex;align-items:center;gap:8px;padding-top:8px;flex-wrap:wrap">${verseReciterId()?`<button class="play-btn small" data-play="${id}">${S.playing===id&&S.isPlaying?ICONS.pause:ICONS.play}</button>`:`<span class="body-small">${t('Kein Ayah-Audio für den gewählten Rezitator – im Lesen-Tab anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار – اختر قارئًا آخر في تبويب القراءة.','No ayah audio for the chosen reciter – choose another reciter in the Read tab.')}</span>`}<button class="text-btn" data-reveal="${id}">${rev?t('Verbergen','إخفاء'):t('Aufdecken','إظهار')}</button><span style="flex:1"></span><button class="text-btn" data-reviewed="${id}:0">${t('Nicht gewusst','لم أتذكر')}</button><button class="text-btn" data-reviewed="${id}:1">${t('Gewusst','تذكرت')}</button></div></div>`}).join('')+'</div>';
+   return `<div class="card pad"><div style="display:flex;align-items:center"><button class="label-medium" data-open="${a.surah}">${esc(a.en)} · ${a.ayah}</button><span style="flex:1"></span><button class="chip" data-status="${id}">${ar()?STATUS[m.status][1]:en()?STATUS[m.status][2]:STATUS[m.status][0]}</button></div><div class="arabic" style="font-size:24px;line-height:43px;padding-top:6px">${esc(a.ar)}</div>${rev?`<div class="body-medium" style="padding-top:6px">${esc(ayahTrans(a))}</div><div class="body-small" style="padding-top:4px">${t('Wiederholungen: '+m.repetitions,'مرات التكرار: '+m.repetitions,'Repetitions: '+m.repetitions)}</div>`:''}<div style="display:flex;align-items:center;gap:8px;padding-top:8px;flex-wrap:wrap">${verseReciterId()?`<button class="play-btn small" data-play="${id}">${S.playing===id&&S.isPlaying?ICONS.pause:ICONS.play}</button>`:`<span class="body-small">${t('Kein Ayah-Audio für den gewählten Rezitator – oben anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار – اختر قارئًا آخر في الأعلى.','No ayah audio for the chosen reciter – choose another reciter above.')}</span>`}<button class="text-btn" data-reveal="${id}">${rev?t('Verbergen','إخفاء'):t('Aufdecken','إظهار')}</button><span style="flex:1"></span><button class="text-btn" data-reviewed="${id}:0">${t('Nicht gewusst','لم أتذكر')}</button><button class="text-btn" data-reviewed="${id}:1">${t('Gewusst','تذكرت')}</button></div></div>`}).join('')+'</div>';
  }else{
   if(!S.bookmarks.length)h+=`<div class="center-box">${t('Keine Lesezeichen gesetzt.','لا توجد علامات محفوظة.')}</div>`;
   else h+='<div class="list">'+S.bookmarks.map(id=>{const a=findAyah(id);if(!a)return'';
@@ -471,7 +471,7 @@ function viewSettings(){
  ${reciterSettingsHtml()}
  <hr class="divider"><div class="title-medium">${t('Über','حول')}</div>
  <div class="body-small">${t('Ad-Darain 2.6.8 – die Stütze des Diesseits ist der Erfolg des Jenseits. Offline, werbefrei, ohne Tracking, in Deutsch, Arabisch und Englisch.','الدارين 2.6.8 – عماد الدنيا فوز الآخرة. دون اتصال، بلا إعلانات، بلا تتبع، بالألمانية والعربية والإنجليزية.','Ad-Darain 2.6.8 – the support of this world is success in the Hereafter. Offline, ad-free, no tracking, in German, Arabic and English, offered as Sadaqa.')}</div>
- <div class="body-small">${t('Update PWA v24 – Offline-Abspielen repariert: heruntergeladene Ayahs spielen aus dem App-Speicher, Download-Status gilt pro Rezitator und erst bei vollständiger Sure. Kostenlos als Sadaqa.','تحديث PWA v24 – تم إصلاح التشغيل دون اتصال: الآيات المنزّلة تُشغَّل من تخزين التطبيق، وحالة التنزيل خاصة بكل قارئ ولا تظهر إلا عند اكتمال السورة. مجاني كصدقة.','Update PWA v24 – Offline playback fixed: downloaded ayahs play from app storage, download status is per reciter and only shown when the surah is complete. Free as Sadaqa.')}</div>
+ <div class="body-small">${t('Update PWA v25 – Kein Sure-Dropdown mehr: Der gewählte Rezitator gilt für alle Suren im Leser und Merken. Offline laden und löschen gibt es in der geöffneten Sure. Kostenlos als Sadaqa.','تحديث PWA v25 – لم تعد هناك قائمة لاختيار السورة: القارئ المختار يسري على جميع السور في القراءة والحفظ. التنزيل دون اتصال وحذفه داخل السورة المفتوحة. مجاني كصدقة.','Update PWA v25 – No surah dropdown anymore: the chosen reciter applies to all surahs in reader and memorize. Offline download and delete are inside the opened surah. Free as Sadaqa.')}</div>
  <div><button class="filled-btn" id="btnCheckUpdate">${t('Jetzt aktualisieren','حدّث الآن')}</button></div>
  <div style="display:flex;gap:4px;flex-wrap:wrap"><a class="text-btn" href="https://github.com/ad-darain/ad-darain" target="_blank" rel="noopener">GitHub: ad-darain/ad-darain</a></div>
  <div class="body-small">تصميم وبرمجة</div><div><a class="text-btn" href="https://intrasaar.de" target="_blank" rel="noopener">intrasaar media – intrasaar.de</a></div><div class="body-small">صدقة لله</div>
@@ -543,21 +543,27 @@ async function validateRecitationDownloads(){
  store.set('recitationLastSync',Date.now());saveAll();
 }
 function reciterCard(surah,inReader){
- const r=selectedReciter(),key=recitationKey(S.reciterId,surah),meta=(S.recitationDownloads||{})[key];
- const file=(S.reciterFiles[S.reciterId]||[]).find(f=>f.chapter_id===surah);
- const downloading=S.recitationDownloading===key;
+ /* Kein Sure-Dropdown: Der gewaehlte Rezitator gilt fuer alle Suren in
+    Leser und Merken. Offline laden/loeschen nur in der geoeffneten Sure
+    (surah gesetzt), nicht auf der Startliste. */
+ const r=selectedReciter();
+ const key=surah?recitationKey(S.reciterId,surah):null,meta=key?(S.recitationDownloads||{})[key]:null;
+ const file=surah?(S.reciterFiles[S.reciterId]||[]).find(f=>f.chapter_id===surah):null;
+ const downloading=key&&S.recitationDownloading===key;
  if(!S.reciters.length&&!S.reciterLoading)setTimeout(()=>loadReciters().then(()=>render()),0);
- let h=`<div class="card pad reciter-card"><div class="title-medium">${t('Rezitator – ganze Sure','القارئ – السورة كاملة','Reciter – full surah')}</div>`;
+ let h=`<div class="card pad reciter-card"><div class="title-medium">${inReader?t('Rezitator – ganze Sure','القارئ – السورة كاملة','Reciter – full surah'):t('Rezitator','القارئ','Reciter')}</div>`;
+ h+=`<div class="body-small">${t('Gilt für alle Suren im Leser und Merken.','يسري على جميع السور في القراءة والحفظ.','Applies to all surahs in reader and memorize.')}</div>`;
  if(S.reciterLoading&&!S.reciters.length)h+=`<div class="body-small">${t('Rezitatoren werden geladen …','جارٍ تحميل القرّاء …','Loading reciters …')}</div>`;
  if(S.reciterError)h+=`<div class="error">${esc(S.reciterError)}</div>`;
  h+=`<label class="body-small">${t('Rezitator wählen','اختر القارئ','Choose reciter')}<select class="search-field reciter-select" data-reciter-select ${S.reciters.length?'':'disabled'}>${S.reciters.map(x=>`<option value="${x.id}" ${x.id===S.reciterId?'selected':''}>${esc(reciterName(x))}</option>`).join('')}</select></label>`;
- if(!inReader)h+=`<label class="body-small">${t('Sure wählen','اختر السورة','Choose surah')}<select class="search-field reciter-surah" data-recitation-surah>${SURAHS.map(x=>`<option value="${x.n}" ${x.n===surah?'selected':''}>${x.n}. ${esc(ar()?x.ar:x.en)}</option>`).join('')}</select></label>`;
- h+=`<div class="reciter-actions">`;
- if(meta)h+=`<button class="outline-btn" data-recitation-delete="${surah}">${t('Offline löschen','حذف النسخة دون اتصال','Delete offline copy')}</button>`;
- else h+=`<button class="outline-btn" data-recitation-download="${surah}" ${r&&!downloading?'':'disabled'}>${downloading?t('Lädt … ','جارٍ التنزيل … ','Downloading … ')+Math.round(S.recitationProgress*100)+'%':t('⬇ Offline laden','⬇ تنزيل للاستماع دون اتصال','⬇ Download offline')}</button>`;
- h+='</div>';
- if(meta)h+=`<div class="body-small">✓ ${t('Offline verfügbar','متاحة دون اتصال','Available offline')}${meta.size?' · '+fmtBytes(meta.size):''}</div>`;
- else if(file&&file.file_size)h+=`<div class="body-small">${t('Downloadgröße','حجم التنزيل','Download size')}: ${fmtBytes(file.file_size)}</div>`;
+ if(surah){
+  h+=`<div class="reciter-actions">`;
+  if(meta)h+=`<button class="outline-btn" data-recitation-delete="${surah}">${t('Ganze Sure offline löschen','حذف السورة كاملة دون اتصال','Delete full-surah offline copy')}</button>`;
+  else h+=`<button class="outline-btn" data-recitation-download="${surah}" ${r&&!downloading?'':'disabled'}>${downloading?t('Lädt … ','جارٍ التنزيل … ','Downloading … ')+Math.round(S.recitationProgress*100)+'%':t('⬇ Ganze Sure offline laden','⬇ تنزيل السورة كاملة دون اتصال','⬇ Download full surah offline')}</button>`;
+  h+='</div>';
+  if(meta)h+=`<div class="body-small">✓ ${t('Ganze Sure offline verfügbar','السورة كاملة متاحة دون اتصال','Full surah available offline')}${meta.size?' · '+fmtBytes(meta.size):''}</div>`;
+  else if(file&&file.file_size)h+=`<div class="body-small">${t('Downloadgröße','حجم التنزيل','Download size')}: ${fmtBytes(file.file_size)}</div>`;
+ }
  h+=`<div class="body-small">${t('Quelle: Quran Foundation (quran.com)','المصدر: Quran Foundation (quran.com)','Source: Quran Foundation (quran.com)')}${r?' · '+esc(reciterName(r)):''}. ${t('Downloads bleiben nur im privaten Speicher dieser App und werden nicht weitergegeben.','تبقى التنزيلات في التخزين الخاص بهذا التطبيق فقط ولا تُشارك.','Downloads stay only in this app’s private storage and are not shared.')}</div></div>`;
  return h;
 }
@@ -607,7 +613,6 @@ async function deleteAllRecitationDownloads(){
 }
 function bindReciters(){
  document.querySelectorAll('[data-reciter-select]').forEach(sel=>sel.onchange=async()=>{stopAudio();S.reciterId=+sel.value;saveAll();await loadReciterFiles(S.reciterId);if(S.detail)await verifyAyahDownload(S.detail);render()});
- document.querySelectorAll('[data-recitation-surah]').forEach(sel=>sel.onchange=()=>{S.recitationSurah=+sel.value;saveAll();render()});
  document.querySelectorAll('[data-recitation-download]').forEach(b=>b.onclick=()=>downloadRecitation(+b.dataset.recitationDownload));
  document.querySelectorAll('[data-recitation-delete]').forEach(b=>b.onclick=()=>deleteRecitationDownload(S.reciterId,+b.dataset.recitationDelete));
  const del=$('btnDeleteRecitations');if(del)del.onclick=deleteAllRecitationDownloads;
@@ -750,6 +755,17 @@ async function downloadSurah(){
   S.playbackError=t('Download unvollständig ('+S.downloadDone+'/'+S.downloadTotal+'), offline nicht verfügbar. Internet und Speicherplatz prüfen, dann erneut laden.','التنزيل غير مكتمل ('+S.downloadDone+'/'+S.downloadTotal+')، وغير متاح دون اتصال. تحقق من الاتصال ومساحة التخزين ثم حاول مجددًا.','Download incomplete ('+S.downloadDone+'/'+S.downloadTotal+'), not available offline. Check connection and storage, then download again.');
  }
  S.downloading=false;render();
+}
+async function deleteAyahDownload(){
+ const s=SURAHS.find(x=>x.n===S.detail);if(!s)return;
+ const vid=verseReciterId();if(!vid)return;
+ try{
+  const files=await loadVerseFiles(s.n);
+  const cache=await caches.open(AYAH_CACHE);
+  if(files)for(const a of s.ayahs){const url=files[s.n+':'+a.n];if(url)await cache.delete(url)}
+  delete S.downloadedAyahSurahs[vid+':'+s.n];saveAll();S.playbackError=null;
+ }catch(e){S.playbackError=t('Offline-Löschen fehlgeschlagen.','فشل حذف النسخة دون اتصال.','Deleting the offline copy failed.')}
+ render();
 }
 function speakSteps(kind,lang){
  const key=kind+'-'+lang;
@@ -910,6 +926,7 @@ function bind(){
  const rb=$('readerBack');if(rb)rb.onclick=()=>{closeSurah();render()};
  const rp=$('btnRepeat');if(rp)rp.onclick=()=>{S.repeatOne=!S.repeatOne;player.loop=S.repeatOne;saveAll();render()};
  const dl=$('btnDownload');if(dl)dl.onclick=downloadSurah;
+ const dd=$('btnDeleteAyahDownload');if(dd)dd.onclick=deleteAyahDownload;
  bindReciters();
  const rt=$('btnRetry');if(rt)rt.onclick=()=>{if(S.playing){const id=S.playing;S.playing=null;playAyah(id)}};
  const si=$('searchInput');if(si){let deb;si.oninput=()=>{clearTimeout(deb);deb=setTimeout(()=>doSearch(si.value),250)}}

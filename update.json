@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 24,
-  "version": "v24",
+  "pwaVersion": 25,
+  "version": "v25",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "PWA v24: Offline-Abspielen repariert – heruntergeladene Ayahs spielen aus dem App-Speicher (Cache-Blob). Download-Status gilt pro Rezitator und erst bei vollständig geladener Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
-  "notesAr": "PWA v24: تم إصلاح التشغيل دون اتصال – الآيات المنزّلة تُشغَّل من تخزين التطبيق. حالة التنزيل خاصة بكل قارئ ولا تظهر إلا عند اكتمال السورة. مجاني كصدقة. يبقى Android 2.6.8.",
-  "notesEn": "PWA v24: Offline playback fixed – downloaded ayahs play from app storage (cache blob). Download status is per reciter and only shown when the surah is fully downloaded. Free as Sadaqa. Android remains 2.6.8.",
+  "notesDe": "PWA v25: Kein Sure-Dropdown mehr. Der gewählte Rezitator gilt für alle Suren im Leser und Merken. Offline laden und löschen gibt es in der geöffneten Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
+  "notesAr": "PWA v25: لم تعد هناك قائمة لاختيار السورة. القارئ المختار يسري على جميع السور في القراءة والحفظ. التنزيل دون اتصال وحذفه داخل السورة المفتوحة. مجاني كصدقة. يبقى Android 2.6.8.",
+  "notesEn": "PWA v25: No surah dropdown anymore. The chosen reciter applies to all surahs in reader and memorize. Offline download and delete are inside the opened surah. Free as Sadaqa. Android remains 2.6.8.",
   "versionCode": 44,
   "versionName": "2.6.8",
   "androidVersionCode": 44,
   "androidVersionName": "2.6.8",
   "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nPWA v24: Offline-Abspielen repariert – heruntergeladene Ayahs spielen aus dem App-Speicher (Cache-Blob). Download-Status gilt pro Rezitator und erst bei vollständig geladener Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.\nPWA v24: تم إصلاح التشغيل دون اتصال – الآيات المنزّلة تُشغَّل من تخزين التطبيق. حالة التنزيل خاصة بكل قارئ ولا تظهر إلا عند اكتمال السورة. مجاني كصدقة. يبقى Android 2.6.8.\nPWA v24: Offline playback fixed – downloaded ayahs play from app storage (cache blob). Download status is per reciter and only shown when the surah is fully downloaded. Free as Sadaqa. Android remains 2.6.8.",
-  "changelogDe": "PWA v24: Offline-Abspielen repariert – heruntergeladene Ayahs spielen aus dem App-Speicher (Cache-Blob). Download-Status gilt pro Rezitator und erst bei vollständig geladener Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
-  "changelogAr": "PWA v24: تم إصلاح التشغيل دون اتصال – الآيات المنزّلة تُشغَّل من تخزين التطبيق. حالة التنزيل خاصة بكل قارئ ولا تظهر إلا عند اكتمال السورة. مجاني كصدقة. يبقى Android 2.6.8.",
-  "changelogEn": "PWA v24: Offline playback fixed – downloaded ayahs play from app storage (cache blob). Download status is per reciter and only shown when the surah is fully downloaded. Free as Sadaqa. Android remains 2.6.8."
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nPWA v25: Kein Sure-Dropdown mehr. Der gewählte Rezitator gilt für alle Suren im Leser und Merken. Offline laden und löschen gibt es in der geöffneten Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.\nPWA v25: لم تعد هناك قائمة لاختيار السورة. القارئ المختار يسري على جميع السور في القراءة والحفظ. التنزيل دون اتصال وحذفه داخل السورة المفتوحة. مجاني كصدقة. يبقى Android 2.6.8.\nPWA v25: No surah dropdown anymore. The chosen reciter applies to all surahs in reader and memorize. Offline download and delete are inside the opened surah. Free as Sadaqa. Android remains 2.6.8.",
+  "changelogDe": "PWA v25: Kein Sure-Dropdown mehr. Der gewählte Rezitator gilt für alle Suren im Leser und Merken. Offline laden und löschen gibt es in der geöffneten Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
+  "changelogAr": "PWA v25: لم تعد هناك قائمة لاختيار السورة. القارئ المختار يسري على جميع السور في القراءة والحفظ. التنزيل دون اتصال وحذفه داخل السورة المفتوحة. مجاني كصدقة. يبقى Android 2.6.8.",
+  "changelogEn": "PWA v25: No surah dropdown anymore. The chosen reciter applies to all surahs in reader and memorize. Offline download and delete are inside the opened surah. Free as Sadaqa. Android remains 2.6.8."
 }
