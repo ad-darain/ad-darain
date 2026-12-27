@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 22,
-  "version": "v22",
+  "pwaVersion": 23,
+  "version": "v23",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "PWA v22: Ayah-Audio im Leser und Merken folgt dem gewählten Rezitator, kein festes Original-Audio. Kostenlos als Sadaqa.",
-  "notesAr": "PWA v22: صوت الآيات في القراءة والحفظ يتبع القارئ المختار، ولا يوجد صوت أصلي ثابت. مجاني كصدقة.",
-  "notesEn": "PWA v22: Ayah audio in reader and memorize follows the chosen reciter, no fixed original audio. Free as Sadaqa.",
+  "notesDe": "PWA v23: Kein Button „Sure hören“; Offline laden bleibt. Ayah-Audio im Leser und Merken folgt dem gewählten Rezitator, kein festes Original-Audio. Kostenlos als Sadaqa.",
+  "notesAr": "PWA v23: لا يوجد زر «استماع السورة»؛ يبقى التنزيل دون اتصال. صوت الآيات في القراءة والحفظ يتبع القارئ المختار، ولا يوجد صوت أصلي ثابت. مجاني كصدقة.",
+  "notesEn": "PWA v23: No “Play surah” button; offline download remains. Ayah audio in reader and memorize follows the chosen reciter, no fixed original audio. Free as Sadaqa.",
   "versionCode": 44,
   "versionName": "2.6.8",
   "androidVersionCode": 44,
   "androidVersionName": "2.6.8",
   "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nRezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. Version 2.6.8.\nقرّاء للسور الكاملة في تطبيق الويب: استماع مباشر أو تنزيل اختياري للاستماع دون اتصال. مجاني كصدقة. الإصدار 2.6.8.\nReciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa. Version 2.6.8.",
-  "changelogDe": "Rezitatoren für ganze Suren in der PWA: streamen oder auf Wunsch offline laden. Kostenlos als Sadaqa. Version 2.6.8.",
-  "changelogAr": "قرّاء للسور الكاملة في تطبيق الويب: استماع مباشر أو تنزيل اختياري للاستماع دون اتصال. مجاني كصدقة. الإصدار 2.6.8.",
-  "changelogEn": "Reciters for full surahs in the PWA: stream or optionally download for offline listening. Free as Sadaqa. Version 2.6.8."
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nPWA v23: Kein Button „Sure hören“; Offline laden bleibt. Ayah-Audio folgt dem gewählten Rezitator. Kostenlos als Sadaqa. Android bleibt 2.6.8.\nPWA v23: لا يوجد زر «استماع السورة»؛ يبقى التنزيل دون اتصال. صوت الآيات يتبع القارئ المختار. مجاني كصدقة. يبقى Android 2.6.8.\nPWA v23: No “Play surah” button; offline download remains. Ayah audio follows the chosen reciter. Free as Sadaqa. Android remains 2.6.8.",
+  "changelogDe": "PWA v23: Kein Button „Sure hören“; Offline laden bleibt. Ayah-Audio folgt dem gewählten Rezitator. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
+  "changelogAr": "PWA v23: لا يوجد زر «استماع السورة»؛ يبقى التنزيل دون اتصال. صوت الآيات يتبع القارئ المختار. مجاني كصدقة. يبقى Android 2.6.8.",
+  "changelogEn": "PWA v23: No “Play surah” button; offline download remains. Ayah audio follows the chosen reciter. Free as Sadaqa. Android remains 2.6.8."
 }
