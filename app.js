@@ -1,6 +1,6 @@
 'use strict';
-const PWA_VERSION=57;
-const APP_VERSION_NAME='3.0.6';
+const PWA_VERSION=58;
+const APP_VERSION_NAME='3.0.7';
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -53,10 +53,13 @@ if('serviceWorker' in navigator){
       });
     });
     reg.update().catch(()=>{});
-    checkForPwaUpdate();
   }).catch(()=>{});
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForPwaUpdate()});
 }
+// Update-Check immer beim Start und beim Sichtbar-Werden, auch wenn die
+// Service-Worker-Registrierung fehlschlägt oder hängt.
+checkForPwaUpdate();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForPwaUpdate()});
+window.addEventListener('online',()=>checkForPwaUpdate());
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(typeof showInstallGuide==='function')showInstallGuide()});
 window.addEventListener('appinstalled',()=>{deferredInstall=null;const g=$('installGuide');if(g)g.hidden=true});

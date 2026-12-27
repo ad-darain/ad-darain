@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 57,
-  "version": "v57",
+  "pwaVersion": 58,
+  "version": "v58",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Version 3.0.6 / PWA v57: Tafsir-Ladefehler auch in der Android-App repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“ statt dauerhafter Fehlermeldung.",
-  "notesAr": "الإصدار 3.0.6 / PWA v57: تم إصلاح خطأ تحميل التفسير في تطبيق أندرويد أيضًا – إعادة محاولة تلقائية وخادم بديل وزر «إعادة المحاولة» بدل رسالة خطأ دائمة.",
-  "notesEn": "Version 3.0.6 / PWA v57: Tafsir loading error fixed in the Android app too – automatic retry, fallback server and a “Try again” button instead of a permanent error message.",
-  "versionCode": 65,
-  "versionName": "3.0.6",
-  "androidVersionCode": 65,
-  "androidVersionName": "3.0.6",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.6.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.6 / PWA v57: Tafsir-Ladefehler auch in der Android-App repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“ statt dauerhafter Fehlermeldung.",
-  "changelogDe": "Version 3.0.6 / PWA v57: Tafsir-Ladefehler auch in der Android-App repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“ statt dauerhafter Fehlermeldung.",
-  "changelogAr": "الإصدار 3.0.6 / PWA v57: تم إصلاح خطأ تحميل التفسير في تطبيق أندرويد أيضًا – إعادة محاولة تلقائية وخادم بديل وزر «إعادة المحاولة» بدل رسالة خطأ دائمة.",
-  "changelogEn": "Version 3.0.6 / PWA v57: Tafsir loading error fixed in the Android app too – automatic retry, fallback server and a “Try again” button instead of a permanent error message."
+  "notesDe": "Version 3.0.7 / PWA v58: Update-Prüfung repariert – die App prüft jetzt beim Kaltstart und bei Rückkehr aus dem Hintergrund, mit Knopf „Nach Updates suchen“ in den Optionen und ehrlichem Ergebnis.",
+  "notesAr": "الإصدار 3.0.7 / PWA v58: تم إصلاح التحقق من التحديث – يتحقق التطبيق الآن عند التشغيل وعند العودة من الخلفية، مع زر «البحث عن تحديثات» في الخيارات ونتيجة واضحة.",
+  "notesEn": "Version 3.0.7 / PWA v58: Update check fixed – the app now checks on cold start and when returning from background, with a “Check for updates” button in Options and an honest result.",
+  "versionCode": 66,
+  "versionName": "3.0.7",
+  "androidVersionCode": 66,
+  "androidVersionName": "3.0.7",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.7.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.7 / PWA v58: Update-Prüfung repariert – die App prüft jetzt beim Kaltstart und bei Rückkehr aus dem Hintergrund, mit Knopf „Nach Updates suchen“ in den Optionen und ehrlichem Ergebnis.",
+  "changelogDe": "Version 3.0.7 / PWA v58: Update-Prüfung repariert – die App prüft jetzt beim Kaltstart und bei Rückkehr aus dem Hintergrund, mit Knopf „Nach Updates suchen“ in den Optionen und ehrlichem Ergebnis.",
+  "changelogAr": "الإصدار 3.0.7 / PWA v58: تم إصلاح التحقق من التحديث – يتحقق التطبيق الآن عند التشغيل وعند العودة من الخلفية، مع زر «البحث عن تحديثات» في الخيارات ونتيجة واضحة.",
+  "changelogEn": "Version 3.0.7 / PWA v58: Update check fixed – the app now checks on cold start and when returning from background, with a “Check for updates” button in Options and an honest result."
 }
