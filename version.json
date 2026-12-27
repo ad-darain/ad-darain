@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 56,
-  "version": "v56",
+  "pwaVersion": 57,
+  "version": "v57",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Version 3.0.5 / PWA v56: Tafsir-Ladefehler repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“, statt dauerhafter Fehlermeldung.",
-  "notesAr": "الإصدار 3.0.5 / PWA v56: تم إصلاح خطأ تحميل التفسير – إعادة محاولة تلقائية وخادم بديل وزر «إعادة المحاولة» بدل رسالة خطأ دائمة.",
-  "notesEn": "Version 3.0.5 / PWA v56: Tafsir loading error fixed – automatic retry, fallback server and a “Try again” button instead of a permanent error message.",
-  "versionCode": 64,
-  "versionName": "3.0.5",
-  "androidVersionCode": 64,
-  "androidVersionName": "3.0.5",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.5.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.5 / PWA v56: Tafsir-Ladefehler repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“, statt dauerhafter Fehlermeldung.",
-  "changelogDe": "Version 3.0.5 / PWA v56: Tafsir-Ladefehler repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“, statt dauerhafter Fehlermeldung.",
-  "changelogAr": "الإصدار 3.0.5 / PWA v56: تم إصلاح خطأ تحميل التفسير – إعادة محاولة تلقائية وخادم بديل وزر «إعادة المحاولة» بدل رسالة خطأ دائمة.",
-  "changelogEn": "Version 3.0.5 / PWA v56: Tafsir loading error fixed – automatic retry, fallback server and a “Try again” button instead of a permanent error message."
+  "notesDe": "Version 3.0.6 / PWA v57: Tafsir-Ladefehler auch in der Android-App repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“ statt dauerhafter Fehlermeldung.",
+  "notesAr": "الإصدار 3.0.6 / PWA v57: تم إصلاح خطأ تحميل التفسير في تطبيق أندرويد أيضًا – إعادة محاولة تلقائية وخادم بديل وزر «إعادة المحاولة» بدل رسالة خطأ دائمة.",
+  "notesEn": "Version 3.0.6 / PWA v57: Tafsir loading error fixed in the Android app too – automatic retry, fallback server and a “Try again” button instead of a permanent error message.",
+  "versionCode": 65,
+  "versionName": "3.0.6",
+  "androidVersionCode": 65,
+  "androidVersionName": "3.0.6",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.6.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.6 / PWA v57: Tafsir-Ladefehler auch in der Android-App repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“ statt dauerhafter Fehlermeldung.",
+  "changelogDe": "Version 3.0.6 / PWA v57: Tafsir-Ladefehler auch in der Android-App repariert – automatische Wiederholung, Ausweich-Server und Knopf „Erneut versuchen“ statt dauerhafter Fehlermeldung.",
+  "changelogAr": "الإصدار 3.0.6 / PWA v57: تم إصلاح خطأ تحميل التفسير في تطبيق أندرويد أيضًا – إعادة محاولة تلقائية وخادم بديل وزر «إعادة المحاولة» بدل رسالة خطأ دائمة.",
+  "changelogEn": "Version 3.0.6 / PWA v57: Tafsir loading error fixed in the Android app too – automatic retry, fallback server and a “Try again” button instead of a permanent error message."
 }
