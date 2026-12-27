@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 41,
-  "version": "v41",
+  "pwaVersion": 42,
+  "version": "v42",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update 2.7.7: Al-Husary Muallim (und Murattal) Ayah-Audio repariert – protokoll-relative Quran-Foundation-URLs werden korrekt geladen, kein Source error mehr (PWA und Android).",
-  "notesAr": "تحديث 2.7.7: إصلاح تلاوة الحصري المعلم (والمرتل) – تحميل روابط Quran Foundation بشكل صحيح، دون خطأ مصدر.",
-  "notesEn": "Update 2.7.7: Al-Husary Muallim (and Murattal) ayah audio fixed – protocol-relative Quran Foundation URLs now load correctly, no more source error (PWA and Android).",
-  "versionCode": 53,
-  "versionName": "2.7.7",
-  "androidVersionCode": 53,
-  "androidVersionName": "2.7.7",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.7.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.7: Al-Husary Muallim (und Murattal) Ayah-Audio repariert – protokoll-relative Quran-Foundation-URLs werden korrekt geladen, kein Source error mehr (PWA und Android).",
-  "changelogDe": "Update 2.7.7: Al-Husary Muallim (und Murattal) Ayah-Audio repariert – protokoll-relative Quran-Foundation-URLs werden korrekt geladen, kein Source error mehr (PWA und Android).",
-  "changelogAr": "تحديث 2.7.7: إصلاح تلاوة الحصري المعلم (والمرتل) – تحميل روابط Quran Foundation بشكل صحيح، دون خطأ مصدر.",
-  "changelogEn": "Update 2.7.7: Al-Husary Muallim (and Murattal) ayah audio fixed – protocol-relative Quran Foundation URLs now load correctly, no more source error (PWA and Android)."
+  "notesDe": "Update 2.7.8: Arabische Version zeigt keine deutsche Quran-Übersetzung mehr; Deutsch nur Deutsch, Englisch nur Englisch (PWA und Android).",
+  "notesAr": "تحديث 2.7.8: النسخة العربية لا تعرض ترجمة ألمانية للقرآن بعد الآن؛ الألمانية للألمانية فقط والإنجليزية للإنجليزية فقط.",
+  "notesEn": "Update 2.7.8: Arabic version no longer shows a German Quran translation; German only in German, English only in English (PWA and Android).",
+  "versionCode": 54,
+  "versionName": "2.7.8",
+  "androidVersionCode": 54,
+  "androidVersionName": "2.7.8",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.7.8.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate 2.7.8: Arabische Version zeigt keine deutsche Quran-Übersetzung mehr; Deutsch nur Deutsch, Englisch nur Englisch (PWA und Android).",
+  "changelogDe": "Update 2.7.8: Arabische Version zeigt keine deutsche Quran-Übersetzung mehr; Deutsch nur Deutsch, Englisch nur Englisch (PWA und Android).",
+  "changelogAr": "تحديث 2.7.8: النسخة العربية لا تعرض ترجمة ألمانية للقرآن بعد الآن؛ الألمانية للألمانية فقط والإنجليزية للإنجليزية فقط.",
+  "changelogEn": "Update 2.7.8: Arabic version no longer shows a German Quran translation; German only in German, English only in English (PWA and Android)."
 }
