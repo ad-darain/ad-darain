@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=25;
+const PWA_VERSION=27;
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -485,7 +485,7 @@ function viewSettings(){
 /* ---------- Rezitatoren: ganze Suren (Quran Foundation) ---------- */
 const RECITER_API='https://api.quran.com/api/v4';
 const RECITATION_CACHE='ad-darain-recitations-v1';
-const RECITER_AR={97:'ياسر الدوسري',2:'عبد الباسط عبد الصمد',3:'عبد الرحمن السديس',4:'أبو بكر الشاطري',5:'هاني الرفاعي',6:'محمود خليل الحصري',10:'سعود الشريم',161:'خليفة الطنيجي',1:'عبد الباسط عبد الصمد',7:'مشاري راشد العفاسي',9:'محمد صديق المنشاوي',12:'محمود خليل الحصري',168:'محمد صديق المنشاوي مع الأطفال',173:'مشاري راشد العفاسي'};
+const RECITER_AR={97:'ياسر الدوسري',2:'عبد الباسط عبد الصمد',3:'عبد الرحمن السديس',4:'أبو بكر الشاطري',5:'هاني الرفاعي',6:'محمود خليل الحصري',10:'سعود الشريم',161:'خليفة الطنيجي',1:'عبد الباسط عبد الصمد',7:'مشاري راشد العفاسي',9:'محمد صديق المنشاوي',12:'محمود خليل الحصري',168:'محمد صديق المنشاوي مع الأطفال',174:'ياسر الدوسري',173:'مشاري راشد العفاسي'};
 const recitationPlayer=new Audio();recitationPlayer.preload='none';
 let recitationObjectUrl='';
 function reciterName(r){if(!r)return '';const base=ar()?(RECITER_AR[r.id]||r.name):r.name;const style=r.style&&r.style.name?r.style.name:'';const styleAr={Murattal:'مرتل',Mujawwad:'مجود',Muallim:'معلم','Kids repeat':'ترديد الأطفال'}[style]||style;return style?base+' · '+(ar()?styleAr:style):base}
@@ -504,12 +504,20 @@ async function loadReciters(){
    S.reciters=(d.reciters||[]).filter(r=>r&&r.id&&r.name);
    store.set('reciterCatalog',{fetchedAt:Date.now(),reciters:S.reciters});
   }else if(cached&&cached.reciters)S.reciters=cached.reciters;
+  /* Yasser ad-Dussary: Quran Foundation ersetzt ID 97 durch 174
+     (ganze Sure + Zeitmarken je Ayah). Katalog-Eintrag umschreiben,
+     alte Auswahl 97 migrieren, damit Ayah-Play/Merken geht. */
+  S.reciters=S.reciters.map(r=>r.id===97?{...r,id:174}:r).filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i);
+  if(S.reciterId===97)S.reciterId=174;
+  for(const [k,m] of Object.entries(S.recitationDownloads||{})){if(m&&m.reciterId===97){delete S.recitationDownloads[k];S.recitationDownloads[recitationKey(174,m.surah)]={...m,reciterId:174};try{const c=await caches.open(RECITATION_CACHE);const hit=await c.match(recitationCacheKey(97,m.surah));if(hit){await c.put(recitationCacheKey(174,m.surah),hit);await c.delete(recitationCacheKey(97,m.surah))}}catch(e){}}}
   if(S.reciters.length&&!S.reciters.some(r=>r.id===S.reciterId))S.reciterId=S.reciters[0].id;
   await loadReciterFiles(S.reciterId);
   await validateRecitationDownloads();
   S.reciterError=S.reciters.length?'':t('Rezitatoren konnten nicht geladen werden. Internet prüfen.','تعذر تحميل القرّاء. تحقق من الاتصال.','Reciters could not be loaded. Check your connection.');
  }catch(e){
   const cached=store.get('reciterCatalog',null);if(cached&&cached.reciters)S.reciters=cached.reciters;
+  S.reciters=S.reciters.map(r=>r.id===97?{...r,id:174}:r).filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i);
+  if(S.reciterId===97)S.reciterId=174;
   S.reciterError=S.reciters.length?'':t('Rezitatoren konnten nicht geladen werden. Internet prüfen.','تعذر تحميل القرّاء. تحقق من الاتصال.','Reciters could not be loaded. Check your connection.');
  }
  S.reciterLoading=false;
@@ -583,6 +591,7 @@ async function downloadRecitation(surah){
  S.recitationDownloading=key;S.recitationProgress=0;S.reciterError='';render();
  try{
   if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist().catch(()=>false);
+  if(typeof TIMESTAMP_RECITERS!=='undefined'&&TIMESTAMP_RECITERS[S.reciterId]){const ts=await loadVerseFiles(surah);if(!ts||!Object.keys(ts).length)throw new Error('no-timestamps')}
   const file=await recitationFile(S.reciterId,surah);if(!file)throw new Error('missing');
   const r=await fetch(file.audio_url);if(!r.ok)throw new Error('HTTP '+r.status);
   const total=Number(r.headers.get('content-length'))||file.file_size||0;
@@ -623,9 +632,13 @@ const player=new Audio();player.preload='auto';
 let learnAudio=null,learnKey='';
 /* Ayah-Audio in Leser und Merken folgt dem gewaehlten Rezitator (Quran Foundation).
    Kein festes Original-Audio unter der Rezitator-Karte. Rezitatoren ohne
-   Ayah-Audio (97, 161, 168) bekommen darunter gar kein Audio. */
+   Ayah-Audio (161, 168) bekommen darunter gar kein Audio.
+   Yasser ad-Dussary (174) hat keine Ayah-Dateien, aber Zeitmarken in
+   der ganzen Sure: Ayah-Play startet/stoppt an den Zeitmarken. */
 const VERSE_RECITER_MAP={1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:11,12:12,173:7};
-function verseReciterId(){return VERSE_RECITER_MAP[S.reciterId]||null}
+const TIMESTAMP_RECITERS={174:true};
+function isTimestampReciter(){return !!TIMESTAMP_RECITERS[S.reciterId]}
+function verseReciterId(){return isTimestampReciter()?S.reciterId:(VERSE_RECITER_MAP[S.reciterId]||null)}
 let verseFilesCache={};
 async function loadVerseFiles(surah){
  const vid=verseReciterId();if(!vid)return null;
@@ -635,8 +648,16 @@ async function loadVerseFiles(surah){
  if(cached&&cached.files&&Date.now()-cached.fetchedAt<week){verseFilesCache[key]=cached.files;return cached.files}
  if(!navigator.onLine)return cached&&cached.files?cached.files:null;
  try{
-  const d=await fetchJson(RECITER_API+'/recitations/'+vid+'/by_chapter/'+surah+'?per_page=300');
-  const files={};(d.audio_files||[]).forEach(f=>{files[f.verse_key]=f.url.startsWith('http')?f.url:'https://verses.quran.com/'+f.url});
+  const files={};
+  if(TIMESTAMP_RECITERS[vid]){
+   const d=await fetchJson(RECITER_API+'/chapter_recitations/'+vid+'/'+surah+'?segments=true');
+   const af=d.audio_file||{};
+   (af.timestamps||[]).forEach(ts=>{files[ts.verse_key]={url:af.audio_url,from:ts.timestamp_from/1000,to:ts.timestamp_to/1000}});
+   if(!Object.keys(files).length)return cached&&cached.files?cached.files:null;
+  }else{
+   const d=await fetchJson(RECITER_API+'/recitations/'+vid+'/by_chapter/'+surah+'?per_page=300');
+   (d.audio_files||[]).forEach(f=>{files[f.verse_key]=f.url.startsWith('http')?f.url:'https://verses.quran.com/'+f.url});
+  }
   verseFilesCache[key]=files;store.set(cacheKey,{fetchedAt:Date.now(),files});return files;
  }catch(e){return cached&&cached.files?cached.files:null}
 }
@@ -647,7 +668,7 @@ async function readerAyahUrl(surah,ayah){
 const AYAH_CACHE='ad-darain-audio-v1';
 let ayahObjectUrl='',playToken=0;
 function ayahDownloadKey(surah){const vid=verseReciterId();return vid?vid+':'+surah:null}
-function isAyahSurahDownloaded(surah){const k=ayahDownloadKey(surah);return !!(k&&S.downloadedAyahSurahs&&S.downloadedAyahSurahs[k])}
+function isAyahSurahDownloaded(surah){if(isTimestampReciter())return !!(S.recitationDownloads&&S.recitationDownloads[recitationKey(S.reciterId,surah)]);const k=ayahDownloadKey(surah);return !!(k&&S.downloadedAyahSurahs&&S.downloadedAyahSurahs[k])}
 async function cachedResponseSize(hit){
  if(!hit)return 0;
  const len=Number(hit.headers&&hit.headers.get('content-length'))||0;
@@ -670,6 +691,15 @@ async function verifyAyahDownload(surah){
     nicht vertraut, sondern hier gegen den echten Cache geprueft. */
  const vid=verseReciterId();if(!vid)return false;
  const s=SURAHS.find(x=>x.n===surah);if(!s)return false;
+ if(isTimestampReciter()){
+  /* Ayah-Offline = geladene ganze Sure (Zeitmarken). Nur zaehlen,
+     wenn die Datei wirklich im Cache liegt. */
+  const key=recitationKey(S.reciterId,surah),had=!!(S.recitationDownloads&&S.recitationDownloads[key]);
+  let complete=false;
+  try{const cache=await caches.open(RECITATION_CACHE);const hit=await cache.match(recitationCacheKey(S.reciterId,surah));complete=!!(hit&&(await cachedResponseSize(hit)))}catch(e){}
+  if(had&&!complete){delete S.recitationDownloads[key];saveAll();return true}
+  return false;
+ }
  const files=await loadVerseFiles(surah);if(!files)return false;
  let complete=s.ayahs.length>0;
  try{
@@ -686,25 +716,45 @@ async function verifyAyahDownload(surah){
  if(!complete&&had){delete S.downloadedAyahSurahs[key];saveAll();return true}
  return false;
 }
-function stopAudio(){playToken++;player.pause();if(ayahObjectUrl){try{URL.revokeObjectURL(ayahObjectUrl)}catch(e){}ayahObjectUrl=''}S.playing=null;S.isPlaying=false;S.buffering=false;if(typeof recitationPlayer!=='undefined'){recitationPlayer.pause();S.recitationPlaying='';S.recitationPaused=false}}
+let segmentEnd=0,segmentStart=0;
+function stopAudio(){playToken++;segmentEnd=0;segmentStart=0;player.ontimeupdate=null;player.pause();if(ayahObjectUrl){try{URL.revokeObjectURL(ayahObjectUrl)}catch(e){}ayahObjectUrl=''}S.playing=null;S.isPlaying=false;S.buffering=false;if(typeof recitationPlayer!=='undefined'){recitationPlayer.pause();S.recitationPlaying='';S.recitationPaused=false}}
 async function playAyah(id){
  if(S.playing===id){if(player.paused){player.play().catch(()=>{});S.isPlaying=true}else{player.pause();S.isPlaying=false}render();return}
  const a=findAyah(id);if(!a)return;
  const token=++playToken;
  const src=await readerAyahUrl(a.surah,a.ayah);
  if(token!==playToken)return;
- if(!src){S.playbackError=verseReciterId()?t('Ayah-Audio konnte nicht geladen werden. Internet prüfen.','تعذر تحميل تلاوة الآية. تحقق من الاتصال.','Ayah audio could not be loaded. Check your connection.'):t('Für den gewählten Rezitator gibt es kein Ayah-Audio. Bitte anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار. اختر قارئًا آخر.','No ayah audio for the chosen reciter. Please choose another reciter.');render();return}
+ const seg=(src&&typeof src==='object')?src:null;
+ const srcUrl=seg?seg.url:src;
+ if(!srcUrl){S.playbackError=verseReciterId()?t('Ayah-Audio konnte nicht geladen werden. Internet prüfen.','تعذر تحميل تلاوة الآية. تحقق من الاتصال.','Ayah audio could not be loaded. Check your connection.'):t('Für den gewählten Rezitator gibt es kein Ayah-Audio. Bitte anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار. اختر قارئًا آخر.','No ayah audio for the chosen reciter. Please choose another reciter.');render();return}
  /* Offline-Abspielen: erst aus dem Cache als Blob spielen. Der Service
     Worker faengt fremde Audio-Adressen nicht ab, direktes Setzen der
     Netz-Adresse wuerde offline trotz Download scheitern. */
- const blobUrl=await cachedAyahBlobUrl(src);
+ let blobUrl=null;
+ if(seg){try{const cache=await caches.open(RECITATION_CACHE);const hit=await cache.match(recitationCacheKey(S.reciterId,a.surah));if(hit){const b=await hit.blob();if(b&&b.size)blobUrl=URL.createObjectURL(b)}}catch(e){}}
+ else blobUrl=await cachedAyahBlobUrl(srcUrl);
  if(token!==playToken){if(blobUrl)try{URL.revokeObjectURL(blobUrl)}catch(e){}return}
  if(!blobUrl&&!navigator.onLine){S.playbackError=t('Offline nicht verfügbar – diese Ayah ist für den gewählten Rezitator nicht heruntergeladen.','غير متاحة دون اتصال – هذه الآية غير منزّلة للقارئ المختار.','Not available offline – this ayah is not downloaded for the chosen reciter.');render();return}
  if(ayahObjectUrl){try{URL.revokeObjectURL(ayahObjectUrl)}catch(e){}ayahObjectUrl=''}
  ayahObjectUrl=blobUrl||'';
  S.playing=id;S.isPlaying=true;S.buffering=true;S.playbackError=null;
- player.src=blobUrl||src;player.loop=S.repeatOne;
+ player.src=blobUrl||srcUrl;player.loop=seg?false:S.repeatOne;
+ segmentStart=seg?seg.from:0;segmentEnd=seg?seg.to:0;
  player.oncanplay=()=>{S.buffering=false;if(S.detail)render()};
+ if(seg){
+  /* An der Ayah-Zeitmarke starten, am Ayah-Ende stoppen bzw.
+     wiederholen (Merken) oder zur naechsten Ayah weiter. */
+  const seek=()=>{try{player.currentTime=segmentStart}catch(e){}};
+  if(player.readyState>=1)seek();else player.onloadedmetadata=seek;
+  player.ontimeupdate=()=>{
+   if(!segmentEnd||player.currentTime<segmentEnd-0.05)return;
+   if(S.repeatOne){player.currentTime=segmentStart;player.play().catch(()=>{});return}
+   segmentEnd=0;player.ontimeupdate=null;player.pause();
+   const sur=SURAHS.find(x=>x.n===a.surah);
+   if(S.detail&&sur&&a.ayah<sur.count){playAyah(ayahId(a.surah,a.ayah+1));const el=$('ayah-'+ayahId(a.surah,a.ayah+1));if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
+   else{S.isPlaying=false;S.playing=null;render()}
+  };
+ }else player.ontimeupdate=null;
  player.onerror=()=>{S.buffering=false;S.isPlaying=false;S.playbackError=t('Audio konnte nicht geladen werden','تعذر تحميل الصوت');render()};
  player.onended=()=>{
   if(S.repeatOne)return;
@@ -720,6 +770,7 @@ async function downloadSurah(){
  const s=SURAHS.find(x=>x.n===S.detail);if(!s||S.downloading)return;
  const vid=verseReciterId();
  if(!vid){S.playbackError=t('Für den gewählten Rezitator gibt es kein Ayah-Audio. Bitte anderen Rezitator wählen.','لا توجد تلاوة آيات للقارئ المختار. اختر قارئًا آخر.','No ayah audio for the chosen reciter. Please choose another reciter.');render();return}
+ if(isTimestampReciter()){await downloadRecitation(s.n);return}
  S.downloading=true;S.downloadDone=0;S.downloadTotal=s.ayahs.length;S.playbackError=null;render();
  const key=vid+':'+s.n;
  try{
@@ -759,6 +810,7 @@ async function downloadSurah(){
 async function deleteAyahDownload(){
  const s=SURAHS.find(x=>x.n===S.detail);if(!s)return;
  const vid=verseReciterId();if(!vid)return;
+ if(isTimestampReciter()){await deleteRecitationDownload(S.reciterId,s.n,false);S.playbackError=null;render();return}
  try{
   const files=await loadVerseFiles(s.n);
   const cache=await caches.open(AYAH_CACHE);
@@ -924,7 +976,7 @@ function bind(){
  document.querySelectorAll('[data-memorize]').forEach(b=>b.onclick=()=>{const id=+b.dataset.memorize;
   if(S.memorizations[id])delete S.memorizations[id];else S.memorizations[id]={status:'NEW',repetitions:0};saveAll();render()});
  const rb=$('readerBack');if(rb)rb.onclick=()=>{closeSurah();render()};
- const rp=$('btnRepeat');if(rp)rp.onclick=()=>{S.repeatOne=!S.repeatOne;player.loop=S.repeatOne;saveAll();render()};
+ const rp=$('btnRepeat');if(rp)rp.onclick=()=>{S.repeatOne=!S.repeatOne;player.loop=segmentEnd?false:S.repeatOne;saveAll();render()};
  const dl=$('btnDownload');if(dl)dl.onclick=downloadSurah;
  const dd=$('btnDeleteAyahDownload');if(dd)dd.onclick=deleteAyahDownload;
  bindReciters();

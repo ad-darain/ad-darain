@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 25,
-  "version": "v25",
+  "pwaVersion": 27,
+  "version": "v27",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "PWA v25: Kein Sure-Dropdown mehr. Der gewählte Rezitator gilt für alle Suren im Leser und Merken. Offline laden und löschen gibt es in der geöffneten Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
-  "notesAr": "PWA v25: لم تعد هناك قائمة لاختيار السورة. القارئ المختار يسري على جميع السور في القراءة والحفظ. التنزيل دون اتصال وحذفه داخل السورة المفتوحة. مجاني كصدقة. يبقى Android 2.6.8.",
-  "notesEn": "PWA v25: No surah dropdown anymore. The chosen reciter applies to all surahs in reader and memorize. Offline download and delete are inside the opened surah. Free as Sadaqa. Android remains 2.6.8.",
+  "notesDe": "PWA v27: Yasser ad-Dussary Murattal spielt jetzt auch bei den Ayat (Leser und Merken) – Ayah-Play startet und stoppt an den Zeitmarken der ganzen Sure, Wiederholen und Offline über die geladene Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
+  "notesAr": "PWA v27: ياسر الدوسري مرتل يعمل الآن عند الآيات أيضًا (القراءة والحفظ) – يبدأ تشغيل الآية ويتوقف عند علاماتها الزمنية في السورة كاملة، مع التكرار والتشغيل دون اتصال عبر السورة المنزّلة. مجاني كصدقة. يبقى Android 2.6.8.",
+  "notesEn": "PWA v27: Yasser ad-Dussary Murattal now plays at the ayahs too (reader and memorize) – ayah play starts and stops at the timestamps in the full surah, with repeat and offline via the downloaded surah. Free as Sadaqa. Android remains 2.6.8.",
   "versionCode": 44,
   "versionName": "2.6.8",
   "androidVersionCode": 44,
   "androidVersionName": "2.6.8",
   "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nPWA v25: Kein Sure-Dropdown mehr. Der gewählte Rezitator gilt für alle Suren im Leser und Merken. Offline laden und löschen gibt es in der geöffneten Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.\nPWA v25: لم تعد هناك قائمة لاختيار السورة. القارئ المختار يسري على جميع السور في القراءة والحفظ. التنزيل دون اتصال وحذفه داخل السورة المفتوحة. مجاني كصدقة. يبقى Android 2.6.8.\nPWA v25: No surah dropdown anymore. The chosen reciter applies to all surahs in reader and memorize. Offline download and delete are inside the opened surah. Free as Sadaqa. Android remains 2.6.8.",
-  "changelogDe": "PWA v25: Kein Sure-Dropdown mehr. Der gewählte Rezitator gilt für alle Suren im Leser und Merken. Offline laden und löschen gibt es in der geöffneten Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
-  "changelogAr": "PWA v25: لم تعد هناك قائمة لاختيار السورة. القارئ المختار يسري على جميع السور في القراءة والحفظ. التنزيل دون اتصال وحذفه داخل السورة المفتوحة. مجاني كصدقة. يبقى Android 2.6.8.",
-  "changelogEn": "PWA v25: No surah dropdown anymore. The chosen reciter applies to all surahs in reader and memorize. Offline download and delete are inside the opened surah. Free as Sadaqa. Android remains 2.6.8."
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nPWA v27: Yasser ad-Dussary Murattal spielt jetzt auch bei den Ayat (Leser und Merken) – Ayah-Play startet und stoppt an den Zeitmarken der ganzen Sure, Wiederholen und Offline über die geladene Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.\nPWA v27: ياسر الدوسري مرتل يعمل الآن عند الآيات أيضًا (القراءة والحفظ) – يبدأ تشغيل الآية ويتوقف عند علاماتها الزمنية في السورة كاملة، مع التكرار والتشغيل دون اتصال عبر السورة المنزّلة. مجاني كصدقة. يبقى Android 2.6.8.\nPWA v27: Yasser ad-Dussary Murattal now plays at the ayahs too (reader and memorize) – ayah play starts and stops at the timestamps in the full surah, with repeat and offline via the downloaded surah. Free as Sadaqa. Android remains 2.6.8.",
+  "changelogDe": "PWA v27: Yasser ad-Dussary Murattal spielt jetzt auch bei den Ayat (Leser und Merken) – Ayah-Play startet und stoppt an den Zeitmarken der ganzen Sure, Wiederholen und Offline über die geladene Sure. Kostenlos als Sadaqa. Android bleibt 2.6.8.",
+  "changelogAr": "PWA v27: ياسر الدوسري مرتل يعمل الآن عند الآيات أيضًا (القراءة والحفظ) – يبدأ تشغيل الآية ويتوقف عند علاماتها الزمنية في السورة كاملة، مع التكرار والتشغيل دون اتصال عبر السورة المنزّلة. مجاني كصدقة. يبقى Android 2.6.8.",
+  "changelogEn": "PWA v27: Yasser ad-Dussary Murattal now plays at the ayahs too (reader and memorize) – ayah play starts and stops at the timestamps in the full surah, with repeat and offline via the downloaded surah. Free as Sadaqa. Android remains 2.6.8."
 }
