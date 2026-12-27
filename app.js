@@ -1,5 +1,5 @@
 'use strict';
-const PWA_VERSION=19;
+const PWA_VERSION=20;
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -13,14 +13,19 @@ function showUpdateBanner(newVersion){
   btn.type='button';btn.className='filled-btn';btn.textContent=arLang?'حدّث الآن':enLang?'Update now':'Jetzt aktualisieren';
   btn.onclick=async()=>{
     btn.disabled=true;
+    btn.textContent=arLang?'جارٍ التحديث…':enLang?'Updating…':'Wird aktualisiert…';
     try{sessionStorage.setItem('ad_update_reload','1')}catch(e){}
     try{
       if(swRegistration){
         await swRegistration.update();
-        if(swRegistration.waiting)swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+        const w=swRegistration.waiting||swRegistration.installing;
+        if(w)w.postMessage({type:'SKIP_WAITING'});
       }
     }catch(e){}
-    setTimeout(()=>location.reload(),600);
+    // Cache-busting navigation: guarantees the fresh index (index.php is the
+    // installed start_url) and its ?v= asset references, instead of reloading
+    // a stale cached page that would show this banner again.
+    setTimeout(()=>{try{location.replace(location.pathname+'?updated='+Date.now())}catch(e){location.reload()}},800);
   };
   banner.append(text,btn);
   document.body.appendChild(banner);
@@ -28,7 +33,7 @@ function showUpdateBanner(newVersion){
 async function checkForPwaUpdate(){
   try{
     const r=await fetch('update.json?ts='+Date.now(),{cache:'no-store'});
-    if(r.ok){const u=await r.json();if(u&&Number(u.pwaVersion)>PWA_VERSION)showUpdateBanner(u.versionName||u.androidVersionName||'2.6.8');}
+    if(r.ok){const u=await r.json();if(u&&Number(u.pwaVersion)>PWA_VERSION)showUpdateBanner(u.versionName||u.androidVersionName||'2.6.8');else{const b=document.getElementById('updateBanner');if(b)b.remove();}}
   }catch(e){}
   try{if(swRegistration)await swRegistration.update()}catch(e){}
 }
@@ -851,7 +856,7 @@ function bind(){
  document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{S.prayer.adhanSound=b.dataset.sound;saveAll();render()});
  PRAYERS.forEach(([k])=>{const el=$('sw_adhan_'+k);if(el)el.onchange=()=>{S.prayer.adhanPerPrayer[k]=el.checked;saveAll();scheduleAdhan()}});
  const bpOn=$('btnPushOn');if(bpOn)bpOn.onclick=enablePush;
- const bu=$('btnCheckUpdate');if(bu)bu.onclick=async()=>{bu.disabled=true;await checkForPwaUpdate();if(!document.getElementById('updateBanner')){try{sessionStorage.setItem('ad_update_reload','1')}catch(e){}location.reload()}};
+ const bu=$('btnCheckUpdate');if(bu)bu.onclick=async()=>{bu.disabled=true;await checkForPwaUpdate();if(!document.getElementById('updateBanner')){try{sessionStorage.setItem('ad_update_reload','1')}catch(e){}location.replace(location.pathname+'?updated='+Date.now())}};
  const bi=$('btnInstallApp');if(bi)bi.onclick=async()=>{const ok=await promptInstall();if(!ok){const h=$('installHint');if(h)h.textContent=t('Installieren geht über das Browser-Menü: Brave ☰ → App installieren · Chrome ⋮/Adressleisten-Symbol → App installieren · Edge … → Apps → Diese Website als App installieren. Falls schon installiert: Ad-Darain als App öffnen.','التثبيت من قائمة المتصفح: Brave ☰ ← تثبيت التطبيق · Chrome ⋮ أو أيقونة شريط العنوان ← تثبيت التطبيق · Edge … ← التطبيقات ← تثبيت هذا الموقع كتطبيق.')}};
  const bpOff=$('btnPushOff');if(bpOff)bpOff.onclick=disablePush;
  const bpTest=$('btnPushTest');if(bpTest)bpTest.onclick=testPush;
