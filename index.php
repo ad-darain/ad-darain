@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#fdfbf6">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 <div id="splash" class="splash">
@@ -30,7 +30,7 @@
 <main id="content" class="content" hidden></main>
 <nav id="bottomnav" class="bottomnav" hidden></nav>
 <div id="installGuide" class="install-guide" hidden></div>
-<script src="data.js?v=29"></script>
-<script src="app.js?v=29"></script>
+<script src="data.js?v=30"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>

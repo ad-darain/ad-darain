@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 29,
-  "version": "v29",
+  "pwaVersion": 30,
+  "version": "v30",
   "releaseDate": "2026-12-27",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Update: Weiterlesen erscheint nur noch, wenn du selbst eine Marke (Stern) gesetzt hast – nicht mehr automatisch nach Lesen, Hören oder Update. Kostenlos als Sadaqa.",
-  "notesAr": "تحديث: تظهر متابعة القراءة فقط إذا وضعت علامة بنفسك (النجمة)، وليس تلقائيًا بعد القراءة أو الاستماع أو التحديث. مجاني كصدقة.",
-  "notesEn": "Update: Continue reading now only appears when you set a mark yourself (star) – no longer automatically after reading, listening or updating. Free as Sadaqa.",
+  "notesDe": "Update: Englische Übersetzung jetzt bei allen Versen vollständig englisch (742 kurze Verse zeigten vorher Deutsch). Kostenlos als Sadaqa.",
+  "notesAr": "تحديث: الترجمة الإنجليزية الآن كاملة بالإنجليزية في جميع الآيات. مجاني كصدقة.",
+  "notesEn": "Update: English translation now fully English for all verses (742 short verses previously showed German). Free as Sadaqa.",
   "versionCode": 44,
   "versionName": "2.6.8",
   "androidVersionCode": 44,
   "androidVersionName": "2.6.8",
   "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v2.6.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate: Weiterlesen erscheint nur noch, wenn du selbst eine Marke (Stern) gesetzt hast – nicht mehr automatisch nach Lesen, Hören oder Update. Kostenlos als Sadaqa.\nتحديث: تظهر متابعة القراءة فقط إذا وضعت علامة بنفسك (النجمة)، وليس تلقائيًا بعد القراءة أو الاستماع أو التحديث. مجاني كصدقة.\nUpdate: Continue reading now only appears when you set a mark yourself (star) – no longer automatically after reading, listening or updating. Free as Sadaqa.",
-  "changelogDe": "Update: Weiterlesen erscheint nur noch, wenn du selbst eine Marke (Stern) gesetzt hast – nicht mehr automatisch nach Lesen, Hören oder Update. Kostenlos als Sadaqa.",
-  "changelogAr": "تحديث: تظهر متابعة القراءة فقط إذا وضعت علامة بنفسك (النجمة)، وليس تلقائيًا بعد القراءة أو الاستماع أو التحديث. مجاني كصدقة.",
-  "changelogEn": "Update: Continue reading now only appears when you set a mark yourself (star) – no longer automatically after reading, listening or updating. Free as Sadaqa."
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nUpdate: Englische Übersetzung jetzt bei allen Versen vollständig englisch (742 kurze Verse zeigten vorher Deutsch). Kostenlos als Sadaqa.\nتحديث: الترجمة الإنجليزية الآن كاملة بالإنجليزية في جميع الآيات. مجاني كصدقة.\nUpdate: English translation now fully English for all verses (742 short verses previously showed German). Free as Sadaqa.",
+  "changelogDe": "Update: Englische Übersetzung jetzt bei allen Versen vollständig englisch (742 kurze Verse zeigten vorher Deutsch). Kostenlos als Sadaqa.",
+  "changelogAr": "تحديث: الترجمة الإنجليزية الآن كاملة بالإنجليزية في جميع الآيات. مجاني كصدقة.",
+  "changelogEn": "Update: English translation now fully English for all verses (742 short verses previously showed German). Free as Sadaqa."
 }
