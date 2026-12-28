@@ -1,6 +1,6 @@
 'use strict';
-const PWA_VERSION=59;
-const APP_VERSION_NAME='3.0.8';
+const PWA_VERSION=60;
+const APP_VERSION_NAME='3.0.9';
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -32,10 +32,18 @@ function showUpdateBanner(newVersion){
   document.body.appendChild(banner);
 }
 async function checkForPwaUpdate(){
-  try{
-    const r=await fetch('update.json?ts='+Date.now(),{cache:'no-store'});
-    if(r.ok){const u=await r.json();if(u&&Number(u.pwaVersion)>PWA_VERSION)showUpdateBanner(u.versionName||u.androidVersionName||APP_VERSION_NAME);else{const b=document.getElementById('updateBanner');if(b)b.remove();}}
-  }catch(e){}
+  // Update-Quelle ist GitHub (raw update.json); lokale update.json ist Rückfall.
+  // Alle Quellen abfragen, höchste pwaVersion gewinnt.
+  const sources=['https://raw.githubusercontent.com/ad-darain/ad-darain/main/update.json','update.json'];
+  let best=null;
+  for(const src of sources){
+    try{
+      const r=await fetch(src+'?ts='+Date.now(),{cache:'no-store'});
+      if(r.ok){const u=await r.json();if(u&&Number(u.pwaVersion)>0&&(!best||Number(u.pwaVersion)>Number(best.pwaVersion)))best=u;}
+    }catch(e){}
+  }
+  if(best&&Number(best.pwaVersion)>PWA_VERSION)showUpdateBanner(best.versionName||best.androidVersionName||APP_VERSION_NAME);
+  else if(best){const b=document.getElementById('updateBanner');if(b)b.remove();}
   try{if(swRegistration)await swRegistration.update()}catch(e){}
 }
 if('serviceWorker' in navigator){

@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 59,
-  "version": "v59",
+  "pwaVersion": 60,
+  "version": "v60",
   "releaseDate": "2026-12-28",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Version 3.0.8 / PWA v59: Beweis-Release für den Update-Hinweis – Geräte mit 3.0.7 müssen dieses Update beim Öffnen anzeigen; danach meldet „Nach Updates suchen“: „Die App ist aktuell.“",
-  "notesAr": "الإصدار 3.0.8 / PWA v59: إصدار لإثبات إشعار التحديث – يجب أن تُظهر الأجهزة التي تعمل بالإصدار 3.0.7 هذا التحديث عند الفتح؛ وبعد ذلك يفيد «البحث عن تحديثات» بأن التطبيق محدّث.",
-  "notesEn": "Version 3.0.8 / PWA v59: Proof release for the update notice – devices running 3.0.7 must show this update when opened; afterwards “Check for updates” reports that the app is up to date.",
-  "versionCode": 67,
-  "versionName": "3.0.8",
-  "androidVersionCode": 67,
-  "androidVersionName": "3.0.8",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.8.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.8 / PWA v59: Beweis-Release für den Update-Hinweis – Geräte mit 3.0.7 müssen dieses Update beim Öffnen anzeigen; danach meldet „Nach Updates suchen“: „Die App ist aktuell.“",
-  "changelogDe": "Version 3.0.8 / PWA v59: Beweis-Release für den Update-Hinweis – Geräte mit 3.0.7 müssen dieses Update beim Öffnen anzeigen; danach meldet „Nach Updates suchen“: „Die App ist aktuell.“",
-  "changelogAr": "الإصدار 3.0.8 / PWA v59: إصدار لإثبات إشعار التحديث – يجب أن تُظهر الأجهزة التي تعمل بالإصدار 3.0.7 هذا التحديث عند الفتح؛ وبعد ذلك يفيد «البحث عن تحديثات» بأن التطبيق محدّث.",
-  "changelogEn": "Version 3.0.8 / PWA v59: Proof release for the update notice – devices running 3.0.7 must show this update when opened; afterwards “Check for updates” reports that the app is up to date."
+  "notesDe": "Version 3.0.9 / PWA v60: Update-Prüfung liest jetzt GitHub (raw update.json) als erste Quelle, intrasaar.de bleibt Rückfall; die höchste Version gewinnt, damit keine veraltete Quelle ein Update verdeckt.",
+  "notesAr": "الإصدار 3.0.9 / PWA v60: يقرأ فحص التحديث الآن GitHub (update.json) كمصدر أول، ويبقى intrasaar.de مصدرًا احتياطيًا؛ ويفوز الإصدار الأعلى حتى لا يحجب مصدر قديم أي تحديث.",
+  "notesEn": "Version 3.0.9 / PWA v60: The update check now reads GitHub (raw update.json) as its first source, intrasaar.de remains the fallback; the highest version wins so no stale source can hide an update.",
+  "versionCode": 68,
+  "versionName": "3.0.9",
+  "androidVersionCode": 68,
+  "androidVersionName": "3.0.9",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.9.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.9 / PWA v60: Update-Prüfung liest jetzt GitHub (raw update.json) als erste Quelle, intrasaar.de bleibt Rückfall; die höchste Version gewinnt, damit keine veraltete Quelle ein Update verdeckt.",
+  "changelogDe": "Version 3.0.9 / PWA v60: Update-Prüfung liest jetzt GitHub (raw update.json) als erste Quelle, intrasaar.de bleibt Rückfall; die höchste Version gewinnt, damit keine veraltete Quelle ein Update verdeckt.",
+  "changelogAr": "الإصدار 3.0.9 / PWA v60: يقرأ فحص التحديث الآن GitHub (update.json) كمصدر أول، ويبقى intrasaar.de مصدرًا احتياطيًا؛ ويفوز الإصدار الأعلى حتى لا يحجب مصدر قديم أي تحديث.",
+  "changelogEn": "Version 3.0.9 / PWA v60: The update check now reads GitHub (raw update.json) as its first source, intrasaar.de remains the fallback; the highest version wins so no stale source can hide an update."
 }
