@@ -1,7 +1,7 @@
 {
   "app": "Ad-Darain",
-  "pwaVersion": 60,
-  "version": "v60",
+  "pwaVersion": 61,
+  "version": "v61",
   "releaseDate": "2026-12-28",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
@@ -14,16 +14,16 @@
     "ar",
     "en"
   ],
-  "notesDe": "Version 3.0.9 / PWA v60: Update-Prüfung liest jetzt GitHub (raw update.json) als erste Quelle, intrasaar.de bleibt Rückfall; die höchste Version gewinnt, damit keine veraltete Quelle ein Update verdeckt.",
-  "notesAr": "الإصدار 3.0.9 / PWA v60: يقرأ فحص التحديث الآن GitHub (update.json) كمصدر أول، ويبقى intrasaar.de مصدرًا احتياطيًا؛ ويفوز الإصدار الأعلى حتى لا يحجب مصدر قديم أي تحديث.",
-  "notesEn": "Version 3.0.9 / PWA v60: The update check now reads GitHub (raw update.json) as its first source, intrasaar.de remains the fallback; the highest version wins so no stale source can hide an update.",
-  "versionCode": 68,
-  "versionName": "3.0.9",
-  "androidVersionCode": 68,
-  "androidVersionName": "3.0.9",
-  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.9.apk",
-  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.9 / PWA v60: Update-Prüfung liest jetzt GitHub (raw update.json) als erste Quelle, intrasaar.de bleibt Rückfall; die höchste Version gewinnt, damit keine veraltete Quelle ein Update verdeckt.",
-  "changelogDe": "Version 3.0.9 / PWA v60: Update-Prüfung liest jetzt GitHub (raw update.json) als erste Quelle, intrasaar.de bleibt Rückfall; die höchste Version gewinnt, damit keine veraltete Quelle ein Update verdeckt.",
-  "changelogAr": "الإصدار 3.0.9 / PWA v60: يقرأ فحص التحديث الآن GitHub (update.json) كمصدر أول، ويبقى intrasaar.de مصدرًا احتياطيًا؛ ويفوز الإصدار الأعلى حتى لا يحجب مصدر قديم أي تحديث.",
-  "changelogEn": "Version 3.0.9 / PWA v60: The update check now reads GitHub (raw update.json) as its first source, intrasaar.de remains the fallback; the highest version wins so no stale source can hide an update."
+  "notesDe": "Version 3.0.10 / PWA v61: Update-Prüfung mit Gesamt-Timeout, parallelen Quellen und ehrlichem Fehlergrund; Button bleibt nie grau. Rezitatorliste gebündelt als Offline-Fallback, Dropdown nie leer.",
+  "notesAr": "الإصدار 3.0.10 / PWA v61: فحص التحديث بمهلة إجمالية ومصادر متوازية وسبب خطأ واضح؛ قائمة القرّاء مدمجة كاحتياط دون اتصال.",
+  "notesEn": "Version 3.0.10 / PWA v61: Update check with total timeout, parallel sources and honest error reason; bundled reciter list as offline fallback, dropdown never empty.",
+  "versionCode": 69,
+  "versionName": "3.0.10",
+  "androidVersionCode": 69,
+  "androidVersionName": "3.0.10",
+  "apkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.10.apk",
+  "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.10 / PWA v61: Update-Prüfung mit Gesamt-Timeout, parallelen Quellen und ehrlichem Fehlergrund; Button bleibt nie grau. Rezitatorliste gebündelt als Offline-Fallback, Dropdown nie leer.",
+  "changelogDe": "Version 3.0.10 / PWA v61: Update-Prüfung mit Gesamt-Timeout, parallelen Quellen und ehrlichem Fehlergrund; Button bleibt nie grau. Rezitatorliste gebündelt als Offline-Fallback, Dropdown nie leer.",
+  "changelogAr": "الإصدار 3.0.10 / PWA v61: فحص التحديث بمهلة إجمالية ومصادر متوازية وسبب خطأ واضح؛ قائمة القرّاء مدمجة كاحتياط دون اتصال.",
+  "changelogEn": "Version 3.0.10 / PWA v61: Update check with total timeout, parallel sources and honest error reason; bundled reciter list as offline fallback, dropdown never empty."
 }

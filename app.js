@@ -1,6 +1,6 @@
 'use strict';
-const PWA_VERSION=60;
-const APP_VERSION_NAME='3.0.9';
+const PWA_VERSION=61;
+const APP_VERSION_NAME='3.0.10';
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
@@ -31,20 +31,14 @@ function showUpdateBanner(newVersion){
   banner.append(text,btn);
   document.body.appendChild(banner);
 }
+async function fetchWithTimeout(url,ms,opts){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{...(opts||{}),signal:c.signal})}finally{clearTimeout(t)}}
 async function checkForPwaUpdate(){
-  // Update-Quelle ist GitHub (raw update.json); lokale update.json ist Rückfall.
-  // Alle Quellen abfragen, höchste pwaVersion gewinnt.
   const sources=['https://raw.githubusercontent.com/ad-darain/ad-darain/main/update.json','update.json'];
-  let best=null;
-  for(const src of sources){
-    try{
-      const r=await fetch(src+'?ts='+Date.now(),{cache:'no-store'});
-      if(r.ok){const u=await r.json();if(u&&Number(u.pwaVersion)>0&&(!best||Number(u.pwaVersion)>Number(best.pwaVersion)))best=u;}
-    }catch(e){}
-  }
+  const results=await Promise.allSettled(sources.map(async src=>{const r=await fetchWithTimeout(src+'?ts='+Date.now(),8000,{cache:'no-store'});if(!r.ok)throw new Error(src+' HTTP '+r.status);return r.json()}));
+  let best=null;for(const x of results){if(x.status==='fulfilled'&&x.value&&Number(x.value.pwaVersion)>0&&(!best||Number(x.value.pwaVersion)>Number(best.pwaVersion)))best=x.value}
   if(best&&Number(best.pwaVersion)>PWA_VERSION)showUpdateBanner(best.versionName||best.androidVersionName||APP_VERSION_NAME);
   else if(best){const b=document.getElementById('updateBanner');if(b)b.remove();}
-  try{if(swRegistration)await swRegistration.update()}catch(e){}
+  try{if(swRegistration)await Promise.race([swRegistration.update(),new Promise(r=>setTimeout(r,8000))])}catch(e){}
 }
 if('serviceWorker' in navigator){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
@@ -679,7 +673,8 @@ function selectedReciter(){return S.reciters.find(r=>r.id===S.reciterId)||S.reci
 function recitationKey(reciterId,surah){return reciterId+':'+surah}
 function recitationCacheKey(reciterId,surah){return new URL('recitation/'+reciterId+'/'+surah+'.mp3',location.href).href}
 function fmtBytes(n){if(!n)return '';const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(i?1:0).replace('.',ar()?'٫':en()?'.':',')+' '+u[i]}
-async function fetchJson(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+const BUNDLED_RECITERS=[{id:174,name:'Yasser ad-Dussary',style:{name:'Murattal'}},{id:2,name:'Abdul Basit Abdul Samad',style:{name:'Murattal'}},{id:3,name:'Abdur-Rahman as-Sudais',style:{name:'Murattal'}},{id:4,name:'Abu Bakr al-Shatri',style:{name:'Murattal'}},{id:5,name:'Hani ar-Rifai',style:{name:'Murattal'}},{id:6,name:'Mahmoud Khaleel Al-Husary',style:{name:'Murattal'}},{id:10,name:'Sa`ud ash-Shuraym',style:{name:'Murattal'}},{id:161,name:'Khalifah Al Tunaiji',style:{name:'Murattal'}},{id:1,name:'Abdul Basit Abdul Samad',style:{name:'Mujawwad'}},{id:7,name:'Mishari Rashid al-`Afasy',style:{name:'Murattal'}},{id:9,name:'Muhammad Siddiq al-Minshawi',style:{name:'Murattal'}},{id:12,name:'Mahmoud Khalil Al-Husary',style:{name:'Muallim'}},{id:168,name:'Muhammad Siddiq al-Minshawi(with kids)',style:{name:'Kids repeat'}},{id:173,name:'Mishari Rashid al-`Afasy',style:{name:'Streaming Murattal'}}];
+async function fetchJson(url){try{const r=await fetchWithTimeout(url,8000,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){const alt=url.replace('api.quran.com','api.qurancdn.com');if(alt===url)throw e;const r=await fetchWithTimeout(alt,8000,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}}
 async function loadReciters(){
  if(S.reciterLoading)return;S.reciterLoading=true;
  try{
@@ -699,12 +694,12 @@ async function loadReciters(){
   if(S.reciters.length&&!S.reciters.some(r=>r.id===S.reciterId))S.reciterId=S.reciters[0].id;
   await loadReciterFiles(S.reciterId);
   await validateRecitationDownloads();
-  S.reciterError=S.reciters.length?'':t('Rezitatoren konnten nicht geladen werden. Internet prüfen.','تعذر تحميل القرّاء. تحقق من الاتصال.','Reciters could not be loaded. Check your connection.');
+  if(!S.reciters.length)S.reciters=BUNDLED_RECITERS;S.reciterError='';
  }catch(e){
   const cached=store.get('reciterCatalog',null);if(cached&&cached.reciters)S.reciters=cached.reciters;
   S.reciters=S.reciters.map(r=>r.id===97?{...r,id:174}:r).filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i);
   if(S.reciterId===97)S.reciterId=174;
-  S.reciterError=S.reciters.length?'':t('Rezitatoren konnten nicht geladen werden. Internet prüfen.','تعذر تحميل القرّاء. تحقق من الاتصال.','Reciters could not be loaded. Check your connection.');
+  if(!S.reciters.length)S.reciters=BUNDLED_RECITERS;S.reciterError='';
  }
  S.reciterLoading=false;
 }
