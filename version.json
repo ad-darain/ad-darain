@@ -5,7 +5,7 @@
   "releaseDate": "2026-12-28",
   "repository": "https://github.com/ad-darain/ad-darain",
   "updateSource": "github",
-  "updateJsonUrl": "https://intrasaar.de/addarain/update.json",
+  "updateJsonUrl": "https://addarain.intrasaar.de/update.json",
   "rawUpdateJsonUrl": "https://raw.githubusercontent.com/ad-darain/ad-darain/main/update.json",
   "free": true,
   "sadaqa": true,
@@ -21,12 +21,15 @@
   "versionName": "3.0.10",
   "androidVersionCode": 69,
   "androidVersionName": "3.0.10",
-  "apkUrl": "https://intrasaar.de/addarain/LearnQuran-v3.0.10.apk",
+  "apkUrl": "https://addarain.intrasaar.de/LearnQuran-v3.0.10.apk",
   "changelog": "Update verfügbar / تحديث متاح / Update available\nVersion 3.0.10 / PWA v61: Update-Prüfung mit Gesamt-Timeout, parallelen Quellen und ehrlichem Fehlergrund; Button bleibt nie grau. Rezitatorliste gebündelt als Offline-Fallback, Dropdown nie leer.",
   "changelogDe": "Version 3.0.10 / PWA v61: Update-Prüfung mit Gesamt-Timeout, parallelen Quellen und ehrlichem Fehlergrund; Button bleibt nie grau. Rezitatorliste gebündelt als Offline-Fallback, Dropdown nie leer.",
   "changelogAr": "الإصدار 3.0.10 / PWA v61: فحص التحديث بمهلة إجمالية ومصادر متوازية وسبب خطأ واضح؛ قائمة القرّاء مدمجة كاحتياط دون اتصال.",
   "changelogEn": "Version 3.0.10 / PWA v61: Update check with total timeout, parallel sources and honest error reason; bundled reciter list as offline fallback, dropdown never empty.",
-  "website": "https://intrasaar.de/addarain/",
+  "website": "https://addarain.intrasaar.de/",
   "legacyUpdateJsonUrl": "https://intrasaar.de/LearnQuran/update.json",
-  "legacyApkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.10.apk"
+  "legacyApkUrl": "https://intrasaar.de/LearnQuran/LearnQuran-v3.0.10.apk",
+  "legacyWebsite": "https://intrasaar.de/addarain/",
+  "legacyPathUpdateJsonUrl": "https://intrasaar.de/addarain/update.json",
+  "legacyPathApkUrl": "https://intrasaar.de/addarain/LearnQuran-v3.0.10.apk"
 }
