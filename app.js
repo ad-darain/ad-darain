@@ -1,6 +1,6 @@
 'use strict';
-const PWA_VERSION=62;
-const APP_VERSION_NAME='3.0.10';
+const PWA_VERSION=63;
+const APP_VERSION_NAME='3.0.11';
 let swRegistration=null;
 function updateLang(){try{return JSON.parse(localStorage.getItem('ad_lang')||'"de"')}catch(e){return 'de'}}
 function showUpdateBanner(newVersion){
